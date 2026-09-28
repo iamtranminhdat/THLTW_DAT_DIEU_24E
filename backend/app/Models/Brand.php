@@ -21,4 +21,9 @@ class Brand extends Model
         'updated_by',
         'status',
     ];
+
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'brand_id');
+    }
 }
