@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\BrandController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
@@ -15,3 +17,5 @@ Route::get('/ping', function () {
 
 
 Route::apiResource('category', CategoryController::class);
+Route::apiResource('product', ProductController::class);
+Route::apiResource('brand', BrandController::class);
