@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class BrandResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id'          => $this->id,
+            'name'        => $this->name,
+            'slug'        => $this->slug,
+            'sort_order'  => $this->sort_order,
+            'description' => $this->description,
+            'image'       => $this->image
+                ? asset('images/brand/' . $this->image)
+                : null,
+            'created_by'  => $this->created_by,
+            'updated_by'  => $this->updated_by,
+            'status'      => $this->status,
+        ];
+    }
+}
