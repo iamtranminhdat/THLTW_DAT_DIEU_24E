@@ -12,7 +12,7 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::with('parent')->orderBy('sort_order')->get();
+        $categories = Category::with('parent')->orderBy('sort_order')->paginate(10);
 
         return CategoryResource::collection($categories);
     }
