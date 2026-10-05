@@ -1,0 +1,79 @@
+import Link from "next/link";
+import Img from "../Img";
+import AddButton from "./AddButton";
+import { fmt, categoryName } from "@/lib/data";
+
+export function ProductCard({ p }) {
+  return (
+    <div className="col-6 col-md-4 col-lg-3">
+      <div className="card dish h-100">
+        <Link href={`/san-pham/${p.slug}`}><Img src={p.image} alt={p.name} className="card-img-top" /></Link>
+        <div className="card-body d-flex flex-column">
+          <div className="small text-muted">{categoryName(p.categoryId)}</div>
+          <Link className="dish-name" href={`/san-pham/${p.slug}`}>{p.name}</Link>
+          <div className="mt-auto d-flex justify-content-between align-items-center pt-2">
+            <span className="price">{fmt(p.priceSale)}</span>
+            <AddButton />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const ProductGrid = ({ items }) => (
+  <div className="row g-3">{items.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+);
+
+export const PostGrid = ({ items }) => (
+  <div className="row g-3">
+    {items.map((p) => (
+      <div className="col-md-4" key={p.id}>
+        <div className="card h-100">
+          <Img src={p.image} className="card-img-top" />
+          <div className="card-body">
+            <Link href="/bai-viet" className="dish-name">{p.title}</Link>
+            <p className="small text-muted mt-2 mb-0">{p.description}</p>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+export const Section = ({ title, more, children }) => (
+  <section className="container mt-5">
+    <div className="d-flex justify-content-between align-items-end mb-3">
+      <h2 className="sec-title">{title}</h2>
+      {more && <Link href={more} className="small">Xem tất cả</Link>}
+    </div>
+    {children}
+  </section>
+);
+
+export const Crumb = ({ items = [] }) => (
+  <nav className="container mt-3">
+    <ol className="breadcrumb small">
+      <li className="breadcrumb-item"><Link href="/">Trang chủ</Link></li>
+      {items.map(([label, href]) => (
+        <li className="breadcrumb-item" key={label}>{href ? <Link href={href}>{label}</Link> : label}</li>
+      ))}
+    </ol>
+  </nav>
+);
+
+export const Pager = () => (
+  <nav className="mt-4">
+    <ul className="pagination justify-content-center">
+      <li className="page-item disabled"><a className="page-link">Trước</a></li>
+      <li className="page-item active"><a className="page-link">1</a></li>
+      <li className="page-item"><a className="page-link" href="#">2</a></li>
+      <li className="page-item"><a className="page-link" href="#">3</a></li>
+      <li className="page-item"><a className="page-link" href="#">Sau</a></li>
+    </ul>
+  </nav>
+);
+
+export const Field = ({ label, type = "text", placeholder = "", cols = "col-12" }) => (
+  <div className={cols}><label className="form-label">{label}</label><input type={type} className="form-control" placeholder={placeholder} /></div>
+);
