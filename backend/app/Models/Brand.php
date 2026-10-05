@@ -9,8 +9,6 @@ class Brand extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $table = 'brand';
-
     protected $fillable = [
         'name',
         'slug',
