@@ -8,7 +8,7 @@ class RegisterRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // stub mặc định là false, nên request nào cũng bị 403
+        return true; 
     }
 
     public function rules(): array
