@@ -12,8 +12,10 @@ export default async function ProductDetailPage({ params }) {
   const { slug } = await params;
   const p = products.find((x) => x.slug === slug);
   if (!p) notFound();
-  const related = products.filter((x) => x.categoryId === p.categoryId && x.id !== p.id).concat(products).filter((x) => x.id !== p.id).slice(0, 4);
-
+  const related = products
+    .filter((x) => x.id !== p.id && x.categoryId === p.categoryId)
+    .concat(products.filter((x) => x.id !== p.id && x.categoryId !== p.categoryId))
+    .slice(0, 4);
   return (
     <>
       <Crumb items={[["Thực đơn", "/san-pham"], [categoryName(p.categoryId)], [p.name]]} />
