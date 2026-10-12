@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $fillable=[
         'category_id',
@@ -24,6 +24,15 @@ class Product extends Model
         'created_by',
         'updated_by',
         'status',
+    ];
+
+    protected $casts = [
+        'category_id' => 'integer',
+        'brand_id' => 'integer',
+        'price_buy' => 'float',
+        'price_sale' => 'float',
+        'qty' => 'integer',
+        'status' => 'integer',
     ];
 
     public function category()
