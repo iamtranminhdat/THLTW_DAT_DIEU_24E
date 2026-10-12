@@ -21,9 +21,57 @@ class ProductController extends Controller
     public function options()
     {
         return response()->json([
-            'categories' => Category::query()->orderBy('sort_order')->orderBy('name')->get(['id', 'name']),
-            'brands' => Brand::query()->orderBy('sort_order')->orderBy('name')->get(['id', 'name']),
+            'categories' => Category::query()->where('status', 1)
+                ->withCount(['products' => fn ($query) => $query->where('status', 1)])
+                ->orderBy('sort_order')->orderBy('name')->get(['id', 'name']),
+            'brands' => Brand::query()->where('status', 1)->orderBy('sort_order')->orderBy('name')->get(['id', 'name']),
         ]);
+    }
+
+    public function menuOptions()
+    {
+        return $this->options();
+    }
+
+    public function menuIndex(Request $request)
+    {
+        $perPage = min(max($request->integer('per_page', 12), 1), 100);
+        $query = Product::with(['category', 'brand'])
+            ->where('status', 1)
+            ->whereHas('category', fn ($q) => $q->where('status', 1))
+            ->whereHas('brand', fn ($q) => $q->where('status', 1));
+
+        if ($keyword = trim((string) $request->query('keyword', ''))) {
+            $query->where(fn ($q) => $q
+                ->where('name', 'like', "%{$keyword}%")
+                ->orWhere('slug', 'like', "%{$keyword}%")
+                ->orWhere('description', 'like', "%{$keyword}%"));
+        }
+
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->integer('category_id'));
+        }
+
+        if ($request->filled('brand_id')) {
+            $query->where('brand_id', $request->integer('brand_id'));
+        }
+
+        if ($request->filled('min_price')) {
+            $query->whereRaw('COALESCE(price_sale, price_buy) >= ?', [$request->input('min_price')]);
+        }
+
+        if ($request->filled('max_price')) {
+            $query->whereRaw('COALESCE(price_sale, price_buy) <= ?', [$request->input('max_price')]);
+        }
+
+        match ($request->query('sort', 'newest')) {
+            'price_asc' => $query->orderByRaw('COALESCE(price_sale, price_buy) asc')->orderByDesc('id'),
+            'price_desc' => $query->orderByRaw('COALESCE(price_sale, price_buy) desc')->orderByDesc('id'),
+            'name_asc' => $query->orderBy('name'),
+            default => $query->orderByDesc('id'),
+        };
+
+        return ProductResource::collection($query->paginate($perPage));
     }
 
     public function index(Request $request)

@@ -25,9 +25,9 @@ Route::get('/ping', function () {
     return response()->json(['message' => 'API đang hoạt động!']);
 });
 
-Route::get('/home', [HomeController::class, 'index']);
+Route::get('menu/options', [ProductController::class, 'menuOptions']);
+Route::get('menu/products', [ProductController::class, 'menuIndex']);
 
-Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 Route::prefix('admin/users')->group(function () {
     Route::get('/', [AdminUserController::class, 'index']);
     Route::patch('{user}/status', [AdminUserController::class, 'toggleStatus'])->whereNumber('user');
@@ -70,4 +70,3 @@ Route::get('brands/trash', [BrandController::class, 'trash']);
 Route::delete('brands/trash/{brandId}', [BrandController::class, 'forceDestroy'])->whereNumber('brandId');
 Route::post('brands/{brandId}/restore', [BrandController::class, 'restore'])->whereNumber('brandId');
 Route::apiResource('brands', BrandController::class);
-});
