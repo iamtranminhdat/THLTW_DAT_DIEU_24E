@@ -3,6 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "./globals.css";
 import { CartProvider } from "@/components/CartContext";
+import { AuthProvider } from "@/components/AuthContext";
 import BootstrapJs from "@/components/BootstrapJs";
 
 const font = Be_Vietnam_Pro({
@@ -20,7 +21,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="vi" className={font.variable} data-scroll-behavior="smooth">
       <body>
-        <CartProvider>{children}</CartProvider>
+        <AuthProvider><CartProvider>{children}</CartProvider></AuthProvider>
         <BootstrapJs />
       </body>
     </html>

@@ -91,12 +91,12 @@ export default function ProductForm({ productId }) {
     if (!form.name.trim()) nextErrors.name = "Hãy nhập tên món ăn.";
     if (!form.slug.trim()) nextErrors.slug = "Hãy nhập đường dẫn.";
     if (form.price_buy === "" || !Number.isFinite(Number(form.price_buy)) || Number(form.price_buy) < 0) {
-      nextErrors.price_buy = "Giá vốn phải lớn hơn hoặc bằng 0.";
+      nextErrors.price_buy = "Giá bán phải lớn hơn hoặc bằng 0.";
     }
     if (form.price_sale === "" || !Number.isFinite(Number(form.price_sale))) {
       nextErrors.price_sale = "Vui lòng nhập giá sale.";
-    } else if (Number(form.price_sale) <= Number(form.price_buy)) {
-      nextErrors.price_sale = "Giá sale phải lớn hơn giá vốn.";
+    } else if (Number(form.price_sale) >= Number(form.price_buy)) {
+      nextErrors.price_sale = "Giá sale phải nhỏ hơn giá bán.";
     }
     if (!Number.isInteger(Number(form.qty)) || Number(form.qty) < 0) {
       nextErrors.qty = "Số lượng phải là số nguyên từ 0 trở lên.";
@@ -182,13 +182,13 @@ export default function ProductForm({ productId }) {
           </div>
 
           <div className="col-md-4">
-            <label className="form-label">Giá vốn (₫) <span className="text-danger">*</span></label>
+            <label className="form-label">Giá bán (₫) <span className="text-danger">*</span></label>
             <input type="number" min="0" step="1" className={inputClass("price_buy")} value={form.price_buy} onChange={(event) => set("price_buy", event.target.value)} />
             {errors.price_buy && <div className="invalid-feedback">{errors.price_buy}</div>}
           </div>
           <div className="col-md-4">
             <label className="form-label">Giá sale (₫) <span className="text-danger">*</span></label>
-            <input type="number" min={form.price_buy === "" ? 0 : Number(form.price_buy) + 1} step="1" className={inputClass("price_sale")} value={form.price_sale} onChange={(event) => set("price_sale", event.target.value)} />
+            <input type="number" min="0" max={form.price_buy === "" ? undefined : Math.max(0, Number(form.price_buy) - 1)} step="1" className={inputClass("price_sale")} value={form.price_sale} onChange={(event) => set("price_sale", event.target.value)} />
             {errors.price_sale && <div className="invalid-feedback">{errors.price_sale}</div>}
           </div>
           <div className="col-md-4">

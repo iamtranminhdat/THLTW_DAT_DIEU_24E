@@ -3,6 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useAuth } from "@/components/AuthContext";
 
 const NAV = [
   ["/admin", "bi-speedometer2", "Tổng quan"], ["/admin/orders", "bi-receipt", "Đơn hàng"], ["/admin/products", "bi-basket", "Món ăn"],
@@ -12,8 +15,25 @@ const NAV = [
 
 export default function AdminShell({ children }) {
   const path = usePathname();
+  const router = useRouter();
+  const { user, ready, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const isActive = (href) => href === "/admin" ? path === href : path.startsWith(href);
+
+  useEffect(() => {
+    if (ready && (!user || user.role !== "admin")) {
+      router.replace(user ? "/" : `/login?next=${encodeURIComponent(path || "/admin")}`);
+    }
+  }, [ready, user, path, router]);
+
+  if (!ready || !user || user.role !== "admin") {
+    return <main className="container py-5 text-center">Đang kiểm tra quyền truy cập...</main>;
+  }
+
+  const handleLogout = async () => {
+    await logout();
+    router.replace("/login?next=%2Fadmin");
+  };
 
   return (
     <div className="adm">
@@ -41,7 +61,7 @@ export default function AdminShell({ children }) {
           <button type="button" className="btn btn-light d-lg-none" onClick={() => setOpen((value) => !value)} aria-label="Mở menu"><i className="bi bi-list" /></button>
           <div className="flex-grow-1"><input className="form-control w-50 d-none d-md-block" placeholder="Tìm kiếm..." suppressHydrationWarning /></div>
           <i className="bi bi-bell fs-5" />
-          <div className="d-flex align-items-center gap-2"><span className="avatar">QT</span><span className="small d-none d-md-inline">Quản trị viên</span></div>
+          <div className="d-flex align-items-center gap-2"><span className="avatar">{user.name?.slice(0, 1)?.toUpperCase() || "QT"}</span><span className="small d-none d-md-inline">{user.name}</span><button type="button" className="btn btn-sm btn-outline-dark" onClick={handleLogout}>Đăng xuất</button></div>
         </div>
         <div className="p-4">{children}</div>
       </div>

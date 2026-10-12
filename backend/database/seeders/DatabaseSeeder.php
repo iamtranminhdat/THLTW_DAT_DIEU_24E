@@ -21,5 +21,9 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        if (config('admin.email') && config('admin.password')) {
+            $this->call(AdminUserSeeder::class);
+        }
     }
 }

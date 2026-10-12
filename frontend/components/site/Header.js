@@ -1,14 +1,23 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useCart } from "../CartContext";
+import { useAuth } from "@/components/AuthContext";
 import { categories } from "@/lib/data";
 
 const NAV = [["/", "Trang chủ"], ["/products", "Thực đơn"], ["/articles", "Bài viết"], ["/contact", "Liên hệ"]];
 
 export default function Header() {
   const path = usePathname();
+  const router = useRouter();
   const { count } = useCart();
+  const { user, ready, logout } = useAuth();
+
+  const handleLogout = async () => {
+    await logout();
+    router.push("/");
+  };
   return (
     <>
       <div className="topbar py-2">
@@ -16,8 +25,8 @@ export default function Header() {
           <Link href="/" className="logo"><i className="bi bi-bowl-rice"></i> Cơm Gia Đình</Link>
           <form className="flex-grow-1 search" action="/products">
             <div className="input-group">
-              <input className="form-control" name="q" placeholder="Tìm món: thịt kho, cá kho tộ, combo..." />
-              <button className="btn btn-brand"><i className="bi bi-search"></i></button>
+              <input className="form-control" name="q" placeholder="Tìm món: thịt kho, cá kho tộ, combo..." suppressHydrationWarning />
+              <button className="btn btn-brand" suppressHydrationWarning><i className="bi bi-search"></i></button>
             </div>
           </form>
           <span className="small d-none d-lg-block"><i className="bi bi-telephone"></i> 0901 234 567</span>
@@ -25,7 +34,19 @@ export default function Header() {
             <i className="bi bi-bag"></i> Giỏ hàng
             <span className="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle">{count}</span>
           </Link>
-          <Link href="/login" className="btn btn-link text-dark"><i className="bi bi-person-circle"></i> Đăng nhập</Link>
+          {!ready || !user ? (
+            <Link href="/login" className="btn btn-link text-dark"><i className="bi bi-person-circle"></i> Đăng nhập</Link>
+          ) : (
+            <div className="d-flex align-items-center gap-2">
+              <span className="small">{user.name}</span>
+              <button type="button" onClick={handleLogout} className="btn btn-sm btn-outline-dark">Đăng xuất</button>
+              {String(user.role).toLowerCase() === "admin" && (
+                <Link href="/admin" className="btn btn-sm btn-brand text-nowrap" aria-label="Mở trang quản trị">
+                  <i className="bi bi-speedometer2 me-1" /> Trang Admin
+                </Link>
+              )}
+            </div>
+          )}
         </div>
       </div>
       <nav className="navbar navbar-expand-lg mainnav">

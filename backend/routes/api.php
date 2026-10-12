@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\OrderController;
@@ -8,9 +9,15 @@ use App\Http\Controllers\ProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::post('auth/register', [AuthController::class, 'register']);
+Route::post('auth/login', [AuthController::class, 'login']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', function (Request $request) {
+        return $request->user();
+    });
+    Route::post('auth/logout', [AuthController::class, 'logout']);
+});
 
 Route::get('/ping', function () {
     return response()->json(['message' => 'API đang hoạt động!']);
@@ -57,3 +64,4 @@ Route::get('brands/trash', [BrandController::class, 'trash']);
 Route::delete('brands/trash/{brandId}', [BrandController::class, 'forceDestroy'])->whereNumber('brandId');
 Route::post('brands/{brandId}/restore', [BrandController::class, 'restore'])->whereNumber('brandId');
 Route::apiResource('brands', BrandController::class);
+});

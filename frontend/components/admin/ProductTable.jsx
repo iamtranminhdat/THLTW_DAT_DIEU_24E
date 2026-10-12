@@ -181,7 +181,7 @@ export default function ProductTable({ initialNotice = "" }) {
 
         <div className="table-responsive">
           <table className="table align-middle mb-0">
-            <thead><tr><th>#</th><th>Ảnh</th><th>Tên món</th><th>Danh mục</th><th>Bếp nấu</th><th>Giá vốn</th><th>Giá sale</th><th>Kho</th><th>Trạng thái</th><th /></tr></thead>
+            <thead><tr><th>#</th><th>Ảnh</th><th>Tên món</th><th>Danh mục</th><th>Bếp nấu</th><th>Giá bán</th><th>Giá sale</th><th>Kho</th><th>Trạng thái</th><th /></tr></thead>
             <tbody>
               {loading && <tr><td colSpan={10} className="text-center text-muted py-4">Đang tải...</td></tr>}
               {!loading && error && <tr><td colSpan={10} className="text-center py-4"><div className="text-danger mb-2">{error}</div><button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setReloadKey((key) => key + 1)}>Thử lại</button></td></tr>}
