@@ -13,7 +13,9 @@ function normalize(product) {
       ? null
       : isUploaded
         ? imagePath
-        : `/images/products/${fileName}`,
+        : /^https?:\/\//i.test(imagePath) && !/\/(?:brand|images\/product)\//i.test(imagePath)
+          ? imagePath
+          : `/images/products/${fileName}`,
     categoryName: product.category?.name ?? "Chưa phân loại",
     brandName: product.brand?.name ?? "—",
     status: Number(product.status) === 1,
@@ -90,6 +92,19 @@ export async function getProduct(id) {
 export async function getProductOptions() {
   const response = await request(api.get(`${URL}/options`));
   return response.data;
+}
+
+export async function getMenuOptions() {
+  const response = await request(api.get("/menu/options"));
+  return response.data;
+}
+
+export async function getMenuProducts(params) {
+  const response = await request(api.get("/menu/products", { params }));
+  return {
+    items: (response.data.data ?? []).map(normalize),
+    meta: response.data.meta,
+  };
 }
 
 export async function createProduct(data) {
