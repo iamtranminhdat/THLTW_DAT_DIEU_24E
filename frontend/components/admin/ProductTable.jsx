@@ -8,6 +8,7 @@ import {
   deleteProduct,
   getProductOptions,
   getProductsPaged,
+  toggleProductSale,
   toggleProductStatus,
 } from "@/services/productService";
 
@@ -141,6 +142,16 @@ export default function ProductTable({ initialNotice = "" }) {
     }
   };
 
+  const handleToggleSale = async (product) => {
+    try {
+      const updated = await toggleProductSale(product.id);
+      setItems((current) => current.map((item) => item.id === updated.id ? updated : item));
+      setNotice({ type: "success", text: updated.is_sale ? `Đã bật sale cho "${product.name}".` : `Đã tắt sale cho "${product.name}".` });
+    } catch (err) {
+      setNotice({ type: "danger", text: err.message || "Không thể cập nhật trạng thái sale." });
+    }
+  };
+
   const startIndex = meta?.from ? meta.from - 1 : 0;
 
   return (
@@ -181,11 +192,11 @@ export default function ProductTable({ initialNotice = "" }) {
 
         <div className="table-responsive">
           <table className="table align-middle mb-0">
-            <thead><tr><th>#</th><th>Ảnh</th><th>Tên món</th><th>Danh mục</th><th>Bếp nấu</th><th>Giá bán</th><th>Giá sale</th><th>Kho</th><th>Trạng thái</th><th /></tr></thead>
+            <thead><tr><th>#</th><th>Ảnh</th><th>Tên món</th><th>Danh mục</th><th>Bếp nấu</th><th>Giá bán</th><th>Giá sale</th><th>Khuyến mãi</th><th>Kho</th><th>Trạng thái</th><th /></tr></thead>
             <tbody>
-              {loading && <tr><td colSpan={10} className="text-center text-muted py-4">Đang tải...</td></tr>}
-              {!loading && error && <tr><td colSpan={10} className="text-center py-4"><div className="text-danger mb-2">{error}</div><button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setReloadKey((key) => key + 1)}>Thử lại</button></td></tr>}
-              {!loading && !error && items.length === 0 && <tr><td colSpan={10} className="text-center text-muted py-4">Không có món ăn nào</td></tr>}
+              {loading && <tr><td colSpan={11} className="text-center text-muted py-4">Đang tải...</td></tr>}
+              {!loading && error && <tr><td colSpan={11} className="text-center py-4"><div className="text-danger mb-2">{error}</div><button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setReloadKey((key) => key + 1)}>Thử lại</button></td></tr>}
+              {!loading && !error && items.length === 0 && <tr><td colSpan={11} className="text-center text-muted py-4">Không có món ăn nào</td></tr>}
               {!loading && !error && items.map((product, index) => (
                 <tr key={product.id}>
                   <td>{startIndex + index + 1}</td>
@@ -194,7 +205,22 @@ export default function ProductTable({ initialNotice = "" }) {
                   <td>{product.categoryName}</td>
                   <td>{product.brandName}</td>
                   <td>{formatPrice(product.price_buy)}</td>
-                  <td>{formatPrice(product.price_sale)}</td>
+                  <td>{product.is_sale ? formatPrice(product.price_sale) : "—"}</td>
+                  <td>
+                    <div className="d-inline-flex align-items-center gap-2">
+                      <div className="form-check form-switch mb-0">
+                        <input
+                          type="checkbox"
+                          role="switch"
+                          className="form-check-input category-toggle"
+                          checked={product.is_sale}
+                          aria-label={`${product.is_sale ? "Tắt" : "Bật"} sale cho ${product.name}`}
+                          onChange={() => handleToggleSale(product)}
+                        />
+                      </div>
+                      <span className={product.is_sale ? "text-danger fw-semibold" : "text-muted"}>{product.is_sale ? "Đang sale" : "Tắt"}</span>
+                    </div>
+                  </td>
                   <td>{product.qty}</td>
                   <td>
                     <div className="d-inline-flex align-items-center gap-2">

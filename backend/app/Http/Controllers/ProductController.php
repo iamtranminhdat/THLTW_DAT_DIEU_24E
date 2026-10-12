@@ -93,6 +93,9 @@ class ProductController extends Controller
     {
         $data = $request->validated();
         $data['updated_by'] = Auth::id() ?? 1;
+        if (! $data['is_sale'] && $product->is_sale) {
+            $data['price_sale'] = null;
+        }
         unset($data['image']);
         $oldImage = null;
 
@@ -117,6 +120,26 @@ class ProductController extends Controller
     {
         $product->update([
             'status' => $product->status ? 0 : 1,
+            'updated_by' => Auth::id() ?? 1,
+        ]);
+        $product->load(['category', 'brand']);
+
+        return new ProductResource($product);
+    }
+
+    public function toggleSale(Product $product)
+    {
+        $isSale = ! $product->is_sale;
+
+        if ($isSale && (! $product->price_sale || $product->price_sale >= $product->price_buy)) {
+            return response()->json([
+                'message' => 'Không thể bật sale. Hãy sửa giá sale nhỏ hơn giá bán trước.',
+                'errors' => ['price_sale' => ['Giá sale phải nhỏ hơn giá bán.']],
+            ], 422);
+        }
+
+        $product->update([
+            'is_sale' => $isSale,
             'updated_by' => Auth::id() ?? 1,
         ]);
         $product->load(['category', 'brand']);

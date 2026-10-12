@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreProductRequest extends FormRequest
 {
@@ -19,7 +20,14 @@ class StoreProductRequest extends FormRequest
             'name' => ['required', 'string', 'max:1000', 'unique:products,name'],
             'slug' => ['nullable', 'string', 'max:1000', 'unique:products,slug'],
             'price_buy' => ['required', 'numeric', 'min:0'],
-            'price_sale' => ['required', 'numeric', 'lt:price_buy'],
+            'is_sale' => ['required', 'boolean'],
+            'price_sale' => [
+                'nullable',
+                Rule::requiredIf($this->boolean('is_sale')),
+                'numeric',
+                'min:0',
+                Rule::when($this->boolean('is_sale'), 'lt:price_buy'),
+            ],
             'image' => ['required', 'image', 'max:2048'],
             'qty' => ['required', 'integer', 'min:0'],
             'detail' => ['required', 'string'],
@@ -39,7 +47,7 @@ class StoreProductRequest extends FormRequest
             'name.unique' => 'Tên món ăn đã tồn tại.',
             'slug.unique' => 'Đường dẫn đã tồn tại.',
             'price_buy.required' => 'Vui lòng nhập giá bán.',
-            'price_sale.required' => 'Vui lòng nhập giá sale.',
+            'price_sale.required' => 'Vui lòng nhập giá sale khi bật giảm giá.',
             'price_sale.lt' => 'Giá sale phải nhỏ hơn giá bán.',
             'image.required' => 'Vui lòng chọn ảnh món ăn.',
             'image.image' => 'File tải lên phải là ảnh.',

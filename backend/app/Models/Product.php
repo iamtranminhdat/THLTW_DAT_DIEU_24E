@@ -17,6 +17,7 @@ class Product extends Model
         'slug',
         'price_buy',
         'price_sale',
+        'is_sale',
         'image',
         'qty',
         'detail',
@@ -31,6 +32,7 @@ class Product extends Model
         'brand_id' => 'integer',
         'price_buy' => 'float',
         'price_sale' => 'float',
+        'is_sale' => 'boolean',
         'qty' => 'integer',
         'status' => 'integer',
     ];

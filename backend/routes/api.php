@@ -4,6 +4,7 @@ use App\Http\Controllers\BrandController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Http\Request;
@@ -24,6 +25,9 @@ Route::get('/ping', function () {
     return response()->json(['message' => 'API đang hoạt động!']);
 });
 
+Route::get('/home', [HomeController::class, 'index']);
+
+Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 Route::prefix('admin/users')->group(function () {
     Route::get('/', [AdminUserController::class, 'index']);
     Route::patch('{user}/status', [AdminUserController::class, 'toggleStatus'])->whereNumber('user');
@@ -48,6 +52,7 @@ Route::prefix('admin/products')->group(function () {
     Route::patch('{id}/restore', [ProductController::class, 'restore'])->whereNumber('id');
     Route::delete('{id}/force', [ProductController::class, 'forceDelete'])->whereNumber('id');
     Route::patch('{product}/status', [ProductController::class, 'toggleStatus'])->whereNumber('product');
+    Route::patch('{product}/sale', [ProductController::class, 'toggleSale'])->whereNumber('product');
     Route::get('/', [ProductController::class, 'index']);
     Route::post('/', [ProductController::class, 'store']);
     Route::get('{product}', [ProductController::class, 'show'])->whereNumber('product');
