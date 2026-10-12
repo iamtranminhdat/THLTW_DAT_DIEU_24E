@@ -12,13 +12,13 @@ export default function Footer() {
           <div className="col-6 col-md-2">
             <h6>Khám phá</h6>
             <ul className="list-unstyled small">
-              <li><Link href="/san-pham">Thực đơn</Link></li><li><Link href="/bai-viet">Bài viết</Link></li><li><Link href="/lien-he">Liên hệ</Link></li>
+              <li><Link href="/products">Thực đơn</Link></li><li><Link href="/articles">Bài viết</Link></li><li><Link href="/contact">Liên hệ</Link></li>
             </ul>
           </div>
           <div className="col-6 col-md-3">
             <h6>Hỗ trợ</h6>
             <ul className="list-unstyled small">
-              <li><Link href="/bai-viet">Chính sách giao hàng</Link></li><li><Link href="/admin">Trang quản trị</Link></li>
+              <li><Link href="/articles">Chính sách giao hàng</Link></li><li><Link href="/admin">Trang quản trị</Link></li>
             </ul>
           </div>
           <div className="col-md-3 small">

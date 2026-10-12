@@ -32,7 +32,7 @@ export default function CartTable() {
                         <div className="d-flex gap-3 align-items-center">
                           <Img src={p.image} className="thumb" />
                           <div>
-                            <Link href={`/san-pham/${p.slug}`} className="dish-name">{p.name}</Link>
+                            <Link href={`/products/${p.slug}`} className="dish-name">{p.name}</Link>
                             <div className="small text-muted">{categoryName(p.categoryId)}</div>
                           </div>
                         </div>
@@ -48,10 +48,10 @@ export default function CartTable() {
             </table>
           </div>
         )}
-        <Link href="/san-pham" className="btn btn-outline-dark"><i className="bi bi-arrow-left"></i> Tiếp tục chọn món</Link>
+        <Link href="/products" className="btn btn-outline-dark"><i className="bi bi-arrow-left"></i> Tiếp tục chọn món</Link>
       </div>
       <div className="col-lg-4">
-        <OrderSummary sum={sum} action={<Link href="/thanh-toan" className="btn btn-brand w-100">Tiến hành đặt hàng</Link>} />
+        <OrderSummary sum={sum} action={<Link href="/checkout" className="btn btn-brand w-100">Tiến hành đặt hàng</Link>} />
       </div>
     </div>
   );

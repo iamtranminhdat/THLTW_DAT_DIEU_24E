@@ -15,7 +15,7 @@ export default function RegisterPage() {
           <Field label="Nhập lại mật khẩu" type="password" />
         </div>
         <button className="btn btn-brand w-100 mt-4">Tạo tài khoản</button>
-        <div className="small text-center mt-3">Đã có tài khoản? <Link href="/dang-nhap">Đăng nhập</Link></div>
+        <div className="small text-center mt-3">Đã có tài khoản? <Link href="/login">Đăng nhập</Link></div>
       </div>
     </div>
   );

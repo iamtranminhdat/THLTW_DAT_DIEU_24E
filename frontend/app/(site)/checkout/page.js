@@ -10,7 +10,7 @@ const sum = [[1, 2], [19, 1], [21, 2]].reduce((s, [id, q]) => s + findProduct(id
 export default function CheckoutPage() {
   return (
     <>
-      <Crumb items={[["Giỏ hàng", "/gio-hang"], ["Đặt hàng"]]} />
+      <Crumb items={[["Giỏ hàng", "/cart"], ["Đặt hàng"]]} />
       <div className="container">
         <div className="row g-4">
           <div className="col-lg-8">

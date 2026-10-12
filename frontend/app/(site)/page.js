@@ -26,31 +26,31 @@ export default function HomePage() {
         </div>
       </div>
 
-      <Section title="Danh mục món ăn" more="/san-pham">
+      <Section title="Danh mục món ăn" more="/products">
         <div className="row g-3">
           {categories.slice(0, 6).map((c) => (
             <div className="col-6 col-md-3 col-lg-2" key={c.id}>
-              <Link href="/san-pham" className="cat-tile"><Img src={c.image} alt={c.name} /><span>{c.name}</span></Link>
+              <Link href="/products" className="cat-tile"><Img src={c.image} alt={c.name} /><span>{c.name}</span></Link>
             </div>
           ))}
         </div>
       </Section>
 
-      <Section title="Món được gọi nhiều" more="/san-pham"><ProductGrid items={products.slice(0, 8)} /></Section>
+      <Section title="Món được gọi nhiều" more="/products"><ProductGrid items={products.slice(0, 8)} /></Section>
 
       <section className="container mt-5">
         <div className="combo-band">
           <div>
             <h2>Combo gia đình 3-4 người</h2>
             <p>Cơm, 3 món mặn, canh và rau cho cả nhà. Tiết kiệm đến 20%.</p>
-            <Link href="/san-pham" className="btn btn-light">Xem combo</Link>
+            <Link href="/products" className="btn btn-light">Xem combo</Link>
           </div>
           <Img src="/images/products/combo-4.jpg" />
         </div>
       </section>
 
       <Section title="Món chay & thanh đạm"><ProductGrid items={[14, 15, 12, 19].map(findProduct)} /></Section>
-      <Section title="Góc bếp nhà" more="/bai-viet"><PostGrid items={posts.slice(0, 3)} /></Section>
+      <Section title="Góc bếp nhà" more="/articles"><PostGrid items={posts.slice(0, 3)} /></Section>
     </>
   );
 }

@@ -1,45 +1,28 @@
-export function getAxiosConfig(options = {}) {
-  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
-
-  return {
-    ...options,
-    baseURL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api",
-    timeout: options.timeout ?? 15000,
-    headers: {
-      Accept: "application/json",
-      ...options.headers,
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-  };
-}
-
-export async function apiRequest(request) {
-  try {
-    return await request;
-  } catch (error) {
-    const status = error.response?.status ?? 0;
-    const data = error.response?.data ?? {};
-    const errors = Object.fromEntries(
-      Object.entries(data.errors ?? {}).map(([field, messages]) => [
-        field,
-        Array.isArray(messages) ? messages[0] : messages,
-      ]),
-    );
-
-    const message = status === 0
-      ? error.code === "ECONNABORTED"
-        ? "Máy chủ phản hồi quá lâu. Hãy thử lại."
-        : "Không kết nối được máy chủ. Hãy kiểm tra backend đã chạy chưa (hoặc cấu hình CORS)."
-      : data.message ?? error.message ?? "Có lỗi xảy ra.";
-
-    throw Object.assign(new Error(message, { cause: error }), { status, errors });
+import axios from "axios";
+ 
+// Tạo một "bản axios" riêng cho dự án, cấu hình sẵn địa chỉ API và header chung
+const api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL, // http://localhost:8000/api
+  headers: {
+    Accept: "application/json", // bắt Laravel luôn trả về JSON, kể cả khi lỗi
+  },
+  timeout: 10000, // quá 10 giây không phản hồi thì báo lỗi
+});
+ 
+export default api;
+ 
+// Lấy câu thông báo lỗi dễ hiểu từ lỗi axios
+export function getErrorMessage(error) {
+  if (error.response) {
+    // Server có trả lời nhưng mã lỗi 4xx, 5xx
+    return error.response.data?.message || `Lỗi ${error.response.status}`;
   }
+  // Không nhận được phản hồi: backend chưa chạy, sai địa chỉ, bị chặn CORS...
+  return "Không kết nối được API. Kiểm tra backend Laravel đã chạy chưa.";
 }
-
-export function getErrorMessage(error, fallback = "Có lỗi xảy ra.") {
-  return error?.message || fallback;
-}
-
+ 
+// Lỗi 422 của Laravel: { errors: { name: ["..."] } }  ->  { name: "..." }
 export function getFieldErrors(error) {
-  return error?.errors ?? {};
+  const errors = error.response?.data?.errors || {};
+  return Object.fromEntries(Object.entries(errors).map(([field, list]) => [field, list[0]]));
 }

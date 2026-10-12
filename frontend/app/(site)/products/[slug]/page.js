@@ -18,7 +18,7 @@ export default async function ProductDetailPage({ params }) {
     .slice(0, 4);
   return (
     <>
-      <Crumb items={[["Thực đơn", "/san-pham"], [categoryName(p.categoryId)], [p.name]]} />
+      <Crumb items={[["Thực đơn", "/products"], [categoryName(p.categoryId)], [p.name]]} />
       <div className="container">
         <div className="row g-4">
           <div className="col-md-6"><Img src={p.image} alt={p.name} className="img-fluid rounded" /></div>

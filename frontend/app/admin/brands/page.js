@@ -1,16 +1,43 @@
-import Img from "@/components/Img";
-import { AdminList, RowActions, Visible } from "@/components/admin/ui";
-import { brands, products } from "@/lib/data";
+import Link from "next/link";
+import { Plus, Trash2 } from "lucide-react";
+import CategoryTable from "@/components/admin/BrandTable";
 
-export default function AdminBrandsPage() {
+export const metadata = { title: "Thương hiệu" };
+
+const NOTICES = {
+  created: "Đã thêm thương hiệu mới.",
+  updated: "Đã cập nhật thương hiệu.",
+};
+
+export default async function AdminAdminBrandsPage({ searchParams }) {
+  const { success } = await searchParams; // ?success=created | updated
+
   return (
-    <AdminList title="Bếp nấu" action={{ href: "#", label: "Thêm bếp nấu" }} heads={["#", "Logo", "Tên", "Mô tả", "Số món", "Trạng thái", ""]}>
-      {brands.map((b) => (
-        <tr key={b.id}>
-          <td>{b.id}</td><td><Img src={b.image} className="thumb sm" /></td><td>{b.name}</td><td className="small text-muted">{b.description}</td>
-          <td>{products.filter((p) => p.brandId === b.id).length}</td><td><Visible /></td><RowActions />
-        </tr>
-      ))}
-    </AdminList>
+    <div className="d-flex flex-column gap-3">
+      <div className="d-flex align-items-center justify-content-between">
+        <h1 className="h4 mb-0">Thương hiệu</h1>
+
+        <div className="d-flex align-items-center gap-2">
+          <Link
+            href="/admin/brands/trash"
+            className="btn btn-outline-danger d-inline-flex align-items-center gap-2"
+            aria-label="Mở thùng rác thương hiệu"
+            title="Thùng rác"
+          >
+            <Trash2 size={16} />
+            Thùng rác
+          </Link>
+          <Link
+            href="/admin/brands/create"
+            className="btn btn-brand d-inline-flex align-items-center gap-2"
+          >
+            <Plus size={16} />
+            Thêm thương hiệu
+          </Link>
+        </div>
+      </div>
+
+      <CategoryTable initialNotice={NOTICES[success] ?? ""} />
+    </div>
   );
 }
