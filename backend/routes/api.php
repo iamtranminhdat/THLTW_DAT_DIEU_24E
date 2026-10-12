@@ -3,6 +3,7 @@
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Http\Request;
@@ -23,7 +24,12 @@ Route::get('/ping', function () {
     return response()->json(['message' => 'API đang hoạt động!']);
 });
 
-Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+Route::prefix('admin/users')->group(function () {
+    Route::get('/', [AdminUserController::class, 'index']);
+    Route::patch('{user}/status', [AdminUserController::class, 'toggleStatus'])->whereNumber('user');
+    Route::get('{user}', [AdminUserController::class, 'show'])->whereNumber('user');
+});
+
 Route::prefix('admin/categories')->group(function () {
     Route::get('trashed', [CategoryController::class, 'trashed']);
     Route::patch('{id}/restore', [CategoryController::class, 'restore'])->whereNumber('id');
