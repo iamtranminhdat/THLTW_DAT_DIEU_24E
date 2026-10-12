@@ -60,19 +60,19 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      <Section title="Sản phẩm mới" more="/products">
+      <Section title="Sản phẩm mới" more="/products?section=new">
         {homeProducts === null
           ? <p className="text-muted">Chưa tải được sản phẩm. Vui lòng kiểm tra kết nối API.</p>
           : newProducts.length ? <ProductGrid items={newProducts} /> : <p className="text-muted">Chưa có sản phẩm mới.</p>}
       </Section>
 
-      <Section title="Giá sale hấp dẫn" more="/products">
+      <Section title="Giá sale hấp dẫn" more="/products?section=sale">
         {homeProducts === null
           ? <p className="text-muted">Chưa tải được sản phẩm sale. Vui lòng kiểm tra kết nối API.</p>
           : saleProducts.length ? <ProductGrid items={saleProducts} /> : <p className="text-muted">Hiện chưa có sản phẩm giảm giá.</p>}
       </Section>
 
-      <Section title="Sản phẩm hot · Best seller" more="/products">
+      <Section title="Sản phẩm hot · Best seller" more="/products?section=best_seller">
         {homeProducts === null
           ? <p className="text-muted">Chưa tải được sản phẩm bán chạy. Vui lòng kiểm tra kết nối API.</p>
           : bestSellers.length ? <ProductGrid items={bestSellers} /> : <p className="text-muted">Chưa có đơn hoàn thành để xếp hạng bán chạy.</p>}

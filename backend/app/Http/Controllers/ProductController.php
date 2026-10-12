@@ -36,10 +36,28 @@ class ProductController extends Controller
     public function menuIndex(Request $request)
     {
         $perPage = min(max($request->integer('per_page', 12), 1), 100);
-        $query = Product::with(['category', 'brand'])
+        $section = $request->query('section');
+        $query = Product::query()
+            ->select('products.*')
+            ->with(['category', 'brand'])
             ->where('status', 1)
             ->whereHas('category', fn ($q) => $q->where('status', 1))
             ->whereHas('brand', fn ($q) => $q->where('status', 1));
+
+        if ($section === 'sale') {
+            $query->where('is_sale', true)
+                ->whereNotNull('price_sale')
+                ->where('price_sale', '>', 0)
+                ->whereColumn('price_sale', '<', 'price_buy');
+        } elseif ($section === 'best_seller') {
+            $query->join('orderdetail', 'orderdetail.product_id', '=', 'products.id')
+                ->join('orders', 'orders.id', '=', 'orderdetail.order_id')
+                ->where('orders.status', 3)
+                ->whereNull('orders.deleted_at')
+                ->groupBy('products.id')
+                ->orderByRaw('SUM(orderdetail.qty) DESC')
+                ->orderBy('products.id');
+        }
 
         if ($keyword = trim((string) $request->query('keyword', ''))) {
             $query->where(fn ($q) => $q
@@ -64,12 +82,14 @@ class ProductController extends Controller
             $query->whereRaw('COALESCE(price_sale, price_buy) <= ?', [$request->input('max_price')]);
         }
 
-        match ($request->query('sort', 'newest')) {
-            'price_asc' => $query->orderByRaw('COALESCE(price_sale, price_buy) asc')->orderByDesc('id'),
-            'price_desc' => $query->orderByRaw('COALESCE(price_sale, price_buy) desc')->orderByDesc('id'),
-            'name_asc' => $query->orderBy('name'),
-            default => $query->orderByDesc('id'),
-        };
+        if ($section !== 'best_seller') {
+            match ($request->query('sort', 'newest')) {
+                'price_asc' => $query->orderByRaw('COALESCE(price_sale, price_buy) asc')->orderByDesc('id'),
+                'price_desc' => $query->orderByRaw('COALESCE(price_sale, price_buy) desc')->orderByDesc('id'),
+                'name_asc' => $query->orderBy('name'),
+                default => $query->orderByDesc('created_at')->orderByDesc('id'),
+            };
+        }
 
         return ProductResource::collection($query->paginate($perPage));
     }
