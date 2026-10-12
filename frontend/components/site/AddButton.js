@@ -10,7 +10,7 @@ export default function AddButton({ large = false }) {
   const pathname = usePathname();
   const handleAdd = () => {
     if (!ready) return;
-    if (!user) {
+    if (!user || user.role !== "customer") {
       router.push(`/login?next=${encodeURIComponent(pathname || "/products")}`);
       return;
     }

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 
 export async function proxy(request) {
+  if (request.nextUrl.pathname === "/admin/login") return NextResponse.next();
+
   const cookieToken = request.cookies.get("auth_token")?.value;
   let token = cookieToken;
   if (cookieToken) {
@@ -10,7 +12,7 @@ export async function proxy(request) {
       token = cookieToken;
     }
   }
-  const loginUrl = new URL("/login", request.url);
+  const loginUrl = new URL("/admin/login", request.url);
   loginUrl.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
 
   if (!token) return NextResponse.redirect(loginUrl);
@@ -29,7 +31,7 @@ export async function proxy(request) {
     }
 
     const user = await response.json();
-    if (user.role !== "admin") return NextResponse.redirect(new URL("/", request.url));
+    if (user.role !== "admin") return NextResponse.redirect(new URL("/admin/login", request.url));
   } catch {
     return NextResponse.redirect(loginUrl);
   }

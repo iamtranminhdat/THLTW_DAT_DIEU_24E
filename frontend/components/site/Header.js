@@ -21,7 +21,7 @@ export default function Header() {
   return (
     <>
       <div className="topbar py-2">
-        <div className="container d-flex flex-wrap align-items-center gap-3">
+        <div className="container header-inner d-flex align-items-center gap-3">
           <Link href="/" className="logo"><i className="bi bi-bowl-rice"></i> Cơm Gia Đình</Link>
           <form className="flex-grow-1 search" action="/products">
             <div className="input-group">
@@ -29,22 +29,25 @@ export default function Header() {
               <button className="btn btn-brand" suppressHydrationWarning><i className="bi bi-search"></i></button>
             </div>
           </form>
-          <span className="small d-none d-lg-block"><i className="bi bi-telephone"></i> 0901 234 567</span>
-          <Link href="/cart" className="btn btn-outline-dark position-relative">
-            <i className="bi bi-bag"></i> Giỏ hàng
+          <a href="tel:0901234567" className="btn btn-outline-dark header-icon d-none d-lg-inline-flex" aria-label="Gọi 0901 234 567" title="Gọi 0901 234 567">
+            <i className="bi bi-telephone"></i>
+          </a>
+          <Link href="/cart" className="btn btn-outline-dark header-icon position-relative" aria-label={`Giỏ hàng (${count} món)`} title="Giỏ hàng">
+            <i className="bi bi-bag"></i>
             <span className="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle">{count}</span>
           </Link>
           {!ready || !user ? (
-            <Link href="/login" className="btn btn-link text-dark"><i className="bi bi-person-circle"></i> Đăng nhập</Link>
+            <Link href="/login" className="btn btn-outline-dark header-icon" aria-label="Đăng nhập người dùng" title="Đăng nhập người dùng"><i className="bi bi-person-circle"></i></Link>
+          ) : user.role === "admin" ? (
+            <div className="header-actions d-flex align-items-center gap-2">
+              <Link href="/login" className="btn btn-outline-dark header-icon" aria-label="Đăng nhập người dùng" title="Đăng nhập người dùng"><i className="bi bi-person-plus"></i></Link>
+              <Link href="/admin" className="btn btn-brand header-icon" aria-label="Trang quản trị" title="Trang quản trị"><i className="bi bi-speedometer2" /></Link>
+              <button type="button" onClick={handleLogout} className="btn btn-outline-dark header-icon" aria-label="Đăng xuất quản trị" title="Đăng xuất quản trị"><i className="bi bi-box-arrow-right" /></button>
+            </div>
           ) : (
-            <div className="d-flex align-items-center gap-2">
-              <span className="small">{user.name}</span>
-              <button type="button" onClick={handleLogout} className="btn btn-sm btn-outline-dark">Đăng xuất</button>
-              {String(user.role).toLowerCase() === "admin" && (
-                <Link href="/admin" className="btn btn-sm btn-brand text-nowrap" aria-label="Mở trang quản trị">
-                  <i className="bi bi-speedometer2 me-1" /> Trang Admin
-                </Link>
-              )}
+            <div className="header-actions d-flex align-items-center gap-2">
+              <span className="header-icon user-avatar" aria-label={user.name} title={user.name}><i className="bi bi-person-circle"></i></span>
+              <button type="button" onClick={handleLogout} className="btn btn-outline-dark header-icon" aria-label="Đăng xuất" title="Đăng xuất"><i className="bi bi-box-arrow-right" /></button>
             </div>
           )}
         </div>

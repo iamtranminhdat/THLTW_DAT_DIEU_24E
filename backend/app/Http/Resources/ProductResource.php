@@ -16,6 +16,7 @@ class ProductResource extends JsonResource
             'slug'        => $this->slug,
             'price_buy'   => $this->price_buy,
             'price_sale'  => $this->price_sale,
+            'is_sale'     => (bool) $this->is_sale,
             'image'       => $this->image
                 ? (str_starts_with($this->image, 'http')
                     ? $this->image

@@ -32,6 +32,16 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request): JsonResponse
     {
+        return $this->authenticate($request, 'customer');
+    }
+
+    public function adminLogin(LoginRequest $request): JsonResponse
+    {
+        return $this->authenticate($request, 'admin');
+    }
+
+    private function authenticate(LoginRequest $request, string $requiredRole): JsonResponse
+    {
         $field = filter_var($request->login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
         $user = User::where($field, $request->login)->first();
@@ -44,8 +54,12 @@ class AuthController extends Controller
             return response()->json(['message' => 'Tài khoản đã bị khóa hoặc chưa kích hoạt'], 403);
         }
 
-        if (! in_array($user->role, ['customer', 'admin'], true)) {
-            return response()->json(['message' => 'Tài khoản không được phép đăng nhập'], 403);
+        if ($user->role !== $requiredRole) {
+            $message = $requiredRole === 'admin'
+                ? 'Tài khoản này không có quyền quản trị.'
+                : 'Tài khoản quản trị vui lòng đăng nhập tại trang quản trị.';
+
+            return response()->json(['message' => $message], 403);
         }
 
         $token = $user->createToken('auth_token')->plainTextToken;

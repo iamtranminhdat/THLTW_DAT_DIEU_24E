@@ -4,15 +4,23 @@ import AddButton from "./AddButton";
 import { fmt, categoryName } from "@/lib/data";
 
 export function ProductCard({ p }) {
+  const hasSale = Boolean(p.isSale) && Number(p.priceSale) > 0 && Number(p.priceSale) < Number(p.priceBuy);
+  const discountPercent = hasSale ? Math.round((1 - Number(p.priceSale) / Number(p.priceBuy)) * 100) : 0;
   return (
     <div className="col-6 col-md-4 col-lg-3">
       <div className="card dish h-100">
-        <Link href={`/products/${p.slug}`}><Img src={p.image} alt={p.name} className="card-img-top" /></Link>
+        <Link href={`/products/${p.slug}`} className="dish-image-link">
+          <Img src={p.image} alt={p.name} className="card-img-top" />
+          {hasSale && <span className="dish-sale-sticker">SALE -{discountPercent}%</span>}
+        </Link>
         <div className="card-body d-flex flex-column">
-          <div className="small text-muted">{categoryName(p.categoryId)}</div>
+          <div className="small text-muted">{p.category?.name || categoryName(p.categoryId)}</div>
           <Link className="dish-name" href={`/products/${p.slug}`}>{p.name}</Link>
           <div className="mt-auto d-flex justify-content-between align-items-center pt-2">
-            <span className="price">{fmt(p.priceSale)}</span>
+            <div className="d-flex flex-column">
+              <span className="price">{fmt(hasSale ? p.priceSale : (p.priceSale || p.priceBuy))}</span>
+              {hasSale && <del className="small text-muted">{fmt(p.priceBuy)}</del>}
+            </div>
             <AddButton />
           </div>
         </div>

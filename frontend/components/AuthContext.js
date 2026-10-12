@@ -38,8 +38,9 @@ export function AuthProvider({ children }) {
       .finally(() => setReady(true));
   }, []);
 
-  const login = useCallback(async (credentials) => {
-    const { data } = await api.post("/auth/login", credentials);
+  const login = useCallback(async (credentials, audience = "customer") => {
+    const endpoint = audience === "admin" ? "/auth/admin/login" : "/auth/login";
+    const { data } = await api.post(endpoint, credentials);
     saveSession(data);
     setUser(data.user);
     return data.user;
