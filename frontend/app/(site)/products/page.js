@@ -15,7 +15,7 @@ export default function MenuPage() {
               <h6>Danh mục</h6>
               <div className="list-group list-group-flush">
                 {categories.map((c, i) => (
-                  <Link key={c.id} href="/san-pham" className={`list-group-item list-group-item-action d-flex justify-content-between ${i === 0 ? "active" : ""}`}>
+                  <Link key={c.id} href="/products" className={`list-group-item list-group-item-action d-flex justify-content-between ${i === 0 ? "active" : ""}`}>
                     {c.name}<span className="small">{products.filter((p) => p.categoryId === c.id).length}</span>
                   </Link>
                 ))}

@@ -1,0 +1,15 @@
+import api from "@/lib/axios";
+
+const URL = "/orders";
+
+const orderService = {
+  getAll: (params) => api.get(URL, { params }),
+  getTrash: (params) => api.get(`${URL}/trash`, { params }),
+  getById: (id) => api.get(`${URL}/${id}`),
+  updateStatus: (id, status) => api.put(`${URL}/${id}`, { status }),
+  remove: (id) => api.delete(`${URL}/${id}`),
+  restore: (id) => api.post(`${URL}/${id}/restore`),
+  forceDelete: (id) => api.delete(`${URL}/trash/${id}`),
+};
+
+export default orderService;

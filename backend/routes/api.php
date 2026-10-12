@@ -3,6 +3,7 @@
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
@@ -18,4 +19,11 @@ Route::get('/ping', function () {
 
 Route::apiResource('category', CategoryController::class);
 Route::apiResource('product', ProductController::class);
-Route::apiResource('brand', BrandController::class);
+Route::get('orders/trash', [OrderController::class, 'trash']);
+Route::delete('orders/trash/{orderId}', [OrderController::class, 'forceDestroy'])->whereNumber('orderId');
+Route::post('orders/{orderId}/restore', [OrderController::class, 'restore'])->whereNumber('orderId');
+Route::apiResource('orders', OrderController::class)->only(['index', 'show', 'update', 'destroy']);
+Route::get('brands/trash', [BrandController::class, 'trash']);
+Route::delete('brands/trash/{brandId}', [BrandController::class, 'forceDestroy'])->whereNumber('brandId');
+Route::post('brands/{brandId}/restore', [BrandController::class, 'restore'])->whereNumber('brandId');
+Route::apiResource('brands', BrandController::class);

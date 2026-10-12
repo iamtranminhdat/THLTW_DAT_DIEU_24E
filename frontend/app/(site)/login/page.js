@@ -13,7 +13,7 @@ export default function LoginPage() {
           <Field label="Mật khẩu" type="password" />
         </div>
         <button className="btn btn-brand w-100 mt-4">Đăng nhập</button>
-        <div className="small text-center mt-3">Chưa có tài khoản? <Link href="/dang-ky">Đăng ký</Link></div>
+        <div className="small text-center mt-3">Chưa có tài khoản? <Link href="/register">Đăng ký</Link></div>
       </div>
     </div>
   );

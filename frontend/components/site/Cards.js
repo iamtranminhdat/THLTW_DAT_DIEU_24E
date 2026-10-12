@@ -7,10 +7,10 @@ export function ProductCard({ p }) {
   return (
     <div className="col-6 col-md-4 col-lg-3">
       <div className="card dish h-100">
-        <Link href={`/san-pham/${p.slug}`}><Img src={p.image} alt={p.name} className="card-img-top" /></Link>
+        <Link href={`/products/${p.slug}`}><Img src={p.image} alt={p.name} className="card-img-top" /></Link>
         <div className="card-body d-flex flex-column">
           <div className="small text-muted">{categoryName(p.categoryId)}</div>
-          <Link className="dish-name" href={`/san-pham/${p.slug}`}>{p.name}</Link>
+          <Link className="dish-name" href={`/products/${p.slug}`}>{p.name}</Link>
           <div className="mt-auto d-flex justify-content-between align-items-center pt-2">
             <span className="price">{fmt(p.priceSale)}</span>
             <AddButton />
@@ -32,7 +32,7 @@ export const PostGrid = ({ items }) => (
         <div className="card h-100">
           <Img src={p.image} className="card-img-top" />
           <div className="card-body">
-            <Link href="/bai-viet" className="dish-name">{p.title}</Link>
+            <Link href="/articles" className="dish-name">{p.title}</Link>
             <p className="small text-muted mt-2 mb-0">{p.description}</p>
           </div>
         </div>

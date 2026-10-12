@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV = [
-  ["/admin", "bi-speedometer2", "Tổng quan"], ["/admin/don-hang", "bi-receipt", "Đơn hàng"], ["/admin/san-pham", "bi-basket", "Món ăn"],
-  ["/admin/danh-muc", "bi-grid", "Danh mục"], ["/admin/thuong-hieu", "bi-shop", "Bếp nấu"], ["/admin/banner", "bi-images", "Banner"],
-  ["/admin/bai-viet", "bi-journal-text", "Bài viết"], ["/admin/nguoi-dung", "bi-people", "Khách hàng"], ["/admin/lien-he", "bi-chat-dots", "Liên hệ"],
+  ["/admin", "bi-speedometer2", "Tổng quan"], ["/admin/orders", "bi-receipt", "Đơn hàng"], ["/admin/products", "bi-basket", "Món ăn"],
+  ["/admin/categories", "bi-grid", "Danh mục"], ["/admin/brands", "bi-shop", "Bếp nấu"], ["/admin/banner", "bi-images", "Banner"],
+  ["/admin/articles", "bi-journal-text", "Bài viết"], ["/admin/users", "bi-people", "Khách hàng"], ["/admin/contacts", "bi-chat-dots", "Liên hệ"],
 ];
 
 export default function AdminShell({ children }) {

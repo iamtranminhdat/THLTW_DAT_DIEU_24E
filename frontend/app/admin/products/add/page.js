@@ -27,7 +27,7 @@ export default function ProductFormPage() {
         </div>
         <div className="mt-4 d-flex gap-2">
           <button className="btn btn-brand">Lưu món</button>
-          <Link href="/admin/san-pham" className="btn btn-outline-dark">Hủy</Link>
+          <Link href="/admin/products" className="btn btn-outline-dark">Hủy</Link>
         </div>
       </div>
     </>

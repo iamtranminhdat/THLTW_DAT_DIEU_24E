@@ -59,7 +59,7 @@ export default function DashboardPage() {
         </div>
         <div className="col-12">
           <div className="card p-3">
-            <div className="d-flex justify-content-between"><h6>Đơn hàng mới</h6><Link href="/admin/don-hang" className="small">Xem tất cả</Link></div>
+            <div className="d-flex justify-content-between"><h6>Đơn hàng mới</h6><Link href="/admin/orders" className="small">Xem tất cả</Link></div>
             <table className="table mb-0">
               <thead><tr><th>Mã</th><th>Khách hàng</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
               <tbody>
