@@ -42,10 +42,10 @@ class CategoryController extends Controller
     {
         $data = $request->validated();
 
-        $data['slug']       = $data['slug'] ?? Str::slug($data['name']);
-        $data['parent_id']  = $data['parent_id'] ?? 0;
+        $data['slug'] = $data['slug'] ?? Str::slug($data['name']);
+        $data['parent_id'] = $data['parent_id'] ?? 0;
         $data['sort_order'] = $data['sort_order'] ?? 0;
-        $data['status']     = $data['status'] ?? 1;
+        $data['status'] = $data['status'] ?? 1;
         $data['created_by'] = Auth::id() ?? 1; // chưa có đăng nhập admin thì tạm là 1
 
         unset($data['image']);
@@ -91,7 +91,7 @@ class CategoryController extends Controller
         }
 
         try {
-            if (!$category->update($data)) {
+            if (! $category->update($data)) {
                 throw new \RuntimeException('Không thể cập nhật danh mục.');
             }
         } catch (\Throwable $exception) {
@@ -114,7 +114,7 @@ class CategoryController extends Controller
     public function toggleStatus(Category $category)
     {
         $category->update([
-            'status'     => $category->status ? 0 : 1,
+            'status' => $category->status ? 0 : 1,
             'updated_by' => Auth::id() ?? 1,
         ]);
         $category->loadCount('products');
@@ -125,6 +125,12 @@ class CategoryController extends Controller
     // DELETE /api/admin/categories/{category}  -> xóa mềm
     public function destroy(Category $category)
     {
+        if ($category->children()->exists()) {
+            return response()->json([
+                'message' => 'Danh mục còn danh mục con, hãy chuyển hoặc xóa danh mục con trước.',
+            ], 409);
+        }
+
         if ($category->products()->exists()) {
             return response()->json([
                 'message' => 'Danh mục còn món ăn, hãy chuyển món sang danh mục khác trước khi xóa.',
@@ -164,6 +170,18 @@ class CategoryController extends Controller
     {
         $category = Category::onlyTrashed()->findOrFail($id);
 
+        if ($category->children()->withTrashed()->exists()) {
+            return response()->json([
+                'message' => 'Không thể xóa vĩnh viễn danh mục khi vẫn còn danh mục con.',
+            ], 409);
+        }
+
+        if ($category->products()->withTrashed()->exists()) {
+            return response()->json([
+                'message' => 'Không thể xóa vĩnh viễn danh mục khi vẫn còn món ăn liên kết.',
+            ], 409);
+        }
+
         $this->deleteImage($category->image);
         $category->forceDelete();
 
@@ -174,7 +192,7 @@ class CategoryController extends Controller
 
     private function saveImage(UploadedFile $file, string $slug): string
     {
-        $name = Str::slug($slug) . '-' . time() . '.' . $file->extension();
+        $name = Str::slug($slug).'-'.time().'.'.$file->extension();
         $file->move(public_path('images/category'), $name);
 
         return $name;
@@ -182,14 +200,14 @@ class CategoryController extends Controller
 
     private function deleteImage(?string $image): void
     {
-        if (!$image) {
+        if (! $image) {
             return;
         }
 
         $imagePath = parse_url($image, PHP_URL_PATH) ?: $image;
         $fileName = basename(str_replace('\\', '/', $imagePath));
 
-        if (!preg_match('/^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp|gif)$/i', $fileName)) {
+        if (! preg_match('/^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp|gif)$/i', $fileName)) {
             return;
         }
 
@@ -198,6 +216,6 @@ class CategoryController extends Controller
             return;
         }
 
-        File::delete(public_path('images/category/' . $fileName));
+        File::delete(public_path('images/category/'.$fileName));
     }
 }

@@ -1,108 +1,110 @@
-import axios from "axios";
-import { apiRequest, getAxiosConfig } from "@/lib/axios";
+import api, { getErrorMessage } from "@/lib/axios";
 
-const normalize = (c) => {
-  const imagePath = c.image || "";
-  const fileName = imagePath.split("/").pop();
-  const isUploadedImage = /-\d{10,}\.[^/.]+$/.test(fileName);
-  const image = !imagePath
-    ? null
-    : isUploadedImage ||
-        (/^https?:\/\//i.test(imagePath) && !imagePath.includes("/images/category/"))
-      ? imagePath
-      : `/images/categories/${fileName}`;
+const URL = "/admin/categories";
+
+function normalize(category) {
+  const imagePath = category.image || "";
+  const imageName = imagePath.split("/").pop();
+  const isUploadedImage = /-\d{10,}\.[^/.]+$/.test(imageName);
 
   return {
-    ...c,
-    image,
-    order: c.sort_order,
-    productCount: c.products_count ?? 0,
-    status: Boolean(c.status),
+    ...category,
+    image: !imagePath
+      ? null
+      : isUploadedImage || (/^https?:\/\//i.test(imagePath) && !imagePath.includes("/images/category/"))
+        ? imagePath
+        : imagePath.startsWith("/images/categories/")
+          ? imagePath
+          : `/images/categories/${imageName}`,
+    parent_id: Number(category.parent_id) || null,
+    order: Number(category.sort_order) || 0,
+    productCount: Number(category.products_count) || 0,
+    status: Number(category.status) === 1,
   };
-};
-
-const run = (promise) =>
-  apiRequest(promise).catch((err) => {
-    if (err.errors?.sort_order) {
-      err.errors.order = err.errors.sort_order;
-      delete err.errors.sort_order;
-    }
-    throw err;
-  });
-
-function toFormData({ name, slug, description, order, status, imageFile, parent_id }) {
-  const fd = new FormData();
-  fd.append("name", name);
-  fd.append("slug", slug);
-  fd.append("description", description ?? "");
-  fd.append("parent_id", parent_id ?? 0);
-  fd.append("sort_order", order);
-  fd.append("status", status ? 1 : 0);
-  if (imageFile) fd.append("image", imageFile);
-  return fd;
 }
 
-export const getCategories = async () => {
-  const res = await apiRequest(axios.get("/admin/categories", getAxiosConfig({ params: { per_page: 100 } })));
-  return res.data.data.map(normalize);
-};
+function throwApiError(error) {
+  const apiError = new Error(error.response?.data?.message || getErrorMessage(error));
+  apiError.status = error.response?.status;
+  apiError.errors = Object.fromEntries(
+    Object.entries(error.response?.data?.errors || {}).map(([field, messages]) => [
+      field === "sort_order" ? "order" : field,
+      Array.isArray(messages) ? messages[0] : messages,
+    ]),
+  );
+  throw apiError;
+}
 
-export const getCategoriesPaged = async ({
-  page = 1,
-  perPage = 5,
-  keyword = "",
-  status = "", // "" = tất cả, "1" = hiển thị, "0" = ẩn
-} = {}) => {
+async function request(promise) {
+  try {
+    return await promise;
+  } catch (error) {
+    throwApiError(error);
+  }
+}
+
+function toFormData({ name, slug, description, order, status, imageFile, parent_id }) {
+  const formData = new FormData();
+  formData.append("name", name);
+  formData.append("slug", slug);
+  formData.append("description", description ?? "");
+  formData.append("parent_id", parent_id ?? 0);
+  formData.append("sort_order", order);
+  formData.append("status", status ? 1 : 0);
+  if (imageFile) formData.append("image", imageFile);
+  return formData;
+}
+
+export async function getCategories() {
+  const response = await request(api.get(URL, { params: { per_page: 100 } }));
+  return response.data.data.map(normalize);
+}
+
+export async function getCategoriesPaged({ page = 1, perPage = 10, keyword = "", status = "" } = {}) {
   const params = { page, per_page: perPage };
   if (keyword.trim()) params.keyword = keyword.trim();
   if (status !== "") params.status = status;
 
-  const res = await apiRequest(axios.get("/admin/categories", getAxiosConfig({ params })));
+  const response = await request(api.get(URL, { params }));
+  return { items: response.data.data.map(normalize), meta: response.data.meta };
+}
 
-  return {
-    items: res.data.data.map(normalize),
-    meta: res.data.meta,
-  };
-};
+export async function getCategory(id) {
+  const response = await request(api.get(`${URL}/${id}`));
+  return normalize(response.data.data);
+}
 
-export const getCategory = async (id) => {
-  const res = await apiRequest(axios.get(`/admin/categories/${id}`, getAxiosConfig()));
-  return normalize(res.data.data);
-};
+export async function createCategory(data) {
+  const response = await request(api.post(URL, toFormData(data)));
+  return normalize(response.data.data);
+}
 
-export const createCategory = async (data) => {
-  const res = await run(
-    axios.post("/admin/categories", toFormData(data), getAxiosConfig()),
-  );
-  return normalize(res.data.data);
-};
+export async function updateCategory(id, data) {
+  const formData = toFormData(data);
+  formData.append("_method", "PUT");
+  const response = await request(api.post(`${URL}/${id}`, formData));
+  return normalize(response.data.data);
+}
 
-export const updateCategory = async (id, data) => {
-  const fd = toFormData(data);
-  fd.append("_method", "PUT");
-  const res = await run(axios.post(`/admin/categories/${id}`, fd, getAxiosConfig()));
-  return normalize(res.data.data);
-};
+export async function toggleCategoryStatus(id) {
+  const response = await request(api.patch(`${URL}/${id}/status`));
+  return normalize(response.data.data);
+}
 
-export const toggleCategoryStatus = async (id) => {
-  const res = await apiRequest(axios.patch(`/admin/categories/${id}/status`, {}, getAxiosConfig()));
-  return normalize(res.data.data);
-};
+export async function deleteCategory(id) {
+  return request(api.delete(`${URL}/${id}`));
+}
 
-export const deleteCategory = async (id) => {
-  await apiRequest(axios.delete(`/admin/categories/${id}`, getAxiosConfig()));
-};
+export async function getTrashedCategories() {
+  const response = await request(api.get(`${URL}/trashed`, { params: { per_page: 100 } }));
+  return response.data.data.map(normalize);
+}
 
-export const getTrashedCategories = async () => {
-  const res = await apiRequest(axios.get("/admin/categories/trashed", getAxiosConfig({ params: { per_page: 100 } })));
-  return res.data.data.map(normalize);
-};
+export async function restoreCategory(id) {
+  const response = await request(api.patch(`${URL}/${id}/restore`));
+  return normalize(response.data.data);
+}
 
-export const restoreCategory = async (id) => {
-  const res = await apiRequest(axios.patch(`/admin/categories/${id}/restore`, {}, getAxiosConfig()));
-  return normalize(res.data.data);
-};
-
-export const forceDeleteCategory = async (id) => {
-  await apiRequest(axios.delete(`/admin/categories/${id}/force`, getAxiosConfig()));
-};
+export async function forceDeleteCategory(id) {
+  return request(api.delete(`${URL}/${id}/force`));
+}

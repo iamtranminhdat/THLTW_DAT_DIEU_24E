@@ -21,7 +21,7 @@ class ProductResource extends JsonResource
                     ? $this->image
                     : (str_contains($this->image, '/')
                         ? asset($this->image)
-                        : asset('images/product/' . $this->image)))
+                        : asset('brand/' . $this->image)))
                 : null,
             'qty'         => $this->qty,
             'detail'      => $this->detail,

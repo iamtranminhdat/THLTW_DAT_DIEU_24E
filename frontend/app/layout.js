@@ -18,7 +18,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="vi" className={font.variable}>
+    <html lang="vi" className={font.variable} data-scroll-behavior="smooth">
       <body>
         <CartProvider>{children}</CartProvider>
         <BootstrapJs />

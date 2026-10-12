@@ -45,6 +45,10 @@ class ProductController extends Controller
             $query->where('category_id', $request->integer('category_id'));
         }
 
+        if ($request->filled('brand_id')) {
+            $query->where('brand_id', $request->integer('brand_id'));
+        }
+
         return ProductResource::collection(
             $query->orderByDesc('id')->paginate($perPage)
         );
@@ -90,9 +94,10 @@ class ProductController extends Controller
         $data = $request->validated();
         $data['updated_by'] = Auth::id() ?? 1;
         unset($data['image']);
+        $oldImage = null;
 
         if ($request->hasFile('image')) {
-            $this->deleteImage($product->image);
+            $oldImage = $product->image;
             $data['image'] = $this->saveImage(
                 $request->file('image'),
                 $data['slug'] ?? $product->slug
@@ -100,6 +105,9 @@ class ProductController extends Controller
         }
 
         $product->update($data);
+        if ($oldImage && $product->image !== $oldImage) {
+            $this->deleteImage($oldImage);
+        }
         $product->load(['category', 'brand']);
 
         return new ProductResource($product);
@@ -155,7 +163,7 @@ class ProductController extends Controller
 
     private function saveImage(UploadedFile $file, string $slug): string
     {
-        $directory = public_path('images/product');
+        $directory = public_path('brand');
         File::ensureDirectoryExists($directory);
         $name = Str::slug($slug).'-'.time().'.'.$file->extension();
         $file->move($directory, $name);
@@ -165,10 +173,12 @@ class ProductController extends Controller
 
     private function deleteImage(?string $image): void
     {
-        if (!$image || basename($image) !== $image) {
+        if (! $image || basename($image) !== $image) {
             return;
         }
 
+        File::delete(public_path('brand/'.$image));
+        // Dọn được cả ảnh cũ đã lưu trước khi chuyển sang thư mục public/brand.
         File::delete(public_path('images/product/'.$image));
     }
 }

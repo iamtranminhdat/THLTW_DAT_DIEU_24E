@@ -6,6 +6,7 @@ import { Pencil, Trash2 } from "lucide-react";
 
 import brandService from "@/services/brandServices";
 import { getErrorMessage } from "@/lib/axios";
+import { getBrandImageUrl } from "@/lib/brandImage";
 
 export default function BrandTable({ initialNotice = "" }) {
   const [brands, setBrands] = useState([]);
@@ -132,11 +133,7 @@ export default function BrandTable({ initialNotice = "" }) {
 
             <tbody>
               {brands.map((brand) => {
-                const imageSrc = brand.image
-                  ? brand.image.startsWith("/")
-                    ? brand.image
-                    : `/images/brands/${brand.image}`
-                  : "";
+                const imageSrc = getBrandImageUrl(brand.image);
 
                 return (
                   <tr key={brand.id}>

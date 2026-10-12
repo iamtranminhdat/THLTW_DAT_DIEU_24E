@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import brandService from "@/services/brandServices";
 import { getErrorMessage, getFieldErrors } from "@/lib/axios";
 import { toSlug } from "@/lib/format";
+import { getBrandImageUrl } from "@/lib/brandImage";
 
 const emptyForm = {
   name: "",
@@ -33,22 +34,6 @@ function Field({ label, error, hint, children }) {
       )}
     </label>
   );
-}
-
-function getImageUrl(image) {
-  if (!image) return "";
-
-  // Giữ nguyên URL đầy đủ hoặc đường dẫn bắt đầu bằng "/".
-  if (image.startsWith("http://") || image.startsWith("https://")) {
-    return image;
-  }
-
-  if (image.startsWith("/")) {
-    return image;
-  }
-
-  // Database chỉ lưu tên file, ví dụ: logo.png
-  return `/images/brands/${image}`;
 }
 
 export default function BrandForm({ brandId }) {
@@ -276,7 +261,7 @@ export default function BrandForm({ brandId }) {
     );
   }
 
-  const displayedImage = imagePreview || getImageUrl(existingImage);
+  const displayedImage = imagePreview || getBrandImageUrl(existingImage);
 
   return (
     <form

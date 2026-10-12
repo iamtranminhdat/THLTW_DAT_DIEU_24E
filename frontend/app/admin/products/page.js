@@ -1,16 +1,13 @@
-import Img from "@/components/Img";
-import { AdminList, RowActions, Visible } from "@/components/admin/ui";
-import { products, fmt, categoryName } from "@/lib/data";
+import ProductTable from "@/components/admin/ProductTable";
 
-export default function AdminProductsPage() {
-  return (
-    <AdminList title="Món ăn" action={{ href: "/admin/products/add", label: "Thêm món" }} heads={["#", "Ảnh", "Tên món", "Danh mục", "Giá vốn", "Giá bán", "Kho", "Trạng thái", ""]}>
-      {products.slice(0, 12).map((p) => (
-        <tr key={p.id}>
-          <td>{p.id}</td><td><Img src={p.image} className="thumb sm" /></td><td>{p.name}</td><td>{categoryName(p.categoryId)}</td>
-          <td>{fmt(p.priceBuy)}</td><td>{fmt(p.priceSale)}</td><td>{p.qty}</td><td><Visible /></td><RowActions edit="/admin/products/add" />
-        </tr>
-      ))}
-    </AdminList>
-  );
+export const metadata = { title: "Món ăn | Cơm Gia Đình" };
+
+const NOTICES = {
+  created: "Đã thêm món ăn mới.",
+  updated: "Đã cập nhật món ăn.",
+};
+
+export default async function AdminProductsPage({ searchParams }) {
+  const { success } = await searchParams;
+  return <ProductTable initialNotice={NOTICES[success] ?? ""} />;
 }

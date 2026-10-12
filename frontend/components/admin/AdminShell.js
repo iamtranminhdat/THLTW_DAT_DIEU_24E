@@ -39,7 +39,7 @@ export default function AdminShell({ children }) {
       <div className="content">
         <div className="adm-top d-flex align-items-center gap-3">
           <button type="button" className="btn btn-light d-lg-none" onClick={() => setOpen((value) => !value)} aria-label="Mở menu"><i className="bi bi-list" /></button>
-          <div className="flex-grow-1"><input className="form-control w-50 d-none d-md-block" placeholder="Tìm kiếm..." /></div>
+          <div className="flex-grow-1"><input className="form-control w-50 d-none d-md-block" placeholder="Tìm kiếm..." suppressHydrationWarning /></div>
           <i className="bi bi-bell fs-5" />
           <div className="d-flex align-items-center gap-2"><span className="avatar">QT</span><span className="small d-none d-md-inline">Quản trị viên</span></div>
         </div>

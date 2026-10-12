@@ -177,7 +177,7 @@ class BrandController extends Controller
 
         $file = $request->file('image');
 
-        $directory = base_path('../frontend/public/images/brands');
+        $directory = public_path('images/brand');
         File::ensureDirectoryExists($directory);
 
         $shortName = Str::limit(Str::slug($brandName), 30, '');
@@ -209,7 +209,7 @@ class BrandController extends Controller
         }
 
         $filename = basename($relativePath);
-        $filePath = base_path('../frontend/public/images/brands/' . $filename);
+        $filePath = public_path('images/brand/' . $filename);
 
         if (File::exists($filePath) && File::isFile($filePath)) {
             File::delete($filePath);
