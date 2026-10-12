@@ -17,6 +17,7 @@ class AuthController extends Controller
         $user = User::create([
             ...$request->validated(),
             'status' => 1,
+            'role' => 'customer',
         ]);
 
         $token = $user->createToken('auth_token')->plainTextToken;
@@ -41,6 +42,10 @@ class AuthController extends Controller
 
         if ((int) $user->status !== 1) {
             return response()->json(['message' => 'Tài khoản đã bị khóa hoặc chưa kích hoạt'], 403);
+        }
+
+        if (! in_array($user->role, ['customer', 'admin'], true)) {
+            return response()->json(['message' => 'Tài khoản không được phép đăng nhập'], 403);
         }
 
         $token = $user->createToken('auth_token')->plainTextToken;

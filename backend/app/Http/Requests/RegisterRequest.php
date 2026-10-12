@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class RegisterRequest extends FormRequest
 {
@@ -15,7 +16,7 @@ class RegisterRequest extends FormRequest
     {
         return [
             'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
+            'email'    => ['required', 'email', 'max:255', 'unique:users,email', Rule::notIn([config('admin.email')])],
             'phone'    => ['required', 'string', 'regex:/^(0|\+84)\d{9}$/', 'unique:users,phone'],
             'username' => ['required', 'string', 'min:4', 'max:50', 'alpha_dash', 'unique:users,username'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
@@ -27,6 +28,7 @@ class RegisterRequest extends FormRequest
     {
         return [
             'email.unique'    => 'Email đã được sử dụng',
+            'email.not_in'    => 'Email này dành riêng cho tài khoản quản trị.',
             'phone.unique'    => 'Số điện thoại đã được sử dụng',
             'phone.regex'     => 'Số điện thoại không hợp lệ',
             'username.unique' => 'Tên đăng nhập đã tồn tại',
