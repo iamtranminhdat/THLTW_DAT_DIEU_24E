@@ -1,13 +1,11 @@
 <?php
 
-use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\ProductController;
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrderController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductController;
 use Illuminate\Http\Request;
-use App\Http\Controllers\AuthController;
-
+use Illuminate\Support\Facades\Route;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -17,7 +15,31 @@ Route::get('/ping', function () {
     return response()->json(['message' => 'API đang hoạt động!']);
 });
 
-
+Route::prefix('admin/categories')->group(function () {
+    Route::get('trashed', [CategoryController::class, 'trashed']);
+    Route::patch('{id}/restore', [CategoryController::class, 'restore'])->whereNumber('id');
+    Route::delete('{id}/force', [CategoryController::class, 'forceDelete'])->whereNumber('id');
+    Route::patch('{category}/status', [CategoryController::class, 'toggleStatus'])->whereNumber('category');
+    Route::get('/', [CategoryController::class, 'index']);
+    Route::post('/', [CategoryController::class, 'store']);
+    Route::get('{category}', [CategoryController::class, 'show'])->whereNumber('category');
+    Route::put('{category}', [CategoryController::class, 'update'])->whereNumber('category');
+    Route::patch('{category}', [CategoryController::class, 'update'])->whereNumber('category');
+    Route::delete('{category}', [CategoryController::class, 'destroy'])->whereNumber('category');
+});
+Route::prefix('admin/products')->group(function () {
+    Route::get('options', [ProductController::class, 'options']);
+    Route::get('trashed', [ProductController::class, 'trashed']);
+    Route::patch('{id}/restore', [ProductController::class, 'restore'])->whereNumber('id');
+    Route::delete('{id}/force', [ProductController::class, 'forceDelete'])->whereNumber('id');
+    Route::patch('{product}/status', [ProductController::class, 'toggleStatus'])->whereNumber('product');
+    Route::get('/', [ProductController::class, 'index']);
+    Route::post('/', [ProductController::class, 'store']);
+    Route::get('{product}', [ProductController::class, 'show'])->whereNumber('product');
+    Route::put('{product}', [ProductController::class, 'update'])->whereNumber('product');
+    Route::patch('{product}', [ProductController::class, 'update'])->whereNumber('product');
+    Route::delete('{product}', [ProductController::class, 'destroy'])->whereNumber('product');
+});
 Route::apiResource('category', CategoryController::class);
 Route::apiResource('product', ProductController::class);
 Route::get('orders/trash', [OrderController::class, 'trash']);

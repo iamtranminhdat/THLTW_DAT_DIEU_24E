@@ -66,7 +66,7 @@ export default function CategoryForm({ categoryId }) {
       const payload = { ...form, name: form.name.trim(), slug: form.slug.trim(), description: form.description.trim(), order: Number(form.order), imageFile };
       if (isEdit) await updateCategory(categoryId, payload);
       else await createCategory(payload);
-      router.push("/admin/categories");
+      router.push(`/admin/categories?success=${isEdit ? "updated" : "created"}`);
     } catch (error) {
       setErrors(error.errors && Object.keys(error.errors).length ? error.errors : { form: error.message });
       setSaving(false);

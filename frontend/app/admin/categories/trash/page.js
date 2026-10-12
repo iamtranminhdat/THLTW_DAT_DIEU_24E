@@ -12,7 +12,11 @@ import {
 
 function formatDate(value) {
   if (!value) return "";
-  return new Date(value).toLocaleString("vi-VN");
+  return new Intl.DateTimeFormat("vi-VN", {
+    dateStyle: "short",
+    timeStyle: "short",
+    timeZone: "Asia/Ho_Chi_Minh",
+  }).format(new Date(value));
 }
 
 export default function TrashedCategoriesPage() {

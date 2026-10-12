@@ -16,7 +16,7 @@ class BrandResource extends JsonResource
             'sort_order'  => $this->sort_order,
             'description' => $this->description,
             'image'       => $this->image
-                ? asset('images/brand/' . $this->image)
+                ? asset('images/brand/' . basename($this->image))
                 : null,
             'created_by'  => $this->created_by,
             'updated_by'  => $this->updated_by,
