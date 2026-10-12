@@ -1,24 +1,45 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import Img from "@/components/Img";
-import { Crumb } from "@/components/site/Cards";
-import { fmt } from "@/lib/data";
+import { Crumb, ProductCard } from "@/components/site/Cards";
 import { getErrorMessage } from "@/lib/axios";
 import { getMenuOptions, getMenuProducts } from "@/services/productService";
 
-const EMPTY_FILTERS = { keyword: "", category_id: "", brand_id: "", min_price: "", max_price: "", sort: "newest" };
+const EMPTY_FILTERS = { keyword: "", category_id: "", brand_id: "", min_price: "", max_price: "", sort: "newest", section: "" };
 
-export default function MenuPage() {
+const SECTION_TITLES = {
+  new: "Sản phẩm mới",
+  sale: "Giá sale hấp dẫn",
+  best_seller: "Sản phẩm hot · Best seller",
+};
+
+function toCardProduct(product) {
+  return {
+    ...product,
+    categoryId: Number(product.category_id),
+    priceBuy: Number(product.price_buy),
+    priceSale: Number(product.price_sale),
+    isSale: Boolean(product.is_sale),
+  };
+}
+
+export default function MenuPage({ initialSection = "" }) {
+  const router = useRouter();
   const [options, setOptions] = useState({ categories: [], brands: [] });
-  const [draft, setDraft] = useState(EMPTY_FILTERS);
-  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [draft, setDraft] = useState({ ...EMPTY_FILTERS, section: initialSection });
+  const [filters, setFilters] = useState({ ...EMPTY_FILTERS, section: initialSection });
   const [products, setProducts] = useState([]);
   const [meta, setMeta] = useState(null);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    setDraft({ ...EMPTY_FILTERS, section: initialSection });
+    setFilters({ ...EMPTY_FILTERS, section: initialSection });
+    setPage(1);
+  }, [initialSection]);
 
   useEffect(() => {
     let ignore = false;
@@ -59,6 +80,7 @@ export default function MenuPage() {
     setDraft({ ...EMPTY_FILTERS });
     setFilters({ ...EMPTY_FILTERS });
     setPage(1);
+    router.replace("/products");
   };
   const selectCategory = (categoryId) => {
     const nextDraft = { ...draft, category_id: categoryId };
@@ -75,7 +97,7 @@ export default function MenuPage() {
       <div className="row">
         <main className="col-12">
           <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <h1 className="h4 mb-0">{filters.category_id ? options.categories.find((item) => String(item.id) === filters.category_id)?.name ?? "Món ăn" : "Tất cả món ăn"} <span className="text-muted fs-6">({total} món)</span></h1>
+            <h1 className="h4 mb-0">{SECTION_TITLES[filters.section] || (filters.category_id ? options.categories.find((item) => String(item.id) === filters.category_id)?.name ?? "Món ăn" : "Tất cả món ăn")} <span className="text-muted fs-6">({total} món)</span></h1>
             <select className="form-select w-auto" value={draft.sort} onChange={(event) => { const sort = event.target.value; setDraftField("sort", sort); setPage(1); setFilters((current) => ({ ...current, sort })); }} aria-label="Sắp xếp món ăn">
               <option value="newest">Mới nhất</option><option value="price_asc">Giá tăng dần</option><option value="price_desc">Giá giảm dần</option><option value="name_asc">Tên A–Z</option>
             </select>
@@ -95,17 +117,7 @@ export default function MenuPage() {
           {error && <div className="alert alert-danger">{error}<button type="button" className="btn btn-sm btn-outline-danger ms-3" onClick={loadProducts}>Thử lại</button></div>}
           {loading ? <p className="text-muted">Đang tải thực đơn...</p> : !error && products.length === 0 ? <div className="card p-4 text-center text-muted">Không tìm thấy món ăn phù hợp.</div> : (
             <div className="row g-3">
-              {products.map((product) => <div className="col-6 col-md-4 col-xl-3" key={product.id}>
-                <div className="card dish h-100">
-                  <Link href={`/products/${product.slug}`}><Img src={product.image} alt={product.name} className="card-img-top" /></Link>
-                  <div className="card-body d-flex flex-column">
-                    <div className="small text-muted text-uppercase">{product.category?.name ?? "Chưa phân loại"}</div>
-                    <div className="small text-muted">Thương hiệu: {product.brand?.name ?? "—"}</div>
-                    <Link className="dish-name" href={`/products/${product.slug}`}>{product.name}</Link>
-                    <div className="mt-auto d-flex justify-content-between align-items-center pt-2"><span className="price">{fmt(Number(product.price_sale ?? product.price_buy))}</span><span className="text-muted small">Còn {product.qty}</span></div>
-                  </div>
-                </div>
-              </div>)}
+              {products.map((product) => <ProductCard key={product.id} p={toCardProduct(product)} />)}
             </div>
           )}
 
