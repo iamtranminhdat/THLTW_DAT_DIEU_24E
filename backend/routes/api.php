@@ -25,6 +25,8 @@ Route::get('/ping', function () {
     return response()->json(['message' => 'API đang hoạt động!']);
 });
 
+Route::get('home', [HomeController::class, 'index']);
+
 Route::get('menu/options', [ProductController::class, 'menuOptions']);
 Route::get('menu/products', [ProductController::class, 'menuIndex']);
 
