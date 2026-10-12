@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Category extends Model
@@ -18,15 +20,26 @@ class Category extends Model
         'description',
         'status',
         'created_by',
-        'updated_by'
+        'updated_by',
     ];
 
-    public function parent()
+    protected $casts = [
+        'parent_id'  => 'integer',
+        'sort_order' => 'integer',
+        'status'     => 'integer',
+    ];
+
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class, 'category_id');
+    }
+
+    public function parent(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'parent_id');
     }
 
-    public function children()
+    public function children(): HasMany
     {
         return $this->hasMany(Category::class, 'parent_id');
     }

@@ -17,7 +17,11 @@ class ProductResource extends JsonResource
             'price_buy'   => $this->price_buy,
             'price_sale'  => $this->price_sale,
             'image'       => $this->image
-                ? asset('images/product/' . $this->image)
+                ? (str_starts_with($this->image, 'http')
+                    ? $this->image
+                    : (str_contains($this->image, '/')
+                        ? asset($this->image)
+                        : asset('images/product/' . $this->image)))
                 : null,
             'qty'         => $this->qty,
             'detail'      => $this->detail,
@@ -25,6 +29,13 @@ class ProductResource extends JsonResource
             'created_by'  => $this->created_by,
             'updated_by'  => $this->updated_by,
             'status'      => $this->status,
+            'deleted_at'  => $this->deleted_at,
+            'category'    => $this->whenLoaded('category', fn () => $this->category
+                ? ['id' => $this->category->id, 'name' => $this->category->name]
+                : null),
+            'brand'       => $this->whenLoaded('brand', fn () => $this->brand
+                ? ['id' => $this->brand->id, 'name' => $this->brand->name]
+                : null),
         ];
     }
 }
