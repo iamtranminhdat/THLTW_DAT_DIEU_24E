@@ -21,6 +21,7 @@ function normalize(product) {
     status: Number(product.status) === 1,
     price_buy: Number(product.price_buy ?? 0),
     price_sale: product.price_sale == null ? null : Number(product.price_sale),
+    is_sale: Boolean(product.is_sale),
     qty: Number(product.qty ?? 0),
   };
 }
@@ -52,6 +53,7 @@ function toFormData({
   slug,
   price_buy,
   price_sale,
+  is_sale,
   qty,
   detail,
   description,
@@ -64,6 +66,7 @@ function toFormData({
   formData.append("name", name);
   formData.append("slug", slug);
   formData.append("price_buy", price_buy);
+  formData.append("is_sale", is_sale ? 1 : 0);
   formData.append("price_sale", price_sale ?? "");
   formData.append("qty", qty);
   formData.append("detail", detail);
@@ -125,6 +128,11 @@ export async function updateProduct(id, data) {
 
 export async function toggleProductStatus(id) {
   const response = await request(api.patch(`${URL}/${id}/status`));
+  return normalize(response.data.data);
+}
+
+export async function toggleProductSale(id) {
+  const response = await request(api.patch(`${URL}/${id}/sale`));
   return normalize(response.data.data);
 }
 

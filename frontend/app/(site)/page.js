@@ -2,7 +2,7 @@ import Link from "next/link";
 import Img from "@/components/Img";
 import Hero from "@/components/site/Hero";
 import { ProductGrid, PostGrid, Section } from "@/components/site/Cards";
-import { banners, categories, products, posts, findProduct } from "@/lib/data";
+import { banners, categories, posts, findProduct } from "@/lib/data";
 
 const PERKS = [
   ["bi-truck", "Giao nóng 30-45 phút", "Nội thành TP.HCM"],
@@ -11,8 +11,32 @@ const PERKS = [
   ["bi-people", "Cơm văn phòng", "Đặt theo tuần, ưu đãi"],
 ];
 
-export default function HomePage() {
+async function getHomeProducts() {
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/home`, { cache: "no-store" });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+function toCardProduct(product) {
+  return {
+    ...product,
+    categoryId: Number(product.category_id),
+    priceBuy: Number(product.price_buy),
+    priceSale: Number(product.price_sale),
+    isSale: Boolean(product.is_sale),
+  };
+}
+
+export default async function HomePage() {
   const slides = banners.filter((b) => b.position === "Slideshow");
+  const homeProducts = await getHomeProducts();
+  const newProducts = homeProducts?.new_products?.map(toCardProduct) ?? [];
+  const saleProducts = homeProducts?.sale_products?.map(toCardProduct) ?? [];
+  const bestSellers = homeProducts?.best_sellers?.map(toCardProduct) ?? [];
   return (
     <>
       <div className="container mt-3"><Hero slides={slides} /></div>
@@ -36,7 +60,23 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section title="Món được gọi nhiều" more="/products"><ProductGrid items={products.slice(0, 8)} /></Section>
+      <Section title="Sản phẩm mới" more="/products">
+        {homeProducts === null
+          ? <p className="text-muted">Chưa tải được sản phẩm. Vui lòng kiểm tra kết nối API.</p>
+          : newProducts.length ? <ProductGrid items={newProducts} /> : <p className="text-muted">Chưa có sản phẩm mới.</p>}
+      </Section>
+
+      <Section title="Giá sale hấp dẫn" more="/products">
+        {homeProducts === null
+          ? <p className="text-muted">Chưa tải được sản phẩm sale. Vui lòng kiểm tra kết nối API.</p>
+          : saleProducts.length ? <ProductGrid items={saleProducts} /> : <p className="text-muted">Hiện chưa có sản phẩm giảm giá.</p>}
+      </Section>
+
+      <Section title="Sản phẩm hot · Best seller" more="/products">
+        {homeProducts === null
+          ? <p className="text-muted">Chưa tải được sản phẩm bán chạy. Vui lòng kiểm tra kết nối API.</p>
+          : bestSellers.length ? <ProductGrid items={bestSellers} /> : <p className="text-muted">Chưa có đơn hoàn thành để xếp hạng bán chạy.</p>}
+      </Section>
 
       <section className="container mt-5">
         <div className="combo-band">

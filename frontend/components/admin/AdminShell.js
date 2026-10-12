@@ -21,10 +21,13 @@ export default function AdminShell({ children }) {
   const isActive = (href) => href === "/admin" ? path === href : path.startsWith(href);
 
   useEffect(() => {
+    if (path === "/admin/login") return;
     if (ready && (!user || user.role !== "admin")) {
-      router.replace(user ? "/" : `/login?next=${encodeURIComponent(path || "/admin")}`);
+      router.replace(`/admin/login?next=${encodeURIComponent(path || "/admin")}`);
     }
   }, [ready, user, path, router]);
+
+  if (path === "/admin/login") return children;
 
   if (!ready || !user || user.role !== "admin") {
     return <main className="container py-5 text-center">Đang kiểm tra quyền truy cập...</main>;
@@ -32,7 +35,7 @@ export default function AdminShell({ children }) {
 
   const handleLogout = async () => {
     await logout();
-    router.replace("/login?next=%2Fadmin");
+    router.replace("/admin/login?next=%2Fadmin");
   };
 
   return (
