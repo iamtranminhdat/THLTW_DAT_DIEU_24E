@@ -33,6 +33,8 @@ Route::get('home', [HomeController::class, 'index']);
 
 Route::get('menu/options', [ProductController::class, 'menuOptions']);
 Route::get('menu/products', [ProductController::class, 'menuIndex']);
+Route::get('posts', [PostController::class, 'publicIndex']);
+Route::get('posts/{slug}', [PostController::class, 'publicShow']);
 
 Route::prefix('admin/users')->group(function () {
     Route::get('/', [AdminUserController::class, 'index']);

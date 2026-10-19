@@ -13,6 +13,23 @@ use Illuminate\Validation\Rule;
 
 class PostController extends Controller
 {
+    public function publicIndex(Request $request)
+    {
+        $query = Post::with('topic')->where('status', 1);
+        if ($search = trim((string) $request->query('search', ''))) {
+            $query->where(fn ($q) => $q->where('title', 'like', "%{$search}%")
+                ->orWhere('description', 'like', "%{$search}%"));
+        }
+
+        return response()->json($query->orderByDesc('created_at')->paginate(min(max($request->integer('per_page', 12), 1), 48)));
+    }
+
+    public function publicShow(string $slug)
+    {
+        $post = Post::with('topic')->where('status', 1)->where('slug', $slug)->firstOrFail();
+        return response()->json(['data' => $post]);
+    }
+
     public function options()
     {
         return response()->json(['topics' => Topic::where('status', 1)->orderBy('sort_order')->orderBy('name')->get(['id', 'name'])]);
