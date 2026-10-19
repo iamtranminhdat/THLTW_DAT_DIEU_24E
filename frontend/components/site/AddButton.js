@@ -3,7 +3,7 @@ import { useCart } from "../CartContext";
 import { useAuth } from "@/components/AuthContext";
 import { usePathname, useRouter } from "next/navigation";
 
-export default function AddButton({ large = false }) {
+export default function AddButton({ large = false, product, qty = 1 }) {
   const { add } = useCart();
   const { user, ready } = useAuth();
   const router = useRouter();
@@ -14,7 +14,7 @@ export default function AddButton({ large = false }) {
       router.push(`/login?next=${encodeURIComponent(pathname || "/products")}`);
       return;
     }
-    add();
+    add(product, qty);
   };
   return large ? (
     <button className="btn btn-brand btn-lg" onClick={handleAdd}>

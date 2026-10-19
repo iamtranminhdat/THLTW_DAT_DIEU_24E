@@ -23,6 +23,7 @@ Route::middleware('auth:sanctum')->group(function () {
         return $request->user();
     });
     Route::post('auth/logout', [AuthController::class, 'logout']);
+    Route::post('orders', [OrderController::class, 'store']);
 });
 
 Route::get('/ping', function () {

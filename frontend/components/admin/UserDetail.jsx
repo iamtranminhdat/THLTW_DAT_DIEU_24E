@@ -68,7 +68,7 @@ export default function UserDetail({ userId }) {
               return <tr key={order.id}>
                 <td className="fw-semibold">#{String(order.id).padStart(4, "0")}</td>
                 <td>{dateText(order.created_at)}</td>
-                <td className="text-end">{fmt(Number(order.total_amount ?? 0))}</td>
+                <td className="text-end">{fmt(Number(order.grand_total ?? (Number(order.total_amount ?? 0) + Number(order.shipping_fee ?? 0))))}</td>
                 <td><span className={`badge text-bg-${status.color}`}>{status.label}</span></td>
                 <td className="text-end"><Link className="btn btn-sm btn-outline-primary" href={`/admin/orders/${order.id}`}>Xem đơn</Link></td>
               </tr>;

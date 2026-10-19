@@ -10,8 +10,10 @@ import orderService from "@/services/orderServices";
 export default function OrderDetail({ orderId }) {
   const [order, setOrder] = useState(null);
   const [status, setStatus] = useState("");
+  const [paymentStatus, setPaymentStatus] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [savingPayment, setSavingPayment] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState(null);
 
@@ -23,6 +25,7 @@ export default function OrderDetail({ orderId }) {
         if (!ignore) {
           setOrder(res.data.data);
           setStatus(String(res.data.data.status));
+          setPaymentStatus(res.data.data.payment_status || "unpaid");
         }
       })
       .catch((err) => {
@@ -51,11 +54,27 @@ export default function OrderDetail({ orderId }) {
     }
   };
 
+  const handlePaymentSave = async (event) => {
+    event.preventDefault();
+    try {
+      setSavingPayment(true);
+      const res = await orderService.updatePaymentStatus(orderId, paymentStatus);
+      setOrder((current) => ({ ...current, ...res.data.data }));
+      setNotice({ type: "success", text: res.data.message });
+    } catch (err) {
+      setNotice({ type: "error", text: getErrorMessage(err) });
+    } finally {
+      setSavingPayment(false);
+    }
+  };
+
   if (loading) return <p className="text-muted small mb-0">Đang tải chi tiết đơn hàng...</p>;
   if (error) return <div className="alert alert-danger mb-0">{error}</div>;
   if (!order) return null;
 
-  const total = order.details.reduce((sum, item) => sum + Number(item.amount ?? item.price * item.qty), 0);
+  const subtotal = order.details.reduce((sum, item) => sum + Number(item.amount ?? item.price * item.qty), 0);
+  const shippingFee = Number(order.shipping_fee ?? 0);
+  const total = subtotal + shippingFee;
 
   return (
     <div className="d-flex flex-column gap-3">
@@ -99,7 +118,11 @@ export default function OrderDetail({ orderId }) {
                     );
                   })}
                 </tbody>
-                <tfoot><tr><td colSpan={3} className="text-end fw-bold">Tổng cộng</td><td className="text-end fw-bold">{fmt(total)}</td></tr></tfoot>
+                <tfoot>
+                  <tr><td colSpan={3} className="text-end">Tạm tính</td><td className="text-end">{fmt(subtotal)}</td></tr>
+                  <tr><td colSpan={3} className="text-end">Phí giao hàng</td><td className="text-end">{fmt(shippingFee)}</td></tr>
+                  <tr><td colSpan={3} className="text-end fw-bold">Tổng cộng</td><td className="text-end fw-bold">{fmt(total)}</td></tr>
+                </tfoot>
               </table>
             </div>
           </div>
@@ -111,6 +134,8 @@ export default function OrderDetail({ orderId }) {
             <div className="small text-muted">{order.phone}<br />{order.email || "Chưa có email"}<br />{order.address}</div>
             <div className="small mt-2"><b>Ngày đặt:</b> {order.created_at ? new Date(order.created_at).toLocaleString("vi-VN") : "—"}</div>
             <div className="small mt-2"><b>Ghi chú:</b> {order.note || "Không có"}</div>
+            <div className="small mt-2"><b>Thanh toán:</b> {({ cod: "COD", bank_transfer: "Chuyển khoản", momo: "MoMo" })[order.payment_method] || "Chưa ghi nhận"}</div>
+            <div className="small"><b>Trạng thái thanh toán:</b> {order.payment_status === "pending_confirmation" ? "Chờ xác nhận" : order.payment_status === "paid" ? "Đã thanh toán" : "Chưa thanh toán"}</div>
           </div>
           <form className="card p-3" onSubmit={handleSave}>
             <label htmlFor="order-status" className="form-label fw-semibold">Cập nhật trạng thái</label>
@@ -119,6 +144,17 @@ export default function OrderDetail({ orderId }) {
             </select>
             <button type="submit" className="btn btn-brand" disabled={saving || status === String(order.status)}>
               {saving ? "Đang lưu..." : "Lưu trạng thái"}
+            </button>
+          </form>
+          <form className="card p-3 mt-3" onSubmit={handlePaymentSave}>
+            <label htmlFor="payment-status" className="form-label fw-semibold">Cập nhật thanh toán</label>
+            <select id="payment-status" className="form-select mb-3" value={paymentStatus} onChange={(event) => setPaymentStatus(event.target.value)}>
+              <option value="unpaid">Chưa thanh toán</option>
+              <option value="pending_confirmation">Chờ xác nhận</option>
+              <option value="paid">Đã thanh toán</option>
+            </select>
+            <button type="submit" className="btn btn-outline-primary" disabled={savingPayment || paymentStatus === order.payment_status}>
+              {savingPayment ? "Đang lưu..." : "Lưu thanh toán"}
             </button>
           </form>
         </div>

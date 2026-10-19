@@ -18,6 +18,9 @@ class Order extends Model
         'email',
         'address',
         'note',
+        'payment_method',
+        'payment_status',
+        'shipping_fee',
         'updated_by',
         'status',
     ];
@@ -25,5 +28,10 @@ class Order extends Model
     public function details()
     {
         return $this->hasMany(OrderDetail::class, 'order_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

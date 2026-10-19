@@ -15,7 +15,7 @@ export default function Hero({ slides }) {
       <button className="hero-btn start-0" onClick={() => go(-1)} aria-label="Ảnh trước" suppressHydrationWarning><i className="bi bi-chevron-left"></i></button>
       <button className="hero-btn end-0" onClick={() => go(1)} aria-label="Ảnh sau" suppressHydrationWarning><i className="bi bi-chevron-right"></i></button>
       <div className="hero-dots">
-        {slides.map((s, k) => <button key={s.id} className={k === i ? "on" : ""} onClick={() => setI(k)} aria-label={`Ảnh ${k + 1}`} />)}
+        {slides.map((s, k) => <button key={s.id} className={k === i ? "on" : ""} onClick={() => setI(k)} aria-label={`Ảnh ${k + 1}`} suppressHydrationWarning />)}
       </div>
     </div>
   );

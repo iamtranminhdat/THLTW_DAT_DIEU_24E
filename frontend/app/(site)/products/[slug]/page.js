@@ -8,10 +8,38 @@ export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
+async function getProductDetails(productId) {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  if (!apiUrl) return null;
+
+  try {
+    const response = await fetch(`${apiUrl}/product/${productId}`, { cache: "no-store" });
+    if (!response.ok) return null;
+    const result = await response.json();
+    return result.data ?? result;
+  } catch {
+    return null;
+  }
+}
+
 export default async function ProductDetailPage({ params }) {
   const { slug } = await params;
-  const p = products.find((x) => x.slug === slug);
-  if (!p) notFound();
+  const fallbackProduct = products.find((x) => x.slug === slug);
+  if (!fallbackProduct) notFound();
+  const apiProduct = await getProductDetails(fallbackProduct.id);
+  const p = apiProduct ? {
+    ...fallbackProduct,
+    ...apiProduct,
+    categoryId: Number(apiProduct.category_id ?? fallbackProduct.categoryId),
+    brandId: Number(apiProduct.brand_id ?? fallbackProduct.brandId),
+    priceBuy: Number(apiProduct.price_buy ?? fallbackProduct.priceBuy),
+    priceSale: Number(apiProduct.price_sale ?? fallbackProduct.priceSale),
+    isSale: Boolean(apiProduct.is_sale),
+  } : fallbackProduct;
+  const hasSale = Boolean(p.isSale ?? p.is_sale)
+    && Number(p.priceSale ?? p.price_sale) > 0
+    && Number(p.priceSale ?? p.price_sale) < Number(p.priceBuy ?? p.price_buy);
+  const currentPrice = hasSale ? (p.priceSale ?? p.price_sale) : (p.priceBuy ?? p.price_buy);
   const related = products
     .filter((x) => x.id !== p.id && x.categoryId === p.categoryId)
     .concat(products.filter((x) => x.id !== p.id && x.categoryId !== p.categoryId))
@@ -25,13 +53,16 @@ export default async function ProductDetailPage({ params }) {
           <div className="col-md-6">
             <div className="text-muted small">{categoryName(p.categoryId)} - {brandName(p.brandId)}</div>
             <h1 className="h3">{p.name}</h1>
-            <div className="price fs-3 my-2">{fmt(p.priceSale)}</div>
+            <div className="my-2">
+              <span className="price fs-3">{fmt(currentPrice)}</span>
+              {hasSale && <del className="text-muted ms-2">{fmt(p.priceBuy ?? p.price_buy)}</del>}
+            </div>
             <p>{p.detail}</p>
             <ul className="list-unstyled small text-muted">
               <li><i className="bi bi-check2-circle text-success"></i> Còn hàng ({p.qty} phần)</li>
               <li><i className="bi bi-check2-circle text-success"></i> Giao nóng trong 30-45 phút</li>
             </ul>
-            <QtyAdd />
+            <QtyAdd product={p} />
             <textarea className="form-control" rows="2" placeholder="Ghi chú cho bếp: ít cay, không hành..." />
           </div>
         </div>

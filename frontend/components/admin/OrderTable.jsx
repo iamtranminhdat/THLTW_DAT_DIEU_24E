@@ -137,7 +137,7 @@ export default function OrderTable() {
                     <td>{order.name}</td>
                     <td>{order.phone}</td>
                     <td>{dateText(order.created_at)}</td>
-                    <td className="text-end">{fmt(Number(order.total_amount ?? 0))}</td>
+                    <td className="text-end">{fmt(Number(order.grand_total ?? order.total_amount ?? 0))}</td>
                     <td><span className={`badge text-bg-${status.color}`}>{status.label}</span></td>
                     <td className="text-end text-nowrap">
                       <div className="d-inline-flex gap-2">
