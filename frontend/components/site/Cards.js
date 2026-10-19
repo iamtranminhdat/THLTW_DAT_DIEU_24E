@@ -40,9 +40,9 @@ export const PostGrid = ({ items }) => (
     {items.map((p) => (
       <div className="col-md-4" key={p.id}>
         <div className="card h-100">
-          <Img src={p.image} className="card-img-top" />
+          <Link href={`/articles/${p.slug}`}><Img src={p.image} alt={p.title} className="card-img-top" /></Link>
           <div className="card-body">
-            <Link href="/articles" className="dish-name">{p.title}</Link>
+            <Link href={`/articles/${p.slug}`} className="dish-name">{p.title}</Link>
             <p className="small text-muted mt-2 mb-0">{p.description}</p>
           </div>
         </div>

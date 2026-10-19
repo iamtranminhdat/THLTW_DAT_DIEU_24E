@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Oct 05, 2026 at 02:02 AM
+-- Generation Time: Oct 12, 2026 at 12:09 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.30
 
@@ -83,7 +83,8 @@ INSERT INTO `brands` (`id`, `name`, `slug`, `sort_order`, `description`, `image`
 (1, 'Bếp Mẹ Nấu', 'bep-me-nau', 1, 'Món cơm nấu theo kiểu truyền thống của mẹ, đậm đà, vừa miệng cả nhà.', 'bep-me-nau.png', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (2, 'Cơm Nhà Sài Gòn', 'com-nha-sai-gon', 2, 'Hương vị miền Nam: kho quẹt, canh chua, cá kho tộ, thịt kho trứng.', 'com-nha-sai-gon.png', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (3, 'Hương Vị Miền Trung', 'huong-vi-mien-trung', 3, 'Các món cay nhẹ, đậm vị: cá kho riềng, rau muống xào tỏi, canh hến.', 'huong-vi-mien-trung.png', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(4, 'Bếp Chay An Lạc', 'bep-chay-an-lac', 4, 'Món chay thanh đạm, nấu từ đậu hũ, nấm và rau củ tươi.', 'bep-chay-an-lac.png', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL);
+(4, 'Bếp Chay An Lạc', 'bep-chay-an-lac', 4, 'Món chay thanh đạm, nấu từ đậu hũ, nấm và rau củ tươi.', 'bep-chay-an-lac.png', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(6, 'Cafe sữa đá', 'cafe-sua-da', 6, 'ngon', 'cafe-sua-da-i35vnv.jpg', 1, NULL, 1, '2026-10-12 02:01:52', '2026-10-12 02:00:28', '2026-10-12 02:01:52');
 
 -- --------------------------------------------------------
 
@@ -136,8 +137,8 @@ CREATE TABLE `categories` (
 --
 
 INSERT INTO `categories` (`id`, `name`, `slug`, `image`, `parent_id`, `sort_order`, `description`, `created_by`, `updated_by`, `status`, `deleted_at`, `created_at`, `updated_at`) VALUES
-(1, 'Cơm thịt', 'com-thit', 'com-thit.jpg', 0, 1, 'Cơm với thịt kho, thịt rang, sườn nướng, thịt luộc chấm mắm tôm.', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(2, 'Cơm gà', 'com-ga', 'com-ga.jpg', 0, 2, 'Gà kho gừng, gà rang sả ớt, gà chiên nước mắm ăn cùng cơm nóng.', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(1, 'Cơm thịt', 'com-thit', 'com-thit.jpg', 0, 1, 'Cơm với thịt kho, thịt rang, sườn nướng, thịt luộc chấm mắm tôm.', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-11 22:54:44'),
+(2, 'Cơm gà', 'com-ga', 'com-ga.jpg', 0, 2, 'Gà kho gừng, gà rang sả ớt, gà chiên nước mắm ăn cùng cơm nóng.', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-11 20:13:54'),
 (3, 'Cơm cá', 'com-ca', 'com-ca.jpg', 0, 3, 'Cá kho tộ, cá chiên sốt cà, cá thu sốt cà chua ăn kèm cơm.', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (4, 'Cơm trứng - đậu hũ', 'com-trung-dau-hu', 'com-trung-dau-hu.jpg', 0, 4, 'Trứng chiên, đậu hũ sốt cà, đậu hũ nhồi thịt - bình dân, dễ ăn.', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (5, 'Cơm chay', 'com-chay', 'com-chay.jpg', 0, 5, 'Món chay thanh đạm cho ngày rằm, mùng một hoặc người ăn kiêng.', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
@@ -292,7 +293,13 @@ CREATE TABLE `migrations` (
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (1, '0001_01_01_000000_create_users_table', 1),
 (2, '0001_01_01_000001_create_cache_table', 1),
-(3, '0001_01_01_000002_create_jobs_table', 1);
+(3, '0001_01_01_000002_create_jobs_table', 1),
+(4, '2026_10_05_024226_create_personal_access_tokens_table', 2),
+(5, '2026_10_12_000000_add_auth_fields_to_users_table', 3),
+(6, '2026_10_12_000001_add_deleted_at_to_users_table', 4),
+(7, '2026_10_12_000002_assign_admin_role_to_configured_account', 5),
+(8, '2026_10_12_000003_assign_admin_role_to_default_account', 6),
+(9, '2026_10_12_000004_add_is_sale_to_products_table', 7);
 
 -- --------------------------------------------------------
 
@@ -442,7 +449,7 @@ CREATE TABLE `orders` (
 
 INSERT INTO `orders` (`id`, `user_id`, `name`, `phone`, `email`, `address`, `note`, `updated_by`, `status`, `deleted_at`, `created_at`, `updated_at`) VALUES
 (1, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', 'Khách hủy đơn', NULL, 0, NULL, '2026-09-20 04:13:00', '2026-09-20 04:13:00'),
-(2, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', NULL, NULL, 3, NULL, '2026-09-20 03:28:00', '2026-09-20 03:28:00'),
+(2, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', NULL, NULL, 1, NULL, '2026-09-20 03:28:00', '2026-10-12 02:04:20'),
 (3, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', NULL, NULL, 3, NULL, '2026-09-20 11:43:00', '2026-09-20 11:43:00'),
 (4, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Không hành', NULL, 3, NULL, '2026-09-21 05:04:00', '2026-09-21 05:04:00'),
 (5, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Không hành', NULL, 3, NULL, '2026-09-21 05:42:00', '2026-09-21 05:42:00'),
@@ -497,6 +504,34 @@ CREATE TABLE `password_reset_tokens` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `personal_access_tokens`
+--
+
+CREATE TABLE `personal_access_tokens` (
+  `id` bigint UNSIGNED NOT NULL,
+  `tokenable_type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tokenable_id` bigint UNSIGNED NOT NULL,
+  `name` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `abilities` text COLLATE utf8mb4_unicode_ci,
+  `last_used_at` timestamp NULL DEFAULT NULL,
+  `expires_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `personal_access_tokens`
+--
+
+INSERT INTO `personal_access_tokens` (`id`, `tokenable_type`, `tokenable_id`, `name`, `token`, `abilities`, `last_used_at`, `expires_at`, `created_at`, `updated_at`) VALUES
+(11, 'App\\Models\\User', 1, 'auth_token', '386b9575c03627d42c3388206885cb8842d45e2f83766364ccb10263ce356152', '[\"*\"]', '2026-10-12 03:48:46', NULL, '2026-10-12 03:38:56', '2026-10-12 03:48:46'),
+(13, 'App\\Models\\User', 1, 'auth_token', '36f5cd7b588c8dea18fc68c03aec6ce5bc8493b95abb904dcb49cd6f4071ae06', '[\"*\"]', '2026-10-12 03:54:07', NULL, '2026-10-12 03:54:07', '2026-10-12 03:54:07'),
+(17, 'App\\Models\\User', 7, 'auth_token', 'ec9a430118781557103a858fbc7718d587160dcbbb6861a6852dcd1c56bca4ce', '[\"*\"]', '2026-10-12 05:05:06', NULL, '2026-10-12 04:38:21', '2026-10-12 05:05:06');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `posts`
 --
 
@@ -542,6 +577,7 @@ CREATE TABLE `products` (
   `slug` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `price_buy` double NOT NULL,
   `price_sale` double DEFAULT NULL,
+  `is_sale` tinyint(1) NOT NULL DEFAULT '0',
   `image` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `qty` int UNSIGNED NOT NULL,
   `detail` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -558,40 +594,29 @@ CREATE TABLE `products` (
 -- Dumping data for table `products`
 --
 
-INSERT INTO `products` (`id`, `category_id`, `brand_id`, `name`, `slug`, `price_buy`, `price_sale`, `image`, `qty`, `detail`, `description`, `created_by`, `updated_by`, `status`, `deleted_at`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 'Cơm thịt kho trứng', 'com-thit-kho-trung', 28000, 45000, 'thit-kho-trung.jpg', 100, 'Thịt ba rọi kho nước dừa mềm rục cùng trứng vịt, ăn kèm cơm trắng dẻo và dưa chua.', 'Thịt kho trứng kiểu miền Nam', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(2, 1, 1, 'Cơm sườn nướng', 'com-suon-nuong', 30000, 50000, 'suon-nuong.jpg', 80, 'Sườn cốt lết ướp sả mật ong, nướng than thơm lừng, kèm trứng ốp la, dưa leo và nước mắm.', 'Sườn nướng sả thơm', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(3, 1, 1, 'Cơm thịt rang cháy cạnh', 'com-thit-rang-chay-canh', 26000, 42000, 'thit-rang.jpg', 90, 'Thịt ba chỉ rang mặn ngọt cháy cạnh, ăn với cơm nóng và rau luộc.', 'Thịt rang đậm đà', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(4, 1, 3, 'Cơm thịt luộc mắm tôm', 'com-thit-luoc-mam-tom', 25000, 40000, 'thit-luoc.jpg', 60, 'Thịt luộc thái mỏng chấm mắm tôm chanh ớt, kèm rau sống và bún.', 'Món dân dã miền Bắc', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(5, 2, 1, 'Cơm gà kho gừng', 'com-ga-kho-gung', 30000, 48000, 'ga-kho-gung.jpg', 80, 'Đùi gà kho gừng đậm vị, thấm sốt, ăn kèm cơm trắng và dưa leo.', 'Gà kho gừng truyền thống', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(6, 2, 3, 'Cơm gà rang sả ớt', 'com-ga-rang-sa-ot', 30000, 48000, 'ga-rang-sa-ot.jpg', 70, 'Gà ta rang sả ớt thơm cay nhẹ, da giòn, thịt ngọt, ăn kèm canh rau.', 'Gà rang sả ớt miền Trung', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(7, 2, 2, 'Cơm gà chiên nước mắm', 'com-ga-chien-nuoc-mam', 31000, 50000, 'ga-chien-nuoc-mam.jpg', 75, 'Cánh gà chiên giòn tẩm nước mắm tỏi ớt, ăn cùng cơm và đồ chua.', 'Gà chiên nước mắm tỏi', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(8, 3, 2, 'Cơm cá kho tộ', 'com-ca-kho-to', 32000, 52000, 'ca-kho-to.jpg', 60, 'Cá basa kho tộ nước màu dừa, tiêu xanh, ăn kèm canh chua và cơm nóng.', 'Cá kho tộ đậm đà', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(9, 3, 3, 'Cơm cá kho riềng', 'com-ca-kho-rieng', 30000, 50000, 'ca-kho-rieng.jpg', 55, 'Cá trích kho riềng sả, vị cay nồng đặc trưng miền Trung, ăn rất đưa cơm.', 'Cá kho riềng', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(10, 3, 1, 'Cơm cá thu sốt cà', 'com-ca-thu-sot-ca', 34000, 55000, 'ca-thu-sot-ca.jpg', 50, 'Cá thu chiên vàng rim sốt cà chua, thơm chua ngọt, kèm rau muống luộc.', 'Cá thu sốt cà chua', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(11, 4, 1, 'Cơm trứng chiên hành', 'com-trung-chien-hanh', 15000, 30000, 'trung-chien.jpg', 120, 'Trứng gà chiên hành lá vàng ươm, ăn kèm canh rau và nước mắm tỏi.', 'Món nhanh gọn, tiết kiệm', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(12, 4, 2, 'Cơm đậu hũ sốt cà', 'com-dau-hu-sot-ca', 16000, 32000, 'dau-hu-sot-ca.jpg', 100, 'Đậu hũ chiên giòn sốt cà chua hành lá, ăn cùng cơm trắng.', 'Đậu hũ sốt cà chua', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(13, 4, 1, 'Cơm đậu hũ nhồi thịt', 'com-dau-hu-nhoi-thit', 20000, 38000, 'dau-hu-nhoi-thit.jpg', 70, 'Đậu hũ nhồi thịt heo bằm rim sốt cà, thơm mềm đậm đà.', 'Đậu hũ nhồi thịt sốt cà', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(14, 5, 4, 'Cơm chay nấm kho tiêu', 'com-chay-nam-kho-tieu', 22000, 40000, 'chay-nam-kho-tieu.jpg', 60, 'Nấm đùi gà kho tiêu cay nhẹ, kèm đậu hũ chiên và rau xào chay.', 'Nấm kho tiêu chay', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(15, 5, 4, 'Cơm chay đậu hũ kho nấm', 'com-chay-dau-hu-kho-nam', 20000, 38000, 'chay-dau-hu-kho-nam.jpg', 60, 'Đậu hũ non kho nấm rơm, nước sốt sánh, ăn kèm cải xào.', 'Đậu hũ kho nấm chay', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(16, 6, 1, 'Combo gia đình 3 người', 'combo-gia-dinh-3-nguoi', 100000, 159000, 'combo-3.jpg', 40, 'Cơm trắng, thịt kho trứng, cá kho tộ, rau muống xào tỏi, canh chua cho 3 người.', 'Combo 3 món + canh', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(17, 6, 1, 'Combo gia đình 4 người', 'combo-gia-dinh-4-nguoi', 130000, 209000, 'combo-4.jpg', 40, 'Cơm trắng, sườn nướng, gà kho gừng, đậu hũ sốt cà, canh rau củ cho 4 người.', 'Combo 4 món + canh', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(18, 7, 2, 'Canh chua cá lóc', 'canh-chua-ca-loc', 25000, 40000, 'canh-chua.jpg', 50, 'Canh chua cá lóc thơm, dọc mùng, cà chua, bạc hà, nấu theo kiểu miền Tây.', 'Canh chua miền Nam', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(19, 7, 1, 'Rau muống xào tỏi', 'rau-muong-xao-toi', 12000, 25000, 'rau-muong-xao-toi.jpg', 100, 'Rau muống xanh giòn xào tỏi lửa lớn, thơm nồng.', 'Rau xanh ăn kèm', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(20, 8, 1, 'Nước sâm mát', 'nuoc-sam-mat', 6000, 15000, 'nuoc-sam.jpg', 150, 'Nước sâm nấu từ rễ tranh, lá dứa, la hán quả, giải nhiệt.', 'Nước giải khát', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(21, 8, 1, 'Trà đá', 'tra-da', 2000, 5000, 'tra-da.jpg', 300, 'Trà đá truyền thống, miễn phí tại quán, bán lẻ khi mua mang đi.', 'Trà đá', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(22, 9, 1, 'Cơm chiên dương châu', 'com-chien-duong-chau', 24000, 40000, 'com-chien-duong-chau.jpg', 90, 'Cơm chiên tôm, xúc xích, trứng, đậu Hà Lan và cà rốt, hạt cơm tơi vàng.', 'Cơm chiên dương châu', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(23, 9, 2, 'Cơm chiên cá mặn', 'com-chien-ca-man', 25000, 42000, 'com-chien-ca-man.jpg', 70, 'Cơm chiên cùng cá mặn thơm, trứng và hành lá, ăn kèm dưa leo.', 'Cơm chiên cá mặn', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(24, 10, 2, 'Cơm tấm sườn bì chả', 'com-tam-suon-bi-cha', 32000, 52000, 'com-tam-suon-bi-cha.jpg', 80, 'Sườn nướng, bì thính và chả trứng hấp ăn với cơm tấm và nước mắm chua ngọt.', 'Cơm tấm đầy đủ', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(25, 10, 2, 'Cơm tấm sườn trứng', 'com-tam-suon-trung', 28000, 46000, 'com-tam-suon-trung.jpg', 80, 'Sườn nướng mật ong và trứng ốp la trên đĩa cơm tấm, kèm đồ chua.', 'Cơm tấm sườn trứng', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(26, 11, 1, 'Cơm bò xào hành tây', 'com-bo-xao-hanh-tay', 35000, 58000, 'bo-xao-hanh-tay.jpg', 60, 'Bò xào hành tây lửa lớn mềm ngọt, ăn kèm cơm và canh rau.', 'Bò xào hành tây', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(27, 11, 2, 'Cơm bò lúc lắc', 'com-bo-luc-lac', 40000, 65000, 'bo-luc-lac.jpg', 50, 'Bò cắt hạt lúc lắc tỏi, ớt chuông, ăn cùng cơm và rau xà lách.', 'Bò lúc lắc', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(28, 12, 2, 'Cơm tôm rim thịt', 'com-tom-rim-thit', 36000, 58000, 'tom-rim-thit.jpg', 55, 'Tôm rim mặn ngọt cùng thịt ba rọi, nước sốt sánh, rất đưa cơm.', 'Tôm rim thịt', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(29, 12, 3, 'Cơm mực xào sa tế', 'com-muc-xao-sa-te', 38000, 60000, 'muc-xao-sa-te.jpg', 45, 'Mực tươi xào sa tế cay nhẹ, hành tây và ớt chuông, ăn kèm cơm trắng.', 'Mực xào sa tế', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(30, 13, 1, 'Chả trứng hấp', 'cha-trung-hap', 10000, 20000, 'cha-trung.jpg', 100, 'Chả trứng thịt heo bằm hấp mềm, ăn kèm cơm hoặc cơm tấm.', 'Chả trứng', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(31, 13, 3, 'Dưa chua cà pháo', 'dua-chua-ca-phao', 5000, 12000, 'dua-chua.jpg', 150, 'Dưa cải chua và cà pháo muối giòn, giúp bữa cơm đỡ ngấy.', 'Đồ chua ăn kèm', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(32, 14, 1, 'Chè đậu xanh', 'che-dau-xanh', 8000, 18000, 'che-dau-xanh.jpg', 80, 'Chè đậu xanh nấu mềm, nước cốt dừa béo nhẹ, dùng lạnh.', 'Chè đậu xanh', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(33, 14, 1, 'Sữa chua nếp cẩm', 'sua-chua-nep-cam', 10000, 22000, 'sua-chua-nep-cam.jpg', 60, 'Sữa chua tự làm ăn cùng nếp cẩm dẻo thơm.', 'Sữa chua nếp cẩm', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL);
+INSERT INTO `products` (`id`, `category_id`, `brand_id`, `name`, `slug`, `price_buy`, `price_sale`, `is_sale`, `image`, `qty`, `detail`, `description`, `created_by`, `updated_by`, `status`, `deleted_at`, `created_at`, `updated_at`) VALUES
+(1, 1, 1, 'Cơm thịt kho trứng', 'com-thit-kho-trung', 45000, 40000, 1, 'thit-kho-trung.jpg', 100, 'Thịt ba rọi kho nước dừa mềm rục cùng trứng vịt, ăn kèm cơm trắng dẻo và dưa chua.', 'Thịt kho trứng kiểu miền Nam', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(2, 1, 1, 'Cơm sườn nướng', 'com-suon-nuong', 50000, 45000, 1, 'suon-nuong.jpg', 80, 'Sườn cốt lết ướp sả mật ong, nướng than thơm lừng, kèm trứng ốp la, dưa leo và nước mắm.', 'Sườn nướng sả thơm', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(3, 1, 1, 'Cơm thịt rang cháy cạnh', 'com-thit-rang-chay-canh', 26000, 42000, 0, 'thit-rang.jpg', 90, 'Thịt ba chỉ rang mặn ngọt cháy cạnh, ăn với cơm nóng và rau luộc.', 'Thịt rang đậm đà', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(4, 1, 3, 'Cơm thịt luộc mắm tôm', 'com-thit-luoc-mam-tom', 25000, 40000, 0, 'thit-luoc.jpg', 60, 'Thịt luộc thái mỏng chấm mắm tôm chanh ớt, kèm rau sống và bún.', 'Món dân dã miền Bắc', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(5, 2, 1, 'Cơm gà kho gừng', 'com-ga-kho-gung', 48000, 43000, 1, 'ga-kho-gung.jpg', 80, 'Đùi gà kho gừng đậm vị, thấm sốt, ăn kèm cơm trắng và dưa leo.', 'Gà kho gừng truyền thống', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(6, 2, 3, 'Cơm gà rang sả ớt', 'com-ga-rang-sa-ot', 30000, 48000, 0, 'ga-rang-sa-ot.jpg', 70, 'Gà ta rang sả ớt thơm cay nhẹ, da giòn, thịt ngọt, ăn kèm canh rau.', 'Gà rang sả ớt miền Trung', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(7, 2, 2, 'Cơm gà chiên nước mắm', 'com-ga-chien-nuoc-mam', 31000, 50000, 0, 'ga-chien-nuoc-mam.jpg', 75, 'Cánh gà chiên giòn tẩm nước mắm tỏi ớt, ăn cùng cơm và đồ chua.', 'Gà chiên nước mắm tỏi', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(8, 3, 2, 'Cơm cá kho tộ', 'com-ca-kho-to', 52000, 47000, 1, 'ca-kho-to.jpg', 60, 'Cá basa kho tộ nước màu dừa, tiêu xanh, ăn kèm canh chua và cơm nóng.', 'Cá kho tộ đậm đà', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(9, 3, 3, 'Cơm cá kho riềng', 'com-ca-kho-rieng', 30000, 50000, 0, 'ca-kho-rieng.jpg', 55, 'Cá trích kho riềng sả, vị cay nồng đặc trưng miền Trung, ăn rất đưa cơm.', 'Cá kho riềng', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(10, 3, 1, 'Cơm cá thu sốt cà', 'com-ca-thu-sot-ca', 34000, 55000, 0, 'ca-thu-sot-ca.jpg', 50, 'Cá thu chiên vàng rim sốt cà chua, thơm chua ngọt, kèm rau muống luộc.', 'Cá thu sốt cà chua', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(11, 4, 1, 'Cơm trứng chiên hành', 'com-trung-chien-hanh', 15000, 30000, 0, 'trung-chien.jpg', 120, 'Trứng gà chiên hành lá vàng ươm, ăn kèm canh rau và nước mắm tỏi.', 'Món nhanh gọn, tiết kiệm', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(12, 4, 2, 'Cơm đậu hũ sốt cà', 'com-dau-hu-sot-ca', 16000, 32000, 0, 'dau-hu-sot-ca.jpg', 100, 'Đậu hũ chiên giòn sốt cà chua hành lá, ăn cùng cơm trắng.', 'Đậu hũ sốt cà chua', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(13, 4, 1, 'Cơm đậu hũ nhồi thịt', 'com-dau-hu-nhoi-thit', 20000, 38000, 0, 'dau-hu-nhoi-thit.jpg', 70, 'Đậu hũ nhồi thịt heo bằm rim sốt cà, thơm mềm đậm đà.', 'Đậu hũ nhồi thịt sốt cà', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(14, 5, 4, 'Cơm chay nấm kho tiêu', 'com-chay-nam-kho-tieu', 22000, 40000, 0, 'chay-nam-kho-tieu.jpg', 60, 'Nấm đùi gà kho tiêu cay nhẹ, kèm đậu hũ chiên và rau xào chay.', 'Nấm kho tiêu chay', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(15, 5, 4, 'Cơm chay đậu hũ kho nấm', 'com-chay-dau-hu-kho-nam', 20000, 38000, 0, 'chay-dau-hu-kho-nam.jpg', 60, 'Đậu hũ non kho nấm rơm, nước sốt sánh, ăn kèm cải xào.', 'Đậu hũ kho nấm chay', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(16, 6, 1, 'Combo gia đình 3 người', 'combo-gia-dinh-3-nguoi', 100000, 159000, 0, 'combo-3.jpg', 40, 'Cơm trắng, thịt kho trứng, cá kho tộ, rau muống xào tỏi, canh chua cho 3 người.', 'Combo 3 món + canh', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(17, 6, 1, 'Combo gia đình 4 người', 'combo-gia-dinh-4-nguoi', 130000, 209000, 0, 'combo-4.jpg', 40, 'Cơm trắng, sườn nướng, gà kho gừng, đậu hũ sốt cà, canh rau củ cho 4 người.', 'Combo 4 món + canh', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(18, 7, 2, 'Canh chua cá lóc', 'canh-chua-ca-loc', 25000, 40000, 0, 'canh-chua.jpg', 50, 'Canh chua cá lóc thơm, dọc mùng, cà chua, bạc hà, nấu theo kiểu miền Tây.', 'Canh chua miền Nam', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(19, 7, 1, 'Rau muống xào tỏi', 'rau-muong-xao-toi', 12000, 10000, 1, 'rau-muong-xao-toi.jpg', 100, 'Rau muống xanh giòn xào tỏi lửa lớn, thơm nồng.', 'Rau xanh ăn kèm', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-12 04:37:44'),
+(20, 8, 1, 'Nước sâm mát', 'nuoc-sam-mat', 15000, 6000, 1, 'nuoc-sam.jpg', 150, 'Nước sâm nấu từ rễ tranh, lá dứa, la hán quả, giải nhiệt.', 'Nước giải khát', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-12 04:18:46'),
+(22, 9, 1, 'Cơm chiên dương châu', 'com-chien-duong-chau', 40000, 24000, 1, 'com-chien-duong-chau.jpg', 90, 'Cơm chiên tôm, xúc xích, trứng, đậu Hà Lan và cà rốt, hạt cơm tơi vàng.', 'Cơm chiên dương châu', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-12 04:17:55'),
+(23, 9, 2, 'Cơm chiên cá mặn', 'com-chien-ca-man', 42000, 25000, 1, 'com-chien-ca-man.jpg', 70, 'Cơm chiên cùng cá mặn thơm, trứng và hành lá, ăn kèm dưa leo.', 'Cơm chiên cá mặn', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-12 04:36:58');
 
 -- --------------------------------------------------------
 
@@ -651,19 +676,28 @@ CREATE TABLE `users` (
   `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `remember_token` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `phone` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `username` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT '1',
+  `role` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'customer',
+  `deleted_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Quản trị viên', 'admin@comgiadinh.vn', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00'),
-(2, 'Nguyễn Thị Lan', 'lan.nguyen@gmail.com', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00'),
-(3, 'Trần Văn Hùng', 'hung.tran@gmail.com', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00'),
-(4, 'Lê Thu Hà', 'ha.le@gmail.com', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00'),
-(5, 'Phạm Minh Tuấn', 'tuan.pham@gmail.com', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00');
+INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `phone`, `username`, `address`, `image`, `status`, `role`, `deleted_at`) VALUES
+(1, 'Quản trị viên', 'admin@comgiadinh.vn', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00', NULL, NULL, NULL, NULL, 1, 'admin', NULL),
+(2, 'Nguyễn Thị Lan', 'lan.nguyen@gmail.com', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00', NULL, NULL, NULL, NULL, 1, 'customer', NULL),
+(3, 'Trần Văn Hùng', 'hung.tran@gmail.com', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00', NULL, NULL, NULL, NULL, 1, 'customer', NULL),
+(4, 'Lê Thu Hà', 'ha.le@gmail.com', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00', NULL, NULL, NULL, NULL, 1, 'customer', NULL),
+(5, 'Phạm Minh Tuấn', 'tuan.pham@gmail.com', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00', NULL, NULL, NULL, NULL, 1, 'customer', NULL),
+(6, 'Test User', 'test@example.com', '2026-10-12 02:28:51', '$2y$12$B/rinGlK5mRRpCf8Gf4gZe6zUCq5p016KFzeJ6XbIJeQ.SPO4lM72', 'rVNakQOiAL', '2026-10-12 02:28:52', '2026-10-12 02:28:52', NULL, NULL, NULL, NULL, 1, 'customer', NULL),
+(7, 'Nguyễn Văn A', 'nguyenvana@gmail.com', NULL, '$2y$12$nn7n3AHMnEroNlz6EHKLquJRSVT1PoKF4.RK/LdZ0xBfW/fBoMSmC', NULL, '2026-10-12 03:20:37', '2026-10-12 03:20:37', '0123425676', 'vana', NULL, NULL, 1, 'customer', NULL);
 
 --
 -- Indexes for dumped tables
@@ -760,6 +794,15 @@ ALTER TABLE `password_reset_tokens`
   ADD PRIMARY KEY (`email`);
 
 --
+-- Indexes for table `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `personal_access_tokens_token_unique` (`token`),
+  ADD KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`),
+  ADD KEY `personal_access_tokens_expires_at_index` (`expires_at`);
+
+--
 -- Indexes for table `posts`
 --
 ALTER TABLE `posts`
@@ -790,7 +833,10 @@ ALTER TABLE `topics`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `users_email_unique` (`email`);
+  ADD UNIQUE KEY `users_email_unique` (`email`),
+  ADD UNIQUE KEY `users_phone_unique` (`phone`),
+  ADD UNIQUE KEY `users_username_unique` (`username`),
+  ADD KEY `users_role_index` (`role`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -806,13 +852,13 @@ ALTER TABLE `banners`
 -- AUTO_INCREMENT for table `brands`
 --
 ALTER TABLE `brands`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `contacts`
@@ -842,7 +888,7 @@ ALTER TABLE `menus`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `orderdetail`
@@ -857,6 +903,12 @@ ALTER TABLE `orders`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
+-- AUTO_INCREMENT for table `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+
+--
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
@@ -866,7 +918,7 @@ ALTER TABLE `posts`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
 
 --
 -- AUTO_INCREMENT for table `topics`
@@ -878,7 +930,7 @@ ALTER TABLE `topics`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

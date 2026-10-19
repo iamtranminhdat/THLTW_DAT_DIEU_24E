@@ -4,8 +4,12 @@ use App\Http\Controllers\BrandController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\BannerController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -26,15 +30,56 @@ Route::get('/ping', function () {
     return response()->json(['message' => 'API đang hoạt động!']);
 });
 
-Route::get('/home', [HomeController::class, 'index']);
+Route::get('home', [HomeController::class, 'index']);
 
 Route::get('menu/options', [ProductController::class, 'menuOptions']);
 Route::get('menu/products', [ProductController::class, 'menuIndex']);
+Route::get('posts', [PostController::class, 'publicIndex']);
+Route::get('posts/{slug}', [PostController::class, 'publicShow']);
 
 Route::prefix('admin/users')->group(function () {
     Route::get('/', [AdminUserController::class, 'index']);
     Route::patch('{user}/status', [AdminUserController::class, 'toggleStatus'])->whereNumber('user');
     Route::get('{user}', [AdminUserController::class, 'show'])->whereNumber('user');
+});
+
+Route::get('admin/dashboard', [AdminDashboardController::class, 'index']);
+
+Route::prefix('admin/banners')->group(function () {
+    Route::get('trashed', [BannerController::class, 'trashed']);
+    Route::patch('{id}/restore', [BannerController::class, 'restore'])->whereNumber('id');
+    Route::delete('{id}/force', [BannerController::class, 'forceDelete'])->whereNumber('id');
+    Route::patch('{banner}/status', [BannerController::class, 'toggleStatus'])->whereNumber('banner');
+    Route::get('/', [BannerController::class, 'index']);
+    Route::post('/', [BannerController::class, 'store']);
+    Route::get('{banner}', [BannerController::class, 'show'])->whereNumber('banner');
+    Route::put('{banner}', [BannerController::class, 'update'])->whereNumber('banner');
+    Route::post('{banner}', [BannerController::class, 'update'])->whereNumber('banner');
+    Route::delete('{banner}', [BannerController::class, 'destroy'])->whereNumber('banner');
+});
+
+Route::prefix('admin/posts')->group(function () {
+    Route::get('options', [PostController::class, 'options']);
+    Route::get('trashed', [PostController::class, 'trashed']);
+    Route::patch('{id}/restore', [PostController::class, 'restore'])->whereNumber('id');
+    Route::delete('{id}/force', [PostController::class, 'forceDelete'])->whereNumber('id');
+    Route::patch('{post}/status', [PostController::class, 'toggleStatus'])->whereNumber('post');
+    Route::get('/', [PostController::class, 'index']);
+    Route::post('/', [PostController::class, 'store']);
+    Route::get('{post}', [PostController::class, 'show'])->whereNumber('post');
+    Route::put('{post}', [PostController::class, 'update'])->whereNumber('post');
+    Route::post('{post}', [PostController::class, 'update'])->whereNumber('post');
+    Route::delete('{post}', [PostController::class, 'destroy'])->whereNumber('post');
+});
+
+Route::prefix('admin/contacts')->group(function () {
+    Route::get('trashed', [ContactController::class, 'trashed']);
+    Route::patch('{id}/restore', [ContactController::class, 'restore'])->whereNumber('id');
+    Route::delete('{id}/force', [ContactController::class, 'forceDelete'])->whereNumber('id');
+    Route::get('/', [ContactController::class, 'index']);
+    Route::get('{contact}', [ContactController::class, 'show'])->whereNumber('contact');
+    Route::patch('{contact}/read', [ContactController::class, 'markRead'])->whereNumber('contact');
+    Route::delete('{contact}', [ContactController::class, 'destroy'])->whereNumber('contact');
 });
 
 Route::prefix('admin/categories')->group(function () {
