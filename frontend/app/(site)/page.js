@@ -22,8 +22,19 @@ async function getHomeProducts() {
 }
 
 function toCardProduct(product) {
+  const imagePath = product.image || "";
+  const fileName = imagePath.split("/").pop();
+  const isUploaded = /-\d{10,}\.[^/.]+$/.test(fileName);
+
   return {
     ...product,
+    image: !imagePath
+      ? null
+      : isUploaded
+        ? imagePath
+        : /^https?:\/\//i.test(imagePath) && !/\/(?:brand|images\/product)\//i.test(imagePath)
+          ? imagePath
+          : `/images/products/${fileName}`,
     categoryId: Number(product.category_id),
     priceBuy: Number(product.price_buy),
     priceSale: Number(product.price_sale),

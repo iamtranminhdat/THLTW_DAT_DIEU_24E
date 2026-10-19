@@ -36,12 +36,6 @@ export default function MenuPage({ initialSection = "" }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setDraft({ ...EMPTY_FILTERS, section: initialSection });
-    setFilters({ ...EMPTY_FILTERS, section: initialSection });
-    setPage(1);
-  }, [initialSection]);
-
-  useEffect(() => {
     let ignore = false;
     getMenuOptions()
       .then((result) => { if (!ignore) setOptions(result); })

@@ -4,5 +4,5 @@ export const metadata = { title: "Thực đơn | Cơm Gia Đình" };
 
 export default async function ProductsPage({ searchParams }) {
   const { section = "" } = await searchParams;
-  return <MenuPage initialSection={section} />;
+  return <MenuPage key={section} initialSection={section} />;
 }
