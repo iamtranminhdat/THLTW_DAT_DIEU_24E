@@ -5,6 +5,8 @@ import { fmt, categoryName } from "@/lib/data";
 
 export function ProductCard({ p }) {
   const hasSale = Boolean(p.isSale) && Number(p.priceSale) > 0 && Number(p.priceSale) < Number(p.priceBuy);
+  const regularPrice = Number(p.priceBuy) || Number(p.priceSale) || 0;
+  const listedPrice = Number(p.priceSale) > regularPrice ? Number(p.priceSale) : regularPrice;
   const discountPercent = hasSale ? Math.round((1 - Number(p.priceSale) / Number(p.priceBuy)) * 100) : 0;
   return (
     <div className="col-6 col-md-4 col-lg-3">
@@ -18,10 +20,10 @@ export function ProductCard({ p }) {
           <Link className="dish-name" href={`/products/${p.slug}`}>{p.name}</Link>
           <div className="mt-auto d-flex justify-content-between align-items-center pt-2">
             <div className="d-flex flex-column">
-              <span className="price">{fmt(hasSale ? p.priceSale : (p.priceSale || p.priceBuy))}</span>
+              <span className="price">{fmt(hasSale ? p.priceSale : listedPrice)}</span>
               {hasSale && <del className="small text-muted">{fmt(p.priceBuy)}</del>}
             </div>
-            <AddButton />
+            <AddButton product={p} />
           </div>
         </div>
       </div>
@@ -82,6 +84,7 @@ export const Pager = () => (
   </nav>
 );
 
-export const Field = ({ label, type = "text", placeholder = "", cols = "col-12" }) => (
-  <div className={cols}><label className="form-label">{label}</label><input type={type} className="form-control" placeholder={placeholder} /></div>
-);
+export const Field = ({ label, type = "text", placeholder = "", cols = "col-12", required = false, name, value, onChange, error }) => {
+  const id = `field-${(name || label).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  return <div className={cols}><label className="form-label" htmlFor={id}>{label}</label><input id={id} name={name} type={type} className={`form-control ${error ? "is-invalid" : ""}`} placeholder={placeholder} required={required} value={value} onChange={onChange} aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : undefined} />{error && <div id={`${id}-error`} className="invalid-feedback">{error}</div>}</div>;
+};

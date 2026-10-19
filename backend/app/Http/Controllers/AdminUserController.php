@@ -31,6 +31,9 @@ class AdminUserController extends Controller
             ->withSum('details as total_amount', 'amount')
             ->orderByDesc('id')
             ->paginate(min(max($request->integer('per_page', 10), 1), 100));
+        $orders->getCollection()->each(fn ($order) => $order->setAttribute(
+            'grand_total', (float) $order->total_amount + (float) ($order->shipping_fee ?? 0)
+        ));
 
         return response()->json([
             'user' => $user,

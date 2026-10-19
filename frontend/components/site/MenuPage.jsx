@@ -24,11 +24,11 @@ function toCardProduct(product) {
   };
 }
 
-export default function MenuPage({ initialSection = "" }) {
+export default function MenuPage({ initialSection = "", initialCategoryId = "" }) {
   const router = useRouter();
   const [options, setOptions] = useState({ categories: [], brands: [] });
-  const [draft, setDraft] = useState({ ...EMPTY_FILTERS, section: initialSection });
-  const [filters, setFilters] = useState({ ...EMPTY_FILTERS, section: initialSection });
+  const [draft, setDraft] = useState({ ...EMPTY_FILTERS, section: initialSection, category_id: initialCategoryId });
+  const [filters, setFilters] = useState({ ...EMPTY_FILTERS, section: initialSection, category_id: initialCategoryId });
   const [products, setProducts] = useState([]);
   const [meta, setMeta] = useState(null);
   const [page, setPage] = useState(1);
@@ -36,10 +36,10 @@ export default function MenuPage({ initialSection = "" }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setDraft({ ...EMPTY_FILTERS, section: initialSection });
-    setFilters({ ...EMPTY_FILTERS, section: initialSection });
+    setDraft({ ...EMPTY_FILTERS, section: initialSection, category_id: initialCategoryId });
+    setFilters({ ...EMPTY_FILTERS, section: initialSection, category_id: initialCategoryId });
     setPage(1);
-  }, [initialSection]);
+  }, [initialSection, initialCategoryId]);
 
   useEffect(() => {
     let ignore = false;
@@ -82,13 +82,6 @@ export default function MenuPage({ initialSection = "" }) {
     setPage(1);
     router.replace("/products");
   };
-  const selectCategory = (categoryId) => {
-    const nextDraft = { ...draft, category_id: categoryId };
-    setDraft(nextDraft);
-    setPage(1);
-    setFilters({ ...filters, category_id: categoryId });
-  };
-
   const total = meta?.total ?? 0;
 
   return <>
@@ -106,6 +99,7 @@ export default function MenuPage({ initialSection = "" }) {
           <form className="card p-3 mb-3" onSubmit={applyFilters}>
             <div className="row g-2 align-items-end">
               <div className="col-md-6"><label className="form-label small mb-1" htmlFor="menu-search">Tìm kiếm</label><input id="menu-search" className="form-control" placeholder="Tên món ăn..." value={draft.keyword} onChange={(event) => setDraftField("keyword", event.target.value)} /></div>
+              <div className="col-md-6"><label className="form-label small mb-1" htmlFor="menu-category">Danh mục món ăn</label><select id="menu-category" className="form-select" value={draft.category_id} onChange={(event) => setDraftField("category_id", event.target.value)}><option value="">Tất cả danh mục</option>{options.categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></div>
               <div className="col-md-6"><label className="form-label small mb-1" htmlFor="menu-brand">Thương hiệu</label><select id="menu-brand" className="form-select" value={draft.brand_id} onChange={(event) => setDraftField("brand_id", event.target.value)}><option value="">Tất cả thương hiệu</option>{options.brands.map((brand) => <option key={brand.id} value={brand.id}>{brand.name}</option>)}</select></div>
               <div className="col-md-4"><label className="form-label small mb-1" htmlFor="menu-category">Danh mục</label><select id="menu-category" className="form-select" value={draft.category_id} onChange={(event) => setDraftField("category_id", event.target.value)}><option value="">Tất cả danh mục</option>{options.categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></div>
               <div className="col-md-3"><label className="form-label small mb-1" htmlFor="menu-min-price">Giá từ</label><input id="menu-min-price" type="number" min="0" className="form-control" placeholder="0" value={draft.min_price} onChange={(event) => setDraftField("min_price", event.target.value)} /></div>

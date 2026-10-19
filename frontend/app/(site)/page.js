@@ -54,7 +54,7 @@ export default async function HomePage() {
         <div className="row g-3">
           {categories.slice(0, 6).map((c) => (
             <div className="col-6 col-md-3 col-lg-2" key={c.id}>
-              <Link href="/products" className="cat-tile"><Img src={c.image} alt={c.name} /><span>{c.name}</span></Link>
+              <Link href={`/products?category_id=${c.id}`} className="cat-tile"><Img src={c.image} alt={c.name} /><span>{c.name}</span></Link>
             </div>
           ))}
         </div>
