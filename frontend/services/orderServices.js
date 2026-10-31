@@ -4,6 +4,8 @@ const URL = "/orders";
 
 const orderService = {
   create: (payload) => api.post(URL, payload),
+  getMyOrders: (params) => api.get("/user/orders", { params }),
+  getMyOrderById: (id) => api.get(`/user/orders/${id}`),
   getAll: (params) => api.get(URL, { params }),
   getTrash: (params) => api.get(`${URL}/trash`, { params }),
   getById: (id) => api.get(`${URL}/${id}`),
