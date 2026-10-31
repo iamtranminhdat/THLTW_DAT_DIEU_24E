@@ -46,7 +46,7 @@ class CategoryController extends Controller
         $data['parent_id'] = $data['parent_id'] ?? 0;
         $data['sort_order'] = $data['sort_order'] ?? 0;
         $data['status'] = $data['status'] ?? 1;
-        $data['created_by'] = Auth::id() ?? 1; // chưa có đăng nhập admin thì tạm là 1
+        $data['created_by'] = Auth::id() ?? 1;
 
         unset($data['image']);
         if ($request->hasFile('image')) {

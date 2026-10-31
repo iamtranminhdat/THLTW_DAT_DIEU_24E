@@ -46,7 +46,7 @@ export default function Header() {
             </div>
           ) : (
             <div className="header-actions d-flex align-items-center gap-2">
-              <span className="header-icon user-avatar" aria-label={user.name} title={user.name}><i className="bi bi-person-circle"></i></span>
+              <Link href="/profile" className="header-icon user-avatar" aria-label="Hồ sơ cá nhân" title={`Hồ sơ của ${user.name}`}><i className="bi bi-person-circle"></i></Link>
               <button type="button" onClick={handleLogout} className="btn btn-outline-dark header-icon" aria-label="Đăng xuất" title="Đăng xuất"><i className="bi bi-box-arrow-right" /></button>
             </div>
           )}

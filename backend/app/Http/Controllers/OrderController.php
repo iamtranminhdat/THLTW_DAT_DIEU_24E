@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cart;
 use App\Models\Order;
 use App\Models\OrderDetail;
 use App\Models\Product;
@@ -86,6 +87,8 @@ class OrderController extends Controller
 
                 $product->decrement('qty', $qty);
             }
+
+            Cart::query()->where('user_id', $user->id)->first()?->items()->delete();
 
             return $order->load('details.product');
         });
