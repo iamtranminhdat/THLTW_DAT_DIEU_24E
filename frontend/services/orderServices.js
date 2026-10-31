@@ -4,6 +4,7 @@ const URL = "/orders";
 
 const orderService = {
   create: (payload) => api.post(URL, payload),
+  completeMockMomoPayment: (id, result) => api.post(`/payments/momo/mock/${id}/complete`, { result }),
   getAll: (params) => api.get(URL, { params }),
   getTrash: (params) => api.get(`${URL}/trash`, { params }),
   getById: (id) => api.get(`${URL}/${id}`),

@@ -4,8 +4,7 @@ import Img from "../Img";
 import Qty from "./Qty";
 import { useCart } from "../CartContext";
 import { fmt, findProduct, categoryName } from "@/lib/data";
-
-const SHIP = 15000;
+import { calculateShippingFee } from "@/lib/shipping";
 export const productPrice = (product) => {
   const sale = product?.isSale ?? product?.is_sale;
   const salePrice = product?.priceSale ?? product?.price_sale;
@@ -57,5 +56,6 @@ export default function CartTable() {
 }
 
 export function OrderSummary({ sum, action }) {
-  return <div className="card p-3 side"><h6>Tóm tắt đơn</h6><div className="d-flex justify-content-between"><span>Tạm tính</span><b>{fmt(sum)}</b></div><div className="d-flex justify-content-between"><span>Phí giao hàng</span><span>{fmt(sum ? SHIP : 0)}</span></div><hr /><div className="d-flex justify-content-between fs-5"><b>Tổng cộng</b><b className="price">{fmt(sum + (sum ? SHIP : 0))}</b></div>{action}</div>;
+  const shippingFee = calculateShippingFee(sum);
+  return <div className="card p-3 side"><h6>Tóm tắt đơn</h6><div className="d-flex justify-content-between"><span>Tạm tính</span><b>{fmt(sum)}</b></div><div className="d-flex justify-content-between"><span>Phí giao hàng</span><span>{fmt(shippingFee)}</span></div><hr /><div className="d-flex justify-content-between fs-5"><b>Tổng cộng</b><b className="price">{fmt(sum + shippingFee)}</b></div>{action}</div>;
 }
