@@ -25,8 +25,10 @@ export function getErrorMessage(error) {
     // Server có trả lời nhưng mã lỗi 4xx, 5xx
     return error.response.data?.message || `Lỗi ${error.response.status}`;
   }
-  // Không nhận được phản hồi: backend chưa chạy, sai địa chỉ, bị chặn CORS...
-  return "Không kết nối được API. Kiểm tra backend Laravel đã chạy chưa.";
+  if (error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+    return "API phản hồi quá chậm. Đơn hàng có thể đã được cập nhật; hãy thử lại để kiểm tra trạng thái.";
+  }
+  return "Không nhận được phản hồi từ API. Kiểm tra URL API, kết nối mạng hoặc cấu hình CORS.";
 }
  
 // Lỗi 422 của Laravel: { errors: { name: ["..."] } }  ->  { name: "..." }

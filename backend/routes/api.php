@@ -17,6 +17,9 @@ use App\Http\Controllers\UserProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+Route::post('payments/momo/ipn', [OrderController::class, 'momoIpn']);
+Route::get('payments/momo/return', [OrderController::class, 'momoReturn']);
+
 Route::post('auth/register', [AuthController::class, 'register']);
 Route::post('auth/login', [AuthController::class, 'login']);
 Route::post('auth/admin/login', [AuthController::class, 'adminLogin']);
@@ -38,6 +41,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('cart', [CartController::class, 'show']);
     Route::put('cart', [CartController::class, 'sync']);
     Route::post('orders', [OrderController::class, 'store']);
+    Route::post('payments/momo/mock/{order}/complete', [OrderController::class, 'completeMockMomoPayment']);
 });
 
 Route::get('/ping', function () {

@@ -45,6 +45,11 @@ export default function CheckoutForm() {
         address: value("address"),
         items: items.map((item) => ({ product_id: Number(item.id), qty: Number(item.qty) })),
       });
+      if (form.payment_method === "momo" && response.data.payment_url) {
+        clear();
+        window.location.assign(response.data.payment_url);
+        return;
+      }
       setCompletedOrder(response.data.data);
       clear();
     } catch (requestError) {
@@ -73,7 +78,8 @@ export default function CheckoutForm() {
       <Field label="Địa chỉ giao hàng" name="address" placeholder="Số nhà, đường, phường, quận" value={value("address")} onChange={update} required error={errors.address} />
       <div className="col-12"><label className="form-label" htmlFor="checkout-note">Ghi chú</label><textarea id="checkout-note" name="note" className="form-control" rows="3" maxLength={2000} placeholder="Ví dụ: ít cay, giao trước 12h" value={form.note} onChange={update} /></div>
       <fieldset className="col-12"><legend className="form-label">Phương thức thanh toán</legend>{PAYMENT_OPTIONS.map(([value, label]) => <div className="form-check" key={value}><input className="form-check-input" type="radio" name="payment_method" id={`pay-${value}`} value={value} checked={form.payment_method === value} onChange={update} /><label className="form-check-label" htmlFor={`pay-${value}`}>{label}</label></div>)}
-        {form.payment_method !== "cod" && <p className="small text-muted mt-2 mb-0">Đơn sẽ ở trạng thái chờ xác nhận. Cửa hàng sẽ liên hệ gửi hướng dẫn thanh toán; thanh toán trực tuyến tự động chưa được cấu hình.</p>}
+        {form.payment_method === "momo" && <p className="small text-muted mt-2 mb-0">Bạn sẽ được chuyển đến MoMo sandbox để thanh toán thử. Giao dịch thử nghiệm không trừ tiền thật.</p>}
+        {form.payment_method === "bank_transfer" && <p className="small text-muted mt-2 mb-0">Đơn sẽ ở trạng thái chờ xác nhận. Cửa hàng sẽ liên hệ gửi hướng dẫn chuyển khoản.</p>}
       </fieldset>
       <div className="col-12"><button type="submit" className="btn btn-brand w-100" disabled={submitting}>{submitting ? <><span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />Đang tạo đơn...</> : "Đặt hàng"}</button></div>
     </form>
