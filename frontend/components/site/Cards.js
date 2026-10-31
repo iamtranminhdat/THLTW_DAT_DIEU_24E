@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Img from "../Img";
 import AddButton from "./AddButton";
+import FavoriteButton from "./FavoriteButton";
+import RatingStars from "./RatingStars";
 import { fmt, categoryName } from "@/lib/data";
 
 export function ProductCard({ p }) {
@@ -17,7 +19,11 @@ export function ProductCard({ p }) {
         </Link>
         <div className="card-body d-flex flex-column">
           <div className="small text-muted">{p.category?.name || categoryName(p.categoryId)}</div>
-          <Link className="dish-name" href={`/products/${p.slug}`}>{p.name}</Link>
+          <div className="d-flex justify-content-between align-items-start gap-2">
+            <Link className="dish-name" href={`/products/${p.slug}`}>{p.name}</Link>
+            <FavoriteButton productId={p.id} compact />
+          </div>
+          <div className="mt-1"><RatingStars rating={p.reviews_avg_rating} count={p.reviews_count} compact /></div>
           <div className="mt-auto d-flex justify-content-between align-items-center pt-2">
             <div className="d-flex flex-column">
               <span className="price">{fmt(hasSale ? p.priceSale : listedPrice)}</span>

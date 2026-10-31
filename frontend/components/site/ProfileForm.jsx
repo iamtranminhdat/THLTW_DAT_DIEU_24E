@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthContext";
+import MyOrders from "@/components/site/MyOrders";
+import MyFavorites from "@/components/site/MyFavorites";
 import api, { getErrorMessage, getFieldErrors } from "@/lib/axios";
 
 const EMPTY_PROFILE = { name: "", email: "", phone: "", address: "" };
@@ -100,7 +102,9 @@ export default function ProfileForm() {
         </div>
       </section>
 
-      <div className="d-flex justify-content-end"><button className="btn btn-brand px-4" type="submit" disabled={saving}>{saving ? <><span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />Đang lưu...</> : "Lưu thay đổi"}</button></div>
+      <div className="d-flex justify-content-end mb-4"><button className="btn btn-brand px-4" type="submit" disabled={saving}>{saving ? <><span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />Đang lưu...</> : "Lưu thay đổi"}</button></div>
     </form>
+    <MyFavorites />
+    <MyOrders />
   </div>;
 }

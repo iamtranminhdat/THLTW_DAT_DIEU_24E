@@ -114,6 +114,40 @@ class OrderController extends Controller
         return response()->json($orders);
     }
 
+    public function myOrders(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        abort_unless($user && $user->role === 'customer', 403, 'Chỉ khách hàng mới có thể xem đơn hàng của mình.');
+
+        $orders = Order::query()
+            ->where('user_id', $user->id)
+            ->with(['details.product'])
+            ->withSum('details as total_amount', 'amount')
+            ->orderByDesc('created_at')
+            ->paginate(5);
+
+        $orders->getCollection()->each(fn ($order) => $order->setAttribute(
+            'grand_total', (float) $order->total_amount + (float) ($order->shipping_fee ?? 0)
+        ));
+
+        return response()->json($orders);
+    }
+
+    public function myOrder(Request $request, int $orderId): JsonResponse
+    {
+        $user = $request->user();
+        abort_unless($user && $user->role === 'customer', 403, 'Chỉ khách hàng mới có thể xem đơn hàng của mình.');
+
+        $order = Order::query()
+            ->where('user_id', $user->id)
+            ->with('details.product')
+            ->findOrFail($orderId);
+        $order->setAttribute('total_amount', (float) $order->details->sum('amount'));
+        $order->setAttribute('grand_total', (float) $order->total_amount + (float) ($order->shipping_fee ?? 0));
+
+        return response()->json(['data' => $order]);
+    }
+
     public function trash(Request $request): JsonResponse
     {
         $query = Order::onlyTrashed();
