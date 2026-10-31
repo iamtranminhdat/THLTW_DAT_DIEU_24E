@@ -14,6 +14,8 @@ class HomeController extends Controller
 
         $newProducts = (clone $activeProducts)
             ->with('category')
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews')
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->limit(8)
@@ -21,6 +23,8 @@ class HomeController extends Controller
 
         $saleProducts = (clone $activeProducts)
             ->with('category')
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews')
             ->where('is_sale', true)
             ->whereNotNull('price_sale')
             ->where('price_sale', '>', 0)
@@ -37,6 +41,8 @@ class HomeController extends Controller
             ->where('orders.status', 3)
             ->whereNull('orders.deleted_at')
             ->groupBy('products.id')
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews')
             ->orderByRaw('SUM(orderdetail.qty) DESC')
             ->orderBy('products.id')
             ->with('category')

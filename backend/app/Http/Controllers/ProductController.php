@@ -40,6 +40,8 @@ class ProductController extends Controller
         $query = Product::query()
             ->select('products.*')
             ->with(['category', 'brand'])
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews')
             ->where('status', 1)
             ->whereHas('category', fn ($q) => $q->where('status', 1))
             ->whereHas('brand', fn ($q) => $q->where('status', 1));
@@ -154,7 +156,7 @@ class ProductController extends Controller
 
     public function show(Product $product)
     {
-        return new ProductResource($product->load(['category', 'brand']));
+        return new ProductResource($product->load(['category', 'brand'])->loadAvg('reviews', 'rating')->loadCount('reviews'));
     }
 
     public function update(UpdateProductRequest $request, Product $product)

@@ -31,6 +31,10 @@ class ProductResource extends JsonResource
             'updated_by'  => $this->updated_by,
             'status'      => $this->status,
             'deleted_at'  => $this->deleted_at,
+            'reviews_avg_rating' => array_key_exists('reviews_avg_rating', $this->resource->getAttributes())
+                ? round((float) $this->reviews_avg_rating, 1)
+                : null,
+            'reviews_count' => $this->when(isset($this->reviews_count), (int) $this->reviews_count),
             'category'    => $this->whenLoaded('category', fn () => $this->category
                 ? ['id' => $this->category->id, 'name' => $this->category->name]
                 : null),

@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import Img from "@/components/Img";
 import QtyAdd from "@/components/site/QtyAdd";
+import FavoriteButton from "@/components/site/FavoriteButton";
+import ProductReviews from "@/components/site/ProductReviews";
+import RatingStars from "@/components/site/RatingStars";
 import { ProductGrid, Crumb, Section } from "@/components/site/Cards";
 import { products, fmt, categoryName, brandName } from "@/lib/data";
 
@@ -53,6 +56,8 @@ export default async function ProductDetailPage({ params }) {
           <div className="col-md-6">
             <div className="text-muted small">{categoryName(p.categoryId)} - {brandName(p.brandId)}</div>
             <h1 className="h3">{p.name}</h1>
+            <div className="mb-2"><RatingStars rating={p.reviews_avg_rating} count={p.reviews_count} /></div>
+            <div className="mb-2"><FavoriteButton productId={p.id} /></div>
             <div className="my-2">
               <span className="price fs-3">{fmt(currentPrice)}</span>
               {hasSale && <del className="text-muted ms-2">{fmt(p.priceBuy ?? p.price_buy)}</del>}
@@ -67,6 +72,7 @@ export default async function ProductDetailPage({ params }) {
           </div>
         </div>
       </div>
+      <ProductReviews productId={p.id} />
       <Section title="Món liên quan"><ProductGrid items={related} /></Section>
     </>
   );

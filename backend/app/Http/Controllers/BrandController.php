@@ -18,7 +18,6 @@ class BrandController extends Controller
         $brands = $query->orderBy('id', 'asc')->paginate(10);
         return response()->json($brands);
     }
-
     public function trash(Request $request)
     {
         $query = Brand::onlyTrashed()->withCount('products');
