@@ -3,11 +3,42 @@
 namespace App\Http\Controllers;
 
 use App\Models\Contact;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class ContactController extends Controller
 {
+    public function store(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'phone' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:1000'],
+            'content' => ['required', 'string', 'min:3', 'max:10000'],
+        ], [
+            'name.required' => 'Vui lòng nhập họ và tên.',
+            'email.required' => 'Vui lòng nhập email.',
+            'email.email' => 'Email không hợp lệ.',
+            'phone.required' => 'Vui lòng nhập số điện thoại.',
+            'title.required' => 'Vui lòng nhập tiêu đề.',
+            'content.required' => 'Vui lòng nhập nội dung liên hệ.',
+            'content.min' => 'Nội dung cần ít nhất 3 ký tự.',
+        ]);
+
+        $contact = Contact::create([
+            ...$validated,
+            'user_id' => $request->user('sanctum')?->id,
+            'status' => 2,
+        ]);
+
+        return response()->json([
+            'message' => 'Đã gửi liên hệ thành công. Quán sẽ phản hồi trong ngày.',
+            'data' => $contact,
+        ], 201);
+    }
+
     public function index(Request $request)
     {
         $query = Contact::query();

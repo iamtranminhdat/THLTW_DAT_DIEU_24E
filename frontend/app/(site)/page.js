@@ -2,7 +2,8 @@ import Link from "next/link";
 import Img from "@/components/Img";
 import Hero from "@/components/site/Hero";
 import { ProductGrid, PostGrid, Section } from "@/components/site/Cards";
-import { banners, categories, posts, findProduct } from "@/lib/data";
+import { categories, posts, findProduct } from "@/lib/data";
+import { siteBannerService } from "@/services/siteContentService";
 
 const PERKS = [
   ["bi-truck", "Giao nóng 30-45 phút", "Nội thành TP.HCM"],
@@ -43,8 +44,10 @@ function toCardProduct(product) {
 }
 
 export default async function HomePage() {
-  const slides = banners.filter((b) => b.position === "Slideshow");
-  const homeProducts = await getHomeProducts();
+  const [slides, homeProducts] = await Promise.all([
+    siteBannerService.getAll().catch(() => []),
+    getHomeProducts(),
+  ]);
   const newProducts = homeProducts?.new_products?.map(toCardProduct) ?? [];
   const saleProducts = homeProducts?.sale_products?.map(toCardProduct) ?? [];
   const bestSellers = homeProducts?.best_sellers?.map(toCardProduct) ?? [];
@@ -94,7 +97,7 @@ export default async function HomePage() {
           <div>
             <h2>Combo gia đình 3-4 người</h2>
             <p>Cơm, 3 món mặn, canh và rau cho cả nhà. Tiết kiệm đến 20%.</p>
-            <Link href="/products" className="btn btn-light">Xem combo</Link>
+            <Link href="/products?category_id=6" className="btn btn-light">Xem combo</Link>
           </div>
           <Img src="/images/products/combo-4.jpg" />
         </div>
