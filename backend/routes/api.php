@@ -45,6 +45,9 @@ Route::get('/ping', function () {
 });
 
 Route::get('home', [HomeController::class, 'index']);
+Route::get('banners', [BannerController::class, 'publicIndex']);
+Route::get('banners/{banner}', [BannerController::class, 'publicShow'])->whereNumber('banner');
+Route::post('contacts', [ContactController::class, 'store']);
 
 Route::get('menu/options', [ProductController::class, 'menuOptions']);
 Route::get('menu/products', [ProductController::class, 'menuIndex']);

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Banner;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
@@ -12,6 +13,26 @@ use Illuminate\Validation\Rule;
 
 class BannerController extends Controller
 {
+    public function publicIndex(): JsonResponse
+    {
+        $banners = Banner::query()
+            ->where('status', 1)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return response()->json([
+            'data' => $banners->map(fn (Banner $banner): array => $this->publicPayload($banner)),
+        ]);
+    }
+
+    public function publicShow(Banner $banner): JsonResponse
+    {
+        abort_unless((int) $banner->status === 1, 404);
+
+        return response()->json(['data' => $this->publicPayload($banner)]);
+    }
+
     public function index(Request $request)
     {
         $query = Banner::query();
@@ -39,6 +60,19 @@ class BannerController extends Controller
     }
 
     public function show(Banner $banner) { return response()->json(['data' => $banner]); }
+
+    private function publicPayload(Banner $banner): array
+    {
+        return [
+            'id' => $banner->id,
+            'name' => $banner->name,
+            'title' => $banner->name,
+            'image' => $banner->image,
+            'description' => $banner->description,
+            'link' => $banner->link,
+            'position' => $banner->position,
+        ];
+    }
 
     public function update(Request $request, Banner $banner)
     {
