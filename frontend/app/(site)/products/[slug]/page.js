@@ -25,6 +25,19 @@ async function getProductDetails(productId) {
   }
 }
 
+function productImageUrl(image, fallbackImage) {
+  const source = image || fallbackImage;
+  if (typeof source !== "string" || !source) return null;
+
+  const filename = source.split(/[?#]/)[0].split("/").filter(Boolean).pop();
+  if (!filename) return null;
+
+  // Database products use stable filenames served from the frontend's public assets.
+  // Timestamped filenames are uploads stored by Laravel, so keep their API URL.
+  if (/-\d{10,}\.[^/.]+$/.test(filename)) return source;
+  return `/images/products/${filename}`;
+}
+
 export default async function ProductDetailPage({ params }) {
   const { slug } = await params;
   const fallbackProduct = products.find((x) => x.slug === slug);
@@ -33,6 +46,7 @@ export default async function ProductDetailPage({ params }) {
   const p = apiProduct ? {
     ...fallbackProduct,
     ...apiProduct,
+    image: productImageUrl(apiProduct.image, fallbackProduct.image),
     categoryId: Number(apiProduct.category_id ?? fallbackProduct.categoryId),
     brandId: Number(apiProduct.brand_id ?? fallbackProduct.brandId),
     priceBuy: Number(apiProduct.price_buy ?? fallbackProduct.priceBuy),
