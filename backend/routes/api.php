@@ -14,6 +14,7 @@ use App\Http\Controllers\CustomerProductController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserProfileController;
 use Illuminate\Http\Request;
@@ -25,6 +26,8 @@ Route::get('payments/momo/return', [OrderController::class, 'momoReturn']);
 Route::post('auth/register', [AuthController::class, 'register']);
 Route::post('auth/login', [AuthController::class, 'login']);
 Route::post('auth/admin/login', [AuthController::class, 'adminLogin']);
+Route::post('auth/forgot-password', [PasswordResetController::class, 'sendLink'])->middleware('throttle:5,1');
+Route::post('auth/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:5,1');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
