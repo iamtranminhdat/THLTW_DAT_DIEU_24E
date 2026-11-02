@@ -48,6 +48,6 @@ class Product extends Model
 
     public function reviews()
     {
-        return $this->hasMany(ProductReview::class, 'product_id');
+        return $this->hasMany(ProductReview::class, 'product_id')->where('is_visible', true);
     }
 }
