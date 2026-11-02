@@ -55,7 +55,7 @@ export default function CartTable() {
   );
 }
 
-export function OrderSummary({ sum, action }) {
+export function OrderSummary({ sum, discount = 0, action }) {
   const shippingFee = calculateShippingFee(sum);
-  return <div className="card p-3 side"><h6>Tóm tắt đơn</h6><div className="d-flex justify-content-between"><span>Tạm tính</span><b>{fmt(sum)}</b></div><div className="d-flex justify-content-between"><span>Phí giao hàng</span><span>{fmt(shippingFee)}</span></div><hr /><div className="d-flex justify-content-between fs-5"><b>Tổng cộng</b><b className="price">{fmt(sum + shippingFee)}</b></div>{action}</div>;
+  return <div className="card p-3 side"><h6>Tóm tắt đơn</h6><div className="d-flex justify-content-between"><span>Tạm tính</span><b>{fmt(sum)}</b></div>{discount > 0 && <div className="d-flex justify-content-between text-success"><span>Khuyến mãi (ước tính)</span><span>-{fmt(discount)}</span></div>}<div className="d-flex justify-content-between"><span>Phí giao hàng</span><span>{fmt(shippingFee)}</span></div><hr /><div className="d-flex justify-content-between fs-5"><b>Tổng cộng</b><b className="price">{fmt(sum - discount + shippingFee)}</b></div>{action}</div>;
 }

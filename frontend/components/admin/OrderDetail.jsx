@@ -74,7 +74,8 @@ export default function OrderDetail({ orderId }) {
 
   const subtotal = order.details.reduce((sum, item) => sum + Number(item.amount ?? item.price * item.qty), 0);
   const shippingFee = Number(order.shipping_fee ?? 0);
-  const total = subtotal + shippingFee;
+  const discountAmount = Number(order.discount_amount ?? 0);
+  const total = subtotal - discountAmount + shippingFee;
 
   return (
     <div className="d-flex flex-column gap-3">
@@ -120,6 +121,7 @@ export default function OrderDetail({ orderId }) {
                 </tbody>
                 <tfoot>
                   <tr><td colSpan={3} className="text-end">Tạm tính</td><td className="text-end">{fmt(subtotal)}</td></tr>
+                  {discountAmount > 0 && <tr><td colSpan={3} className="text-end">Khuyến mãi {order.coupon_code ? `(${order.coupon_code})` : ""}</td><td className="text-end text-success">-{fmt(discountAmount)}</td></tr>}
                   <tr><td colSpan={3} className="text-end">Phí giao hàng</td><td className="text-end">{fmt(shippingFee)}</td></tr>
                   <tr><td colSpan={3} className="text-end fw-bold">Tổng cộng</td><td className="text-end fw-bold">{fmt(total)}</td></tr>
                 </tfoot>
