@@ -68,6 +68,7 @@ export default function LoginForm({ adminOnly = false }) {
       <button disabled={submitting} className="btn btn-brand w-100 mt-4" suppressHydrationWarning>
         {submitting ? "Đang đăng nhập..." : "Đăng nhập"}
       </button>
+      {!adminOnly && <div className="small text-center mt-3"><Link href="/forgot-password">Quên mật khẩu?</Link></div>}
       {!adminOnly && <div className="small text-center mt-3">Chưa có tài khoản? <Link href="/register">Đăng ký</Link></div>}
       {adminOnly && <div className="small text-center mt-3">Chỉ tài khoản quản trị được phép đăng nhập tại đây.</div>}
     </form>
