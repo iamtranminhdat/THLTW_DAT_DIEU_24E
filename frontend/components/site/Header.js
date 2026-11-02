@@ -23,7 +23,7 @@ export default function Header() {
     <>
       <header className="topbar site-header py-2">
         <div className="container header-inner d-flex align-items-center justify-content-between gap-3">
-          <Link href="/" className="logo"><i className="bi bi-bowl-rice"></i> Cơm Gia Đình</Link>
+          <Link href="/" className="logo" aria-label="Cơm Gia Đình - Trang chủ"><img src="/images/logo.svg" alt="Cơm Gia Đình" /></Link>
           <button
             type="button"
             className="header-menu-toggle"

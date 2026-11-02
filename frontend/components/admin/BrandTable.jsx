@@ -96,16 +96,16 @@ export default function BrandTable({ initialNotice = "" }) {
       )}
 
       <div className="card p-3">
-        <form onSubmit={handleFilter} className="d-flex gap-2 mb-3 flex-wrap">
+        <form onSubmit={handleFilter} className="admin-filterbar mb-3">
           <input
-            className="form-control w-auto"
+            className="form-control"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
             placeholder="Từ khóa..."
             aria-label="Tìm thương hiệu theo tên hoặc slug"
           />
           <select
-            className="form-select w-auto"
+            className="form-select"
             value={statusInput}
             onChange={(event) => setStatusInput(event.target.value)}
             aria-label="Lọc theo trạng thái"

@@ -18,7 +18,7 @@ class RegisterRequest extends FormRequest
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'email', 'max:255', 'unique:users,email', Rule::notIn([config('admin.email')])],
             'phone'    => ['required', 'string', 'regex:/^(0|\+84)\d{9}$/', 'unique:users,phone'],
-            'username' => ['required', 'string', 'min:4', 'max:50', 'alpha_dash', 'unique:users,username'],
+            'username' => ['required', 'string', 'max:50', 'unique:users,username'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
             'address'  => ['nullable', 'string', 'max:255'],
         ];
