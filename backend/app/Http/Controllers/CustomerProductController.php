@@ -65,6 +65,7 @@ class CustomerProductController extends Controller
         Product::query()->where('status', 1)->findOrFail($productId);
         $reviews = ProductReview::query()
             ->where('product_id', $productId)
+            ->where('is_visible', true)
             ->with('user:id,name')
             ->latest()
             ->get(['id', 'user_id', 'rating', 'comment', 'created_at']);
@@ -108,7 +109,7 @@ class CustomerProductController extends Controller
 
         $review = ProductReview::query()->updateOrCreate(
             ['user_id' => $user->id, 'product_id' => $productId],
-            $validated
+            [...$validated, 'is_visible' => true]
         );
         $review->load('user:id,name');
 

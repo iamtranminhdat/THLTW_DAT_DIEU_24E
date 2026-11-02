@@ -6,6 +6,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminReviewController;
 use App\Http\Controllers\BannerController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CustomerProductController;
@@ -66,6 +67,12 @@ Route::prefix('admin/users')->group(function () {
 });
 
 Route::get('admin/dashboard', [AdminDashboardController::class, 'index']);
+
+Route::middleware('auth:sanctum')->prefix('admin/reviews')->group(function () {
+    Route::get('/', [AdminReviewController::class, 'index']);
+    Route::get('{review}', [AdminReviewController::class, 'show'])->whereNumber('review');
+    Route::patch('{review}/visibility', [AdminReviewController::class, 'toggleVisibility'])->whereNumber('review');
+});
 
 Route::prefix('admin/banners')->group(function () {
     Route::get('trashed', [BannerController::class, 'trashed']);

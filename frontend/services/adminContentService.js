@@ -68,3 +68,9 @@ export const contactService = {
   restore: (id) => api.patch(`/admin/contacts/${id}/restore`),
   forceDelete: (id) => api.delete(`/admin/contacts/${id}/force`),
 };
+
+export const reviewService = {
+  getAll: (params) => api.get("/admin/reviews", { params }),
+  getById: (id) => api.get(`/admin/reviews/${id}`),
+  toggleVisibility: (id) => api.patch(`/admin/reviews/${id}/visibility`),
+};
