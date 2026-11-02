@@ -50,7 +50,7 @@ export function AdminList({ title, action, heads, children, filter = true, statu
       <PageTitle title={title} action={action} />
       <div className="card p-3">
         {filter && (
-          <div className="d-flex gap-2 mb-3 flex-wrap">
+          <div className="admin-filterbar mb-3">
             <input className="form-control w-auto" placeholder="Từ khóa..." value={keyword ?? ""} onChange={(event) => onKeywordChange?.(event.target.value)} />
             <select className="form-select w-auto" value={status ?? ""} onChange={(event) => onStatusChange?.(event.target.value)}>
               <option value="">Tất cả trạng thái</option>

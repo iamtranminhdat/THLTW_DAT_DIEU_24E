@@ -166,25 +166,25 @@ export default function ProductTable({ initialNotice = "" }) {
       {optionsError && <div className="alert alert-warning py-2">Không tải được danh mục lọc: {optionsError}</div>}
 
       <div className="card p-3">
-        <form className="d-flex flex-wrap gap-2 justify-content-between mb-3" onSubmit={applyFilters}>
-          <div className="d-flex flex-wrap gap-2">
-            <input className="form-control" style={{ width: 220 }} placeholder="Từ khóa..." value={keyword} onChange={(event) => setKeyword(event.target.value)} />
-            <select className="form-select" style={{ width: 180 }} value={categoryId} onChange={changeCategory} aria-label="Lọc theo danh mục">
+        <form className="product-toolbar mb-3" onSubmit={applyFilters}>
+          <div className="product-filters">
+            <input className="form-control product-filter-keyword" placeholder="Từ khóa..." value={keyword} onChange={(event) => setKeyword(event.target.value)} />
+            <select className="form-select product-filter-category" value={categoryId} onChange={changeCategory} aria-label="Lọc theo danh mục">
               <option value="">Tất cả danh mục</option>
               {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
             </select>
-            <select className="form-select" style={{ width: 180 }} value={brandId} onChange={changeBrand} aria-label="Lọc theo bếp nấu hoặc thương hiệu">
+            <select className="form-select product-filter-brand" value={brandId} onChange={changeBrand} aria-label="Lọc theo bếp nấu hoặc thương hiệu">
               <option value="">Tất cả bếp nấu</option>
               {brands.map((brand) => <option key={brand.id} value={brand.id}>{brand.name}</option>)}
             </select>
-            <select className="form-select" style={{ width: 170 }} value={status} onChange={(event) => setStatus(event.target.value)}>
+            <select className="form-select product-filter-status" value={status} onChange={(event) => setStatus(event.target.value)} aria-label="Lọc theo trạng thái">
               <option value="">Tất cả trạng thái</option>
               <option value="1">Hiển thị</option>
               <option value="0">Ẩn</option>
             </select>
-            <button type="submit" className="btn btn-outline-secondary">Lọc</button>
+            <button type="submit" className="btn btn-outline-secondary product-filter-submit"><i className="bi bi-funnel me-1" aria-hidden="true" />Lọc</button>
           </div>
-          <div className="d-flex gap-2">
+          <div className="product-toolbar-actions">
             <Link href="/admin/products/trash" className="btn btn-outline-secondary">Thùng rác</Link>
             <Link href="/admin/products/create" className="btn btn-brand">+ Thêm món</Link>
           </div>

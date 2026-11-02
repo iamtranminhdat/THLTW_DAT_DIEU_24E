@@ -42,7 +42,7 @@ export default function AdminShell({ children }) {
     <div className="adm">
       <aside id="side" className={open ? "open" : ""}>
         <div className="admin-brand">
-          <span className="admin-brand-mark"><i className="bi bi-bowl-rice" /></span>
+          <img className="admin-brand-mark" src="/images/logo-mark.svg" alt="" />
           <span className="admin-brand-copy">
             <span className="admin-brand-title">Cơm Gia Đình</span>
             <span className="admin-brand-subtitle">Quản trị</span>
@@ -62,7 +62,7 @@ export default function AdminShell({ children }) {
       <div className="content">
         <div className="adm-top d-flex align-items-center gap-3">
           <button type="button" className="btn btn-light d-lg-none" onClick={() => setOpen((value) => !value)} aria-label="Mở menu"><i className="bi bi-list" /></button>
-          <div className="flex-grow-1"><input className="form-control w-50 d-none d-md-block" placeholder="Tìm kiếm..." suppressHydrationWarning /></div>
+          <div className="flex-grow-1" />
           <i className="bi bi-bell fs-5" />
           <div className="d-flex align-items-center gap-2"><span className="avatar">{user.name?.slice(0, 1)?.toUpperCase() || "QT"}</span><span className="small d-none d-md-inline">{user.name}</span><button type="button" className="btn btn-sm btn-outline-dark" onClick={handleLogout}>Đăng xuất</button></div>
         </div>

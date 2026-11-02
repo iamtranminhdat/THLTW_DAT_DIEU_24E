@@ -60,9 +60,9 @@ export default function UserTable() {
     {notice && <div className={`alert alert-${notice.type} d-flex justify-content-between align-items-center mb-0`} role="status"><span>{notice.text}</span><button type="button" className="btn-close" onClick={() => setNotice(null)} aria-label="Đóng" /></div>}
     {error && <div className="alert alert-danger mb-0">{error}<button type="button" className="btn btn-sm btn-outline-danger ms-3" onClick={load}>Thử lại</button></div>}
     <div className="card p-3">
-      <form onSubmit={applyFilters} className="d-flex gap-2 mb-3 flex-wrap">
-        <input className="form-control w-auto" value={searchInput} onChange={(e) => setSearchInput(e.target.value)} placeholder="Tìm tên, email, số điện thoại..." aria-label="Tìm người dùng" />
-        <select className="form-select w-auto" value={statusInput} onChange={(e) => setStatusInput(e.target.value)} aria-label="Lọc trạng thái tài khoản">
+      <form onSubmit={applyFilters} className="admin-filterbar mb-3">
+        <input className="form-control" value={searchInput} onChange={(e) => setSearchInput(e.target.value)} placeholder="Tìm tên, email, số điện thoại..." aria-label="Tìm người dùng" />
+        <select className="form-select" value={statusInput} onChange={(e) => setStatusInput(e.target.value)} aria-label="Lọc trạng thái tài khoản">
           <option value="">Tất cả trạng thái</option><option value="1">Đang hoạt động</option><option value="0">Đã khóa</option>
         </select>
         <button className="btn btn-outline-dark" type="submit">Lọc</button>

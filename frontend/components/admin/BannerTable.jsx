@@ -48,10 +48,10 @@ export default function BannerTable() {
     {notice && <div className={`alert alert-${notice.type} py-2`}>{notice.text}<button className="btn-close float-end" onClick={() => setNotice(null)} aria-label="Đóng" /></div>}
     {error && <div className="alert alert-danger">{error}<button className="btn btn-sm btn-outline-danger ms-2" onClick={load}>Thử lại</button></div>}
     <div className="card p-3">
-      <form className="d-flex gap-2 mb-3 flex-wrap" onSubmit={apply}>
-        <input className="form-control w-auto" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Tìm banner..." />
-        <select className="form-select w-auto" value={position} onChange={(e) => setPosition(e.target.value)}><option value="">Tất cả vị trí</option><option value="slideshow">Slideshow</option><option value="advertise">Quảng cáo</option></select>
-        <select className="form-select w-auto" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">Tất cả trạng thái</option><option value="1">Hiển thị</option><option value="0">Ẩn</option></select>
+      <form className="admin-filterbar mb-3" onSubmit={apply}>
+        <input className="form-control" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Tìm banner..." />
+        <select className="form-select" value={position} onChange={(e) => setPosition(e.target.value)}><option value="">Tất cả vị trí</option><option value="slideshow">Slideshow</option><option value="advertise">Quảng cáo</option></select>
+        <select className="form-select" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">Tất cả trạng thái</option><option value="1">Hiển thị</option><option value="0">Ẩn</option></select>
         <button className="btn btn-outline-dark">Lọc</button>
       </form>
       <div className="table-responsive"><table className="table align-middle table-hover mb-0">

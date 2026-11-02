@@ -98,15 +98,15 @@ export default function OrderTable() {
       )}
 
       <div className="card p-3">
-        <form onSubmit={handleFilter} className="d-flex gap-2 mb-3 flex-wrap">
+        <form onSubmit={handleFilter} className="admin-filterbar mb-3">
           <input
-            className="form-control w-auto"
+            className="form-control"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
             placeholder="Tìm mã đơn, khách hàng, điện thoại..."
             aria-label="Tìm đơn hàng"
           />
-          <select className="form-select w-auto" value={statusInput} onChange={(event) => setStatusInput(event.target.value)} aria-label="Lọc trạng thái đơn hàng">
+          <select className="form-select" value={statusInput} onChange={(event) => setStatusInput(event.target.value)} aria-label="Lọc trạng thái đơn hàng">
             <option value="">Tất cả trạng thái</option>
             {Object.entries(ORDER_STATUS).map(([value, status]) => (
               <option key={value} value={value}>{status.label}</option>

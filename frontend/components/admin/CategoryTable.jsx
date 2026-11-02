@@ -121,18 +121,16 @@ export default function CategoryTable({ initialNotice = "" }) {
       )}
 
       <div className="card p-3">
-        <form className="d-flex flex-wrap gap-2 justify-content-between mb-3" onSubmit={applyFilters}>
-          <div className="d-flex flex-wrap gap-2">
+        <form className="admin-filterbar admin-filterbar-split mb-3" onSubmit={applyFilters}>
+          <div className="admin-filterbar-controls">
             <input
               className="form-control"
-              style={{ width: 240 }}
               placeholder="Từ khóa..."
               value={keyword}
               onChange={(event) => setKeyword(event.target.value)}
             />
             <select
               className="form-select"
-              style={{ width: 200 }}
               value={status}
               onChange={(event) => setStatus(event.target.value)}
             >
@@ -142,7 +140,7 @@ export default function CategoryTable({ initialNotice = "" }) {
             </select>
             <button type="submit" className="btn btn-outline-secondary">Lọc</button>
           </div>
-          <div className="d-flex gap-2">
+          <div className="admin-filterbar-actions">
             <Link href="/admin/categories/trash" className="btn btn-outline-secondary">Thùng rác</Link>
             <Link href="/admin/categories/create" className="btn btn-brand">+ Thêm danh mục</Link>
           </div>
