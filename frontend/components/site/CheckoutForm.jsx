@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCart } from "@/components/CartContext";
 import { useAuth } from "@/components/AuthContext";
 import { Field } from "@/components/site/Cards";
 import { OrderSummary, productPrice } from "@/components/site/CartTable";
-import { getErrorMessage, getFieldErrors } from "@/lib/axios";
+import api, { getErrorMessage, getFieldErrors } from "@/lib/axios";
 import orderService from "@/services/orderServices";
 
 const PAYMENT_OPTIONS = [
@@ -17,13 +17,26 @@ const PAYMENT_OPTIONS = [
 export default function CheckoutForm() {
   const { items, ready: cartReady, clear } = useCart();
   const { user, ready: authReady } = useAuth();
-  const [form, setForm] = useState({ name: "", phone: "", email: "", address: "", note: "", payment_method: "cod" });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", address: "", note: "", payment_method: "cod", coupon_code: "" });
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [completedOrder, setCompletedOrder] = useState(null);
+  const [coupons, setCoupons] = useState([]);
+  const [couponLoading, setCouponLoading] = useState(true);
+  const [couponError, setCouponError] = useState("");
   const sum = items.reduce((total, item) => total + productPrice(item) * item.qty, 0);
+  const selectedCoupon = coupons.find((coupon) => coupon.code === form.coupon_code);
+  const discountEstimate = selectedCoupon ? Math.floor(sum * Number(selectedCoupon.discount_percent) / 100) : 0;
+
+  useEffect(() => {
+    if (!authReady || user?.role !== "customer") return;
+    api.get("/user/coupons")
+      .then(({ data }) => setCoupons((data.data ?? []).filter((coupon) => !coupon.used_at && new Date(coupon.expires_at) > new Date())))
+      .catch((requestError) => setCouponError(getErrorMessage(requestError)))
+      .finally(() => setCouponLoading(false));
+  }, [authReady, user]);
 
   const value = (key) => touched[key] ? form[key] : form[key] || user?.[key] || "";
   const update = (event) => {
@@ -43,6 +56,7 @@ export default function CheckoutForm() {
         phone: value("phone"),
         email: value("email").trim() || user?.email || "",
         address: value("address"),
+        coupon_code: form.coupon_code || undefined,
         items: items.map((item) => ({ product_id: Number(item.id), qty: Number(item.qty) })),
       });
       if (form.payment_method === "momo" && response.data.payment_url) {
@@ -77,11 +91,12 @@ export default function CheckoutForm() {
       <Field label="Email" name="email" type="email" placeholder="ban@email.com" value={value("email")} onChange={update} error={errors.email} />
       <Field label="Địa chỉ giao hàng" name="address" placeholder="Số nhà, đường, phường, quận" value={value("address")} onChange={update} required error={errors.address} />
       <div className="col-12"><label className="form-label" htmlFor="checkout-note">Ghi chú</label><textarea id="checkout-note" name="note" className="form-control" rows="3" maxLength={2000} placeholder="Ví dụ: ít cay, giao trước 12h" value={form.note} onChange={update} /></div>
+      <div className="col-12"><label className="form-label" htmlFor="checkout-coupon">Chọn mã khuyến mãi</label><select id="checkout-coupon" name="coupon_code" className={`form-select ${errors.coupon_code ? "is-invalid" : ""}`} value={form.coupon_code} onChange={update} disabled={couponLoading || coupons.length === 0}><option value="">{couponLoading ? "Đang tải mã của bạn..." : coupons.length ? "Không sử dụng mã" : "Bạn chưa có mã còn hiệu lực"}</option>{coupons.map((coupon) => <option key={coupon.id} value={coupon.code}>{coupon.code} · Giảm {coupon.discount_percent}% · {coupon.occasion}</option>)}</select>{errors.coupon_code && <div className="invalid-feedback">{errors.coupon_code}</div>}{couponError ? <div className="form-text text-danger">Không tải được danh sách mã: {couponError}</div> : <div className="form-text">Chọn một mã để áp dụng vào đơn hàng. <Link href="/profile">Xem tất cả mã của tôi</Link></div>}</div>
       <fieldset className="col-12"><legend className="form-label">Phương thức thanh toán</legend>{PAYMENT_OPTIONS.map(([value, label]) => <div className="form-check" key={value}><input className="form-check-input" type="radio" name="payment_method" id={`pay-${value}`} value={value} checked={form.payment_method === value} onChange={update} /><label className="form-check-label" htmlFor={`pay-${value}`}>{label}</label></div>)}
         {form.payment_method === "momo" && <p className="small text-muted mt-2 mb-0">Bạn sẽ được chuyển đến MoMo sandbox để thanh toán thử. Giao dịch thử nghiệm không trừ tiền thật.</p>}
         {form.payment_method === "bank_transfer" && <p className="small text-muted mt-2 mb-0">Đơn sẽ ở trạng thái chờ xác nhận. Cửa hàng sẽ liên hệ gửi hướng dẫn chuyển khoản.</p>}
       </fieldset>
       <div className="col-12"><button type="submit" className="btn btn-brand w-100" disabled={submitting}>{submitting ? <><span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />Đang tạo đơn...</> : "Đặt hàng"}</button></div>
     </form>
-  </div><div className="col-lg-4"><OrderSummary sum={sum} action={<Link href="/cart" className="btn btn-outline-dark w-100">Quay lại giỏ hàng</Link>} /></div></div></div>;
+  </div><div className="col-lg-4"><OrderSummary sum={sum} discount={discountEstimate} action={<Link href="/cart" className="btn btn-outline-dark w-100">Quay lại giỏ hàng</Link>} /></div></div></div>;
 }

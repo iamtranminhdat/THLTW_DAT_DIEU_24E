@@ -10,7 +10,7 @@ import { useAuth } from "@/components/AuthContext";
 const NAV = [
   ["/admin", "bi-speedometer2", "Tổng quan"], ["/admin/orders", "bi-receipt", "Đơn hàng"], ["/admin/products", "bi-basket", "Món ăn"],
   ["/admin/categories", "bi-grid", "Danh mục"], ["/admin/brands", "bi-shop", "Bếp nấu"], ["/admin/banners", "bi-images", "Banner"],
-  ["/admin/articles", "bi-journal-text", "Bài viết"], ["/admin/reviews", "bi-star", "Đánh giá"], ["/admin/users", "bi-people", "Người dùng"], ["/admin/contacts", "bi-chat-dots", "Liên hệ"],
+  ["/admin/articles", "bi-journal-text", "Bài viết"], ["/admin/reviews", "bi-star", "Đánh giá"], ["/admin/coupons", "bi-ticket-perforated", "Mã khuyến mãi"], ["/admin/users", "bi-people", "Người dùng"], ["/admin/contacts", "bi-chat-dots", "Liên hệ"],
 ];
 
 export default function AdminShell({ children }) {

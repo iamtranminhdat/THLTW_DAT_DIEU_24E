@@ -20,6 +20,9 @@ class PostController extends Controller
             $query->where(fn ($q) => $q->where('title', 'like', "%{$search}%")
                 ->orWhere('description', 'like', "%{$search}%"));
         }
+        if ($request->filled('topic_id')) {
+            $query->where('topic_id', $request->integer('topic_id'));
+        }
 
         return response()->json($query->orderByDesc('created_at')->paginate(min(max($request->integer('per_page', 12), 1), 48)));
     }

@@ -21,5 +21,6 @@ export const sitePostService = {
     const response = await api.get("/posts", { params });
     return { ...response.data, data: (response.data.data ?? []).map(normalize) };
   },
+  getTopics: async () => (await api.get("/posts/topics")).data.topics ?? [],
   getBySlug: async (slug) => normalize((await api.get(`/posts/${encodeURIComponent(slug)}`)).data.data),
 };

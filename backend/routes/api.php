@@ -9,6 +9,7 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminReviewController;
 use App\Http\Controllers\BannerController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CustomerProductController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
@@ -30,6 +31,7 @@ Route::middleware('auth:sanctum')->group(function () {
         return $request->user();
     });
     Route::patch('/user/profile', [UserProfileController::class, 'update']);
+    Route::get('/user/coupons', [CouponController::class, 'mine']);
     Route::get('/user/orders', [OrderController::class, 'myOrders']);
     Route::get('/user/orders/{orderId}', [OrderController::class, 'myOrder'])->whereNumber('orderId');
     Route::get('/user/favorites', [CustomerProductController::class, 'favorites']);
@@ -45,6 +47,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('payments/momo/mock/{order}/complete', [OrderController::class, 'completeMockMomoPayment']);
 });
 
+Route::middleware(['auth:sanctum', 'admin'])->prefix('admin/coupons')->group(function () {
+    Route::get('/', [CouponController::class, 'index']);
+    Route::post('/', [CouponController::class, 'store']);
+    Route::delete('{coupon}', [CouponController::class, 'destroy'])->whereNumber('coupon');
+});
+
 Route::get('/ping', function () {
     return response()->json(['message' => 'API đang hoạt động!']);
 });
@@ -58,6 +66,7 @@ Route::get('menu/options', [ProductController::class, 'menuOptions']);
 Route::get('menu/products', [ProductController::class, 'menuIndex']);
 Route::get('products/{productId}/reviews', [CustomerProductController::class, 'reviews'])->whereNumber('productId');
 Route::get('posts', [PostController::class, 'publicIndex']);
+Route::get('posts/topics', [PostController::class, 'options']);
 Route::get('posts/{slug}', [PostController::class, 'publicShow']);
 
 Route::prefix('admin/users')->group(function () {

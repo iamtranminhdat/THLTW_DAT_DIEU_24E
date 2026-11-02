@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Jobs\SendOrderPaymentConfirmation;
 use App\Models\Cart;
+use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\OrderDetail;
 use App\Models\Product;
@@ -30,6 +31,7 @@ class OrderController extends Controller
             'address' => ['required', 'string', 'max:255'],
             'note' => ['nullable', 'string', 'max:2000'],
             'payment_method' => ['required', 'in:cod,bank_transfer,momo'],
+            'coupon_code' => ['nullable', 'string', 'max:32'],
             'items' => ['required', 'array', 'min:1', 'max:50'],
             'items.*.product_id' => ['required', 'integer', 'distinct', 'min:1'],
             'items.*.qty' => ['required', 'integer', 'min:1', 'max:100'],
@@ -59,6 +61,13 @@ class OrderController extends Controller
             }
 
             $paymentMethod = $validated['payment_method'];
+            $coupon = null;
+            if (! empty($validated['coupon_code'])) {
+                $coupon = Coupon::query()->where('code', Str::upper(trim($validated['coupon_code'])))->lockForUpdate()->first();
+                if (! $coupon || (int) $coupon->user_id !== (int) $user->id || $coupon->used_at || $coupon->expires_at->isPast()) {
+                    throw ValidationException::withMessages(['coupon_code' => 'Mã khuyến mãi không hợp lệ, đã sử dụng hoặc hết hạn.']);
+                }
+            }
             $order = Order::create([
                 'user_id' => $user->id,
                 'name' => $validated['name'],
@@ -94,7 +103,13 @@ class OrderController extends Controller
                 $product->decrement('qty', $qty);
             }
 
-            $order->forceFill(['shipping_fee' => $this->calculateShippingFee($subtotal)])->save();
+            $discountAmount = $coupon ? (int) floor($subtotal * $coupon->discount_percent / 100) : 0;
+            $order->forceFill([
+                'shipping_fee' => $this->calculateShippingFee($subtotal),
+                'coupon_id' => $coupon?->id,
+                'discount_amount' => $discountAmount,
+            ])->save();
+            $coupon?->forceFill(['used_at' => now(), 'order_id' => $order->id])->save();
 
             if ($paymentMethod !== 'momo') {
                 Cart::query()->where('user_id', $user->id)->first()?->items()->delete();
@@ -137,7 +152,7 @@ class OrderController extends Controller
 
     private function createMomoPayment(Order $order): string|JsonResponse
     {
-        $amount = (int) round((float) $order->details()->sum('amount') + (float) $order->shipping_fee);
+        $amount = (int) round((float) $order->details()->sum('amount') - (float) $order->discount_amount + (float) $order->shipping_fee);
         if ($amount < 1000 || $amount > 50000000) {
             return response()->json(['message' => 'Tổng đơn hàng phải từ 1.000 đến 50.000.000 đồng để thanh toán qua MoMo.'], 422);
         }
@@ -287,7 +302,7 @@ class OrderController extends Controller
             return false;
         }
         $order = Order::query()->withSum('details as total_amount', 'amount')->find((int) $matches[1]);
-        $expectedAmount = $order ? (int) round((float) $order->total_amount + (float) $order->shipping_fee) : 0;
+        $expectedAmount = $order ? (int) round((float) $order->total_amount - (float) $order->discount_amount + (float) $order->shipping_fee) : 0;
         if (! $order || $order->payment_method !== 'momo' || (string) $data['partnerCode'] !== (string) config('services.momo.partner_code') || (int) $data['amount'] !== $expectedAmount) {
             Log::warning('MoMo result did not match an order.', ['order_id' => $order?->id]);
 
@@ -312,7 +327,7 @@ class OrderController extends Controller
             ->orderBy('id', 'asc')
             ->paginate(10);
         $orders->getCollection()->each(fn ($order) => $order->setAttribute(
-            'grand_total', (float) $order->total_amount + (float) ($order->shipping_fee ?? 0)
+            'grand_total', (float) $order->total_amount - (float) ($order->discount_amount ?? 0) + (float) ($order->shipping_fee ?? 0)
         ));
 
         return response()->json($orders);
@@ -331,7 +346,7 @@ class OrderController extends Controller
             ->paginate(5);
 
         $orders->getCollection()->each(fn ($order) => $order->setAttribute(
-            'grand_total', (float) $order->total_amount + (float) ($order->shipping_fee ?? 0)
+            'grand_total', (float) $order->total_amount - (float) ($order->discount_amount ?? 0) + (float) ($order->shipping_fee ?? 0)
         ));
 
         return response()->json($orders);
@@ -347,7 +362,7 @@ class OrderController extends Controller
             ->with('details.product')
             ->findOrFail($orderId);
         $order->setAttribute('total_amount', (float) $order->details->sum('amount'));
-        $order->setAttribute('grand_total', (float) $order->total_amount + (float) ($order->shipping_fee ?? 0));
+        $order->setAttribute('grand_total', (float) $order->total_amount - (float) ($order->discount_amount ?? 0) + (float) ($order->shipping_fee ?? 0));
 
         return response()->json(['data' => $order]);
     }
@@ -361,7 +376,7 @@ class OrderController extends Controller
             ->orderByDesc('deleted_at')
             ->paginate(10);
         $orders->getCollection()->each(fn ($order) => $order->setAttribute(
-            'grand_total', (float) $order->total_amount + (float) ($order->shipping_fee ?? 0)
+            'grand_total', (float) $order->total_amount - (float) ($order->discount_amount ?? 0) + (float) ($order->shipping_fee ?? 0)
         ));
 
         return response()->json($orders);
@@ -388,7 +403,7 @@ class OrderController extends Controller
     {
         $order->load('details.product');
         $order->setAttribute('total_amount', (float) $order->details->sum('amount'));
-        $order->setAttribute('grand_total', (float) $order->total_amount + (float) ($order->shipping_fee ?? 0));
+        $order->setAttribute('grand_total', (float) $order->total_amount - (float) ($order->discount_amount ?? 0) + (float) ($order->shipping_fee ?? 0));
 
         return response()->json(['data' => $order]);
     }

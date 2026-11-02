@@ -31,6 +31,7 @@ export default function ProfileOrderDetail({ orderId }) {
   const status = ORDER_STATUS[order.status] ?? { label: "Không xác định", color: "secondary" };
   const subtotal = Number(order.total_amount ?? 0);
   const shippingFee = Number(order.shipping_fee ?? 0);
+  const discountAmount = Number(order.discount_amount ?? 0);
 
   return (
     <div className="container py-4">
@@ -52,8 +53,9 @@ export default function ProfileOrderDetail({ orderId }) {
                 })}</tbody>
                 <tfoot>
                   <tr><td colSpan={3} className="text-end">Tạm tính</td><td className="text-end">{fmt(subtotal)}</td></tr>
+                  {discountAmount > 0 && <tr><td colSpan={3} className="text-end">Khuyến mãi</td><td className="text-end text-success">-{fmt(discountAmount)}</td></tr>}
                   <tr><td colSpan={3} className="text-end">Phí giao hàng</td><td className="text-end">{fmt(shippingFee)}</td></tr>
-                  <tr><td colSpan={3} className="text-end fw-bold">Tổng cộng</td><td className="text-end fw-bold text-brand">{fmt(Number(order.grand_total ?? subtotal + shippingFee))}</td></tr>
+                  <tr><td colSpan={3} className="text-end fw-bold">Tổng cộng</td><td className="text-end fw-bold text-brand">{fmt(Number(order.grand_total ?? subtotal - discountAmount + shippingFee))}</td></tr>
                 </tfoot>
               </table>
             </div>

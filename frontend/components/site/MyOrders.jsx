@@ -60,7 +60,7 @@ export default function MyOrders() {
           {orders.map((order) => {
             const status = ORDER_STATUS[order.status] ?? { label: "Không xác định", color: "secondary" };
             const subtotal = Number(order.total_amount ?? 0);
-            const total = Number(order.grand_total ?? subtotal + Number(order.shipping_fee ?? 0));
+            const total = Number(order.grand_total ?? subtotal - Number(order.discount_amount ?? 0) + Number(order.shipping_fee ?? 0));
             return (
               <article className="border rounded-3 p-3" key={order.id}>
                 <div className="d-flex justify-content-between align-items-start flex-wrap gap-2 border-bottom pb-2 mb-2">
