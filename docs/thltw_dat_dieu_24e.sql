@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Oct 12, 2026 at 12:09 PM
+-- Generation Time: Nov 05, 2026 at 08:18 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.30
 
@@ -83,8 +83,7 @@ INSERT INTO `brands` (`id`, `name`, `slug`, `sort_order`, `description`, `image`
 (1, 'Bếp Mẹ Nấu', 'bep-me-nau', 1, 'Món cơm nấu theo kiểu truyền thống của mẹ, đậm đà, vừa miệng cả nhà.', 'bep-me-nau.png', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (2, 'Cơm Nhà Sài Gòn', 'com-nha-sai-gon', 2, 'Hương vị miền Nam: kho quẹt, canh chua, cá kho tộ, thịt kho trứng.', 'com-nha-sai-gon.png', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (3, 'Hương Vị Miền Trung', 'huong-vi-mien-trung', 3, 'Các món cay nhẹ, đậm vị: cá kho riềng, rau muống xào tỏi, canh hến.', 'huong-vi-mien-trung.png', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(4, 'Bếp Chay An Lạc', 'bep-chay-an-lac', 4, 'Món chay thanh đạm, nấu từ đậu hũ, nấm và rau củ tươi.', 'bep-chay-an-lac.png', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(6, 'Cafe sữa đá', 'cafe-sua-da', 6, 'ngon', 'cafe-sua-da-i35vnv.jpg', 1, NULL, 1, '2026-10-12 02:01:52', '2026-10-12 02:00:28', '2026-10-12 02:01:52');
+(4, 'Bếp Chay An Lạc', 'bep-chay-an-lac', 4, 'Món chay thanh đạm, nấu từ đậu hũ, nấm và rau củ tươi.', 'bep-chay-an-lac.png', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL);
 
 -- --------------------------------------------------------
 
@@ -109,6 +108,52 @@ CREATE TABLE `cache_locks` (
   `owner` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `expiration` bigint NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `carts`
+--
+
+CREATE TABLE `carts` (
+  `id` bigint UNSIGNED NOT NULL,
+  `user_id` bigint UNSIGNED NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `carts`
+--
+
+INSERT INTO `carts` (`id`, `user_id`, `created_at`, `updated_at`) VALUES
+(1, 7, '2026-10-18 23:28:49', '2026-10-18 23:28:49'),
+(2, 8, '2026-10-18 23:33:51', '2026-10-18 23:33:51'),
+(3, 9, '2026-11-01 20:12:24', '2026-11-01 20:12:24'),
+(4, 10, '2026-11-02 00:03:02', '2026-11-02 00:03:02');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cart_items`
+--
+
+CREATE TABLE `cart_items` (
+  `id` bigint UNSIGNED NOT NULL,
+  `cart_id` bigint UNSIGNED NOT NULL,
+  `product_id` bigint UNSIGNED NOT NULL,
+  `qty` int UNSIGNED NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cart_items`
+--
+
+INSERT INTO `cart_items` (`id`, `cart_id`, `product_id`, `qty`, `created_at`, `updated_at`) VALUES
+(14, 1, 8, 1, '2026-10-18 23:33:30', '2026-10-18 23:33:30'),
+(63, 4, 23, 3, '2026-11-02 01:00:38', '2026-11-02 01:00:38');
 
 -- --------------------------------------------------------
 
@@ -186,6 +231,39 @@ INSERT INTO `contacts` (`id`, `user_id`, `name`, `email`, `phone`, `title`, `con
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `coupons`
+--
+
+CREATE TABLE `coupons` (
+  `id` bigint UNSIGNED NOT NULL,
+  `user_id` bigint UNSIGNED NOT NULL,
+  `code` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `occasion` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `discount_percent` tinyint UNSIGNED NOT NULL,
+  `expires_at` timestamp NOT NULL,
+  `used_at` timestamp NULL DEFAULT NULL,
+  `order_id` bigint UNSIGNED DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `coupons`
+--
+
+INSERT INTO `coupons` (`id`, `user_id`, `code`, `occasion`, `discount_percent`, `expires_at`, `used_at`, `order_id`, `created_at`, `updated_at`) VALUES
+(1, 2, 'VIP10-AKNBNMIQ', 'Sinh nhật', 10, '2026-12-02 16:59:59', NULL, NULL, '2026-11-01 23:22:35', '2026-11-01 23:22:35'),
+(2, 3, 'VIP15-7IRGCJ6L', 'Ngày Nhà giáo Việt Nam', 15, '2026-12-02 16:59:59', NULL, NULL, '2026-11-01 23:22:35', '2026-11-01 23:22:35'),
+(3, 4, 'VIP30-QOMGFTJN', 'Black Friday', 30, '2026-12-02 16:59:59', NULL, NULL, '2026-11-01 23:22:35', '2026-11-01 23:22:35'),
+(4, 5, 'VIP5-EJTP8BL8', 'Tri ân khách hàng', 5, '2026-12-02 16:59:59', NULL, NULL, '2026-11-01 23:22:35', '2026-11-01 23:22:35'),
+(5, 8, 'VIP15-BE6VFQ6B', 'Tri ân khách hàng', 15, '2026-12-02 16:59:59', '2026-11-01 23:27:06', 46, '2026-11-01 23:23:22', '2026-11-01 23:27:06'),
+(6, 8, 'VIP30-TC74JR73', 'Ưu đãi khách hàng thân thiết', 30, '2027-01-01 16:59:59', '2026-11-02 01:01:46', 47, '2026-11-01 23:28:47', '2026-11-02 01:01:46'),
+(7, 8, 'VIP15-SSNKJ9KM', 'Chào tháng mới', 15, '2027-01-01 16:59:59', NULL, NULL, '2026-11-01 23:28:47', '2026-11-01 23:28:47'),
+(8, 8, 'VIP15-DNV4FCK9', 'Tri ân khách hàng', 15, '2026-11-01 16:59:59', NULL, NULL, '2026-11-01 23:28:47', '2026-11-01 23:30:24');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `failed_jobs`
 --
 
@@ -197,6 +275,20 @@ CREATE TABLE `failed_jobs` (
   `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `exception` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `failed_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `favorites`
+--
+
+CREATE TABLE `favorites` (
+  `id` bigint UNSIGNED NOT NULL,
+  `user_id` bigint UNSIGNED NOT NULL,
+  `product_id` bigint UNSIGNED NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -299,7 +391,15 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (6, '2026_10_12_000001_add_deleted_at_to_users_table', 4),
 (7, '2026_10_12_000002_assign_admin_role_to_configured_account', 5),
 (8, '2026_10_12_000003_assign_admin_role_to_default_account', 6),
-(9, '2026_10_12_000004_add_is_sale_to_products_table', 7);
+(9, '2026_10_12_000004_add_is_sale_to_products_table', 7),
+(10, '2026_10_12_000001_add_admin_fields_to_users_table', 8),
+(11, '2026_10_12_000002_add_role_to_users_table', 8),
+(12, '2026_10_19_000001_add_payment_fields_to_orders_table', 8),
+(13, '2026_10_19_000002_create_carts_tables', 9),
+(14, '2026_10_31_000001_create_favorites_and_product_reviews_tables', 10),
+(15, '2026_11_02_000001_add_is_visible_to_product_reviews_table', 11),
+(16, '2026_10_12_000003_add_is_sale_to_products_table', 12),
+(17, '2026_11_02_000002_create_coupons_table', 12);
 
 -- --------------------------------------------------------
 
@@ -420,7 +520,17 @@ INSERT INTO `orderdetail` (`id`, `order_id`, `product_id`, `price`, `qty`, `amou
 (97, 39, 21, 5000, 3, 15000),
 (98, 39, 17, 209000, 3, 627000),
 (99, 40, 9, 50000, 3, 150000),
-(100, 40, 10, 55000, 1, 55000);
+(100, 40, 10, 55000, 1, 55000),
+(101, 41, 22, 24000, 3, 72000),
+(102, 42, 19, 10000, 2, 20000),
+(103, 43, 23, 25000, 2, 50000),
+(104, 43, 22, 24000, 2, 48000),
+(105, 43, 20, 6000, 2, 12000),
+(106, 44, 23, 25000, 1, 25000),
+(107, 45, 9, 50000, 1, 50000),
+(108, 46, 22, 24000, 1, 24000),
+(109, 46, 23, 25000, 1, 25000),
+(110, 47, 23, 25000, 1, 25000);
 
 -- --------------------------------------------------------
 
@@ -436,58 +546,70 @@ CREATE TABLE `orders` (
   `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `payment_method` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'cod',
+  `payment_status` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'unpaid',
+  `shipping_fee` int UNSIGNED NOT NULL DEFAULT '0',
   `updated_by` int UNSIGNED DEFAULT NULL,
   `status` tinyint UNSIGNED NOT NULL DEFAULT '2',
   `deleted_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `coupon_id` bigint UNSIGNED DEFAULT NULL,
+  `discount_amount` int UNSIGNED NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `orders`
 --
 
-INSERT INTO `orders` (`id`, `user_id`, `name`, `phone`, `email`, `address`, `note`, `updated_by`, `status`, `deleted_at`, `created_at`, `updated_at`) VALUES
-(1, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', 'Khách hủy đơn', NULL, 0, NULL, '2026-09-20 04:13:00', '2026-09-20 04:13:00'),
-(2, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', NULL, NULL, 1, NULL, '2026-09-20 03:28:00', '2026-10-12 02:04:20'),
-(3, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', NULL, NULL, 3, NULL, '2026-09-20 11:43:00', '2026-09-20 11:43:00'),
-(4, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Không hành', NULL, 3, NULL, '2026-09-21 05:04:00', '2026-09-21 05:04:00'),
-(5, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Không hành', NULL, 3, NULL, '2026-09-21 05:42:00', '2026-09-21 05:42:00'),
-(6, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Để ở bảo vệ tòa nhà', NULL, 3, NULL, '2026-09-22 04:36:00', '2026-09-22 04:36:00'),
-(7, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Không hành', NULL, 3, NULL, '2026-09-22 11:32:00', '2026-09-22 11:32:00'),
-(8, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Giao trước 12h', NULL, 3, NULL, '2026-09-22 12:41:00', '2026-09-22 12:41:00'),
-(9, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Gọi trước khi giao', NULL, 3, NULL, '2026-09-23 05:49:00', '2026-09-23 05:49:00'),
-(10, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', 'Thêm đồ chua', NULL, 3, NULL, '2026-09-23 04:02:00', '2026-09-23 04:02:00'),
-(11, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', NULL, NULL, 3, NULL, '2026-09-24 05:19:00', '2026-09-24 05:19:00'),
-(12, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', NULL, NULL, 3, NULL, '2026-09-24 12:00:00', '2026-09-24 12:00:00'),
-(13, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', NULL, NULL, 3, NULL, '2026-09-24 03:30:00', '2026-09-24 03:30:00'),
-(14, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', NULL, NULL, 3, NULL, '2026-09-25 11:08:00', '2026-09-25 11:08:00'),
-(15, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Khách hủy đơn', NULL, 0, NULL, '2026-09-25 03:35:00', '2026-09-25 03:35:00'),
-(16, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', NULL, NULL, 3, NULL, '2026-09-26 12:31:00', '2026-09-26 12:31:00'),
-(17, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Ít cay giúp mình', NULL, 3, NULL, '2026-09-26 04:12:00', '2026-09-26 04:12:00'),
-(18, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Ít cay giúp mình', NULL, 3, NULL, '2026-09-26 05:06:00', '2026-09-26 05:06:00'),
-(19, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', 'Ít cay giúp mình', NULL, 3, NULL, '2026-09-27 11:37:00', '2026-09-27 11:37:00'),
-(20, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Gọi trước khi giao', NULL, 3, NULL, '2026-09-27 05:30:00', '2026-09-27 05:30:00'),
-(21, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', NULL, NULL, 3, NULL, '2026-09-28 03:15:00', '2026-09-28 03:15:00'),
-(22, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Khách hủy đơn', NULL, 0, NULL, '2026-09-28 11:53:00', '2026-09-28 11:53:00'),
-(23, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Khách hủy đơn', NULL, 0, NULL, '2026-09-28 12:01:00', '2026-09-28 12:01:00'),
-(24, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Khách hủy đơn', NULL, 0, NULL, '2026-09-29 10:09:00', '2026-09-29 10:09:00'),
-(25, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', NULL, NULL, 3, NULL, '2026-09-29 05:55:00', '2026-09-29 05:55:00'),
-(26, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Giao trước 12h', NULL, 3, NULL, '2026-09-30 12:49:00', '2026-09-30 12:49:00'),
-(27, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Thêm đồ chua', NULL, 3, NULL, '2026-09-30 05:37:00', '2026-09-30 05:37:00'),
-(28, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Thêm nước mắm', NULL, 3, NULL, '2026-09-30 11:34:00', '2026-09-30 11:34:00'),
-(29, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Thêm nước mắm', NULL, 3, NULL, '2026-10-01 05:56:00', '2026-10-01 05:56:00'),
-(30, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Để ở bảo vệ tòa nhà', NULL, 3, NULL, '2026-10-01 11:49:00', '2026-10-01 11:49:00'),
-(31, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Không hành', NULL, 3, NULL, '2026-10-02 04:42:00', '2026-10-02 04:42:00'),
-(32, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Ít cay giúp mình', NULL, 3, NULL, '2026-10-02 11:14:00', '2026-10-02 11:14:00'),
-(33, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', NULL, NULL, 3, NULL, '2026-10-02 05:07:00', '2026-10-02 05:07:00'),
-(34, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Không hành', NULL, 3, NULL, '2026-10-03 04:26:00', '2026-10-03 04:26:00'),
-(35, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Gọi trước khi giao', NULL, 3, NULL, '2026-10-03 10:46:00', '2026-10-03 10:46:00'),
-(36, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Để ở bảo vệ tòa nhà', NULL, 3, NULL, '2026-10-04 03:06:00', '2026-10-04 03:06:00'),
-(37, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', 'Khách hủy đơn', NULL, 0, NULL, '2026-10-04 11:24:00', '2026-10-04 11:24:00'),
-(38, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Giao trước 12h', NULL, 2, NULL, '2026-10-04 03:36:00', '2026-10-04 03:36:00'),
-(39, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Thêm nước mắm', NULL, 2, NULL, '2026-10-05 05:07:00', '2026-10-05 05:07:00'),
-(40, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Thêm đồ chua', NULL, 2, NULL, '2026-10-05 10:09:00', '2026-10-05 10:09:00');
+INSERT INTO `orders` (`id`, `user_id`, `name`, `phone`, `email`, `address`, `note`, `payment_method`, `payment_status`, `shipping_fee`, `updated_by`, `status`, `deleted_at`, `created_at`, `updated_at`, `coupon_id`, `discount_amount`) VALUES
+(1, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', 'Khách hủy đơn', 'cod', 'unpaid', 0, NULL, 0, NULL, '2026-09-20 04:13:00', '2026-09-20 04:13:00', NULL, 0),
+(2, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', NULL, 'cod', 'unpaid', 0, NULL, 1, NULL, '2026-09-20 03:28:00', '2026-10-12 02:04:20', NULL, 0),
+(3, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', NULL, 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-20 11:43:00', '2026-09-20 11:43:00', NULL, 0),
+(4, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Không hành', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-21 05:04:00', '2026-09-21 05:04:00', NULL, 0),
+(5, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Không hành', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-21 05:42:00', '2026-09-21 05:42:00', NULL, 0),
+(6, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Để ở bảo vệ tòa nhà', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-22 04:36:00', '2026-09-22 04:36:00', NULL, 0),
+(7, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Không hành', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-22 11:32:00', '2026-09-22 11:32:00', NULL, 0),
+(8, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Giao trước 12h', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-22 12:41:00', '2026-09-22 12:41:00', NULL, 0),
+(9, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Gọi trước khi giao', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-23 05:49:00', '2026-09-23 05:49:00', NULL, 0),
+(10, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', 'Thêm đồ chua', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-23 04:02:00', '2026-09-23 04:02:00', NULL, 0),
+(11, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', NULL, 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-24 05:19:00', '2026-09-24 05:19:00', NULL, 0),
+(12, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', NULL, 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-24 12:00:00', '2026-09-24 12:00:00', NULL, 0),
+(13, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', NULL, 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-24 03:30:00', '2026-09-24 03:30:00', NULL, 0),
+(14, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', NULL, 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-25 11:08:00', '2026-09-25 11:08:00', NULL, 0),
+(15, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Khách hủy đơn', 'cod', 'unpaid', 0, NULL, 0, NULL, '2026-09-25 03:35:00', '2026-09-25 03:35:00', NULL, 0),
+(16, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', NULL, 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-26 12:31:00', '2026-09-26 12:31:00', NULL, 0),
+(17, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Ít cay giúp mình', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-26 04:12:00', '2026-09-26 04:12:00', NULL, 0),
+(18, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Ít cay giúp mình', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-26 05:06:00', '2026-09-26 05:06:00', NULL, 0),
+(19, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', 'Ít cay giúp mình', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-27 11:37:00', '2026-09-27 11:37:00', NULL, 0),
+(20, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Gọi trước khi giao', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-27 05:30:00', '2026-09-27 05:30:00', NULL, 0),
+(21, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', NULL, 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-28 03:15:00', '2026-09-28 03:15:00', NULL, 0),
+(22, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Khách hủy đơn', 'cod', 'unpaid', 0, NULL, 0, NULL, '2026-09-28 11:53:00', '2026-09-28 11:53:00', NULL, 0),
+(23, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Khách hủy đơn', 'cod', 'unpaid', 0, NULL, 0, NULL, '2026-09-28 12:01:00', '2026-09-28 12:01:00', NULL, 0),
+(24, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Khách hủy đơn', 'cod', 'unpaid', 0, NULL, 0, NULL, '2026-09-29 10:09:00', '2026-09-29 10:09:00', NULL, 0),
+(25, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', NULL, 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-29 05:55:00', '2026-09-29 05:55:00', NULL, 0),
+(26, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Giao trước 12h', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-30 12:49:00', '2026-09-30 12:49:00', NULL, 0),
+(27, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Thêm đồ chua', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-30 05:37:00', '2026-09-30 05:37:00', NULL, 0),
+(28, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Thêm nước mắm', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-09-30 11:34:00', '2026-09-30 11:34:00', NULL, 0),
+(29, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Thêm nước mắm', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-10-01 05:56:00', '2026-10-01 05:56:00', NULL, 0),
+(30, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Để ở bảo vệ tòa nhà', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-10-01 11:49:00', '2026-10-01 11:49:00', NULL, 0),
+(31, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Không hành', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-10-02 04:42:00', '2026-10-02 04:42:00', NULL, 0),
+(32, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Ít cay giúp mình', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-10-02 11:14:00', '2026-10-02 11:14:00', NULL, 0),
+(33, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', NULL, 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-10-02 05:07:00', '2026-10-02 05:07:00', NULL, 0),
+(34, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Không hành', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-10-03 04:26:00', '2026-10-03 04:26:00', NULL, 0),
+(35, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Gọi trước khi giao', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-10-03 10:46:00', '2026-10-03 10:46:00', NULL, 0),
+(36, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Để ở bảo vệ tòa nhà', 'cod', 'unpaid', 0, NULL, 3, NULL, '2026-10-04 03:06:00', '2026-10-04 03:06:00', NULL, 0),
+(37, 5, 'Phạm Minh Tuấn', '0944567890', 'tuan.pham@gmail.com', '9 Điện Biên Phủ, Bình Thạnh, TP.HCM', 'Khách hủy đơn', 'cod', 'unpaid', 0, NULL, 0, NULL, '2026-10-04 11:24:00', '2026-10-04 11:24:00', NULL, 0),
+(38, 3, 'Trần Văn Hùng', '0912345678', 'hung.tran@gmail.com', '45 Lê Lợi, Quận 3, TP.HCM', 'Giao trước 12h', 'cod', 'unpaid', 0, NULL, 2, NULL, '2026-10-04 03:36:00', '2026-10-04 03:36:00', NULL, 0),
+(39, 2, 'Nguyễn Thị Lan', '0901234567', 'lan.nguyen@gmail.com', '12 Nguyễn Huệ, Quận 1, TP.HCM', 'Thêm nước mắm', 'cod', 'unpaid', 0, NULL, 2, NULL, '2026-10-05 05:07:00', '2026-10-05 05:07:00', NULL, 0),
+(40, 4, 'Lê Thu Hà', '0933456789', 'ha.le@gmail.com', '78 Trần Hưng Đạo, Quận 5, TP.HCM', 'Thêm đồ chua', 'cod', 'unpaid', 0, NULL, 2, NULL, '2026-10-05 10:09:00', '2026-10-05 10:09:00', NULL, 0),
+(41, 7, 'Nguyễn Văn A', '0123425676', 'nguyenvana@gmail.com', '1024 kha van can thu duc', 'giao nhanh', 'cod', 'unpaid', 15000, NULL, 2, NULL, '2026-10-18 21:54:24', '2026-10-18 22:53:03', NULL, 0),
+(42, 8, 'Nguyễn Văn B', '0987878787', 'nguyenvanb@gmail.com', '34 hoàng diệu 2 thủ đức', 'nhiều tỏi', 'cod', 'paid', 15000, NULL, 3, NULL, '2026-10-18 22:55:59', '2026-11-01 19:29:02', NULL, 0),
+(43, 8, 'Nguyễn Văn B', '0987878787', 'nguyenvanb@gmail.com', 'ddddddd', NULL, 'cod', 'unpaid', 15000, NULL, 1, NULL, '2026-10-31 00:21:41', '2026-10-31 00:21:41', NULL, 0),
+(44, 8, 'Nguyễn Văn B', '0987878787', 'nguyenvanb@gmail.com', 'aaaaaaaa', 'aaaaaaaaa', 'bank_transfer', 'pending_confirmation', 15000, NULL, 1, NULL, '2026-11-01 04:39:14', '2026-11-01 04:39:14', NULL, 0),
+(45, 9, 'Nguyễn Văn C', '0634234324', 'nguyenvanc@gmail.com', 'Ho Chi Minh City', 'dằ', 'momo', 'paid', 18000, NULL, 1, NULL, '2026-11-01 20:13:34', '2026-11-01 20:13:39', NULL, 0),
+(46, 8, 'Nguyễn Văn B', '0987878787', 'nguyenvanb@gmail.com', 'aaaaa', 'aaaaaaaaaaa', 'cod', 'unpaid', 18000, NULL, 1, NULL, '2026-11-01 23:27:06', '2026-11-01 23:27:06', 5, 7350),
+(47, 8, 'Nguyễn Văn B', '0987878787', 'nguyenvanb@gmail.com', 'Ho Chi Minh City', 'vzgdc', 'momo', 'paid', 17000, NULL, 2, NULL, '2026-11-02 01:01:46', '2026-11-02 01:05:13', 6, 7500);
 
 -- --------------------------------------------------------
 
@@ -509,11 +631,11 @@ CREATE TABLE `password_reset_tokens` (
 
 CREATE TABLE `personal_access_tokens` (
   `id` bigint UNSIGNED NOT NULL,
-  `tokenable_type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tokenable_type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `tokenable_id` bigint UNSIGNED NOT NULL,
-  `name` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `abilities` text COLLATE utf8mb4_unicode_ci,
+  `name` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `abilities` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `last_used_at` timestamp NULL DEFAULT NULL,
   `expires_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -527,7 +649,20 @@ CREATE TABLE `personal_access_tokens` (
 INSERT INTO `personal_access_tokens` (`id`, `tokenable_type`, `tokenable_id`, `name`, `token`, `abilities`, `last_used_at`, `expires_at`, `created_at`, `updated_at`) VALUES
 (11, 'App\\Models\\User', 1, 'auth_token', '386b9575c03627d42c3388206885cb8842d45e2f83766364ccb10263ce356152', '[\"*\"]', '2026-10-12 03:48:46', NULL, '2026-10-12 03:38:56', '2026-10-12 03:48:46'),
 (13, 'App\\Models\\User', 1, 'auth_token', '36f5cd7b588c8dea18fc68c03aec6ce5bc8493b95abb904dcb49cd6f4071ae06', '[\"*\"]', '2026-10-12 03:54:07', NULL, '2026-10-12 03:54:07', '2026-10-12 03:54:07'),
-(17, 'App\\Models\\User', 7, 'auth_token', 'ec9a430118781557103a858fbc7718d587160dcbbb6861a6852dcd1c56bca4ce', '[\"*\"]', '2026-10-12 05:05:06', NULL, '2026-10-12 04:38:21', '2026-10-12 05:05:06');
+(17, 'App\\Models\\User', 7, 'auth_token', 'ec9a430118781557103a858fbc7718d587160dcbbb6861a6852dcd1c56bca4ce', '[\"*\"]', '2026-10-12 05:31:34', NULL, '2026-10-12 04:38:21', '2026-10-12 05:31:34'),
+(18, 'App\\Models\\User', 1, 'auth_token', 'a7f838a89547bad5d989c74be90fd285472ac9d6ca23cd267bf3f6d740a026d3', '[\"*\"]', '2026-10-18 21:32:57', NULL, '2026-10-18 21:31:21', '2026-10-18 21:32:57'),
+(24, 'App\\Models\\User', 1, 'auth_token', '872312d32bb1c7c934a6a66e1e6d51e6cd44d2fd3cb8be3c8b200b087eff2648', '[\"*\"]', '2026-10-18 22:56:26', NULL, '2026-10-18 22:56:16', '2026-10-18 22:56:26'),
+(29, 'App\\Models\\User', 8, 'auth_token', '7e461ac286d963389f0dabb35a66fda33f95e68f161250efbfd7218d3716a600', '[\"*\"]', '2026-10-31 00:10:34', NULL, '2026-10-18 23:33:50', '2026-10-31 00:10:34'),
+(30, 'App\\Models\\User', 8, 'auth_token', '8a5e6886a7f3930cc437b84540cb22b8db08ca6e2b005fcbe58dd910a32e7809', '[\"*\"]', '2026-11-01 04:16:31', NULL, '2026-10-31 00:21:26', '2026-11-01 04:16:31'),
+(31, 'App\\Models\\User', 8, 'auth_token', 'f13373808da09fbc202fb98fedce627142379d5d92acaa5deecd0f5a6459b4fb', '[\"*\"]', '2026-11-01 04:25:59', NULL, '2026-11-01 04:18:07', '2026-11-01 04:25:59'),
+(32, 'App\\Models\\User', 8, 'auth_token', 'f17fc6e70f3e046a767523d0655cc23cc413aa7eca0b3a136cd952c05e875b41', '[\"*\"]', '2026-11-01 09:24:31', NULL, '2026-11-01 04:32:31', '2026-11-01 09:24:31'),
+(35, 'App\\Models\\User', 1, 'auth_token', 'f071ca658dc31540981135a8c8ee98ff5218b07241589778845a174b2a96894f', '[\"*\"]', '2026-11-01 19:27:38', NULL, '2026-11-01 18:58:56', '2026-11-01 19:27:38'),
+(36, 'App\\Models\\User', 1, 'auth_token', '03499f7cd120590e10f710248ee136c5803c288b5338e1d397d104f457fef9d9', '[\"*\"]', NULL, NULL, '2026-11-01 19:27:39', '2026-11-01 19:27:39'),
+(37, 'App\\Models\\User', 1, 'auth_token', '5f33f55d0e1d6856ef0896aba3d330e5980e61fd42fbc4769b9ccb0d1f1465e1', '[\"*\"]', NULL, NULL, '2026-11-01 19:27:46', '2026-11-01 19:27:46'),
+(46, 'App\\Models\\User', 9, 'auth_token', '68acb725fe9cd95d22417b711f959a171a13ec41e73c514caa10e92706ad9a21', '[\"*\"]', '2026-11-01 22:41:47', NULL, '2026-11-01 20:32:30', '2026-11-01 22:41:47'),
+(47, 'App\\Models\\User', 8, 'auth_token', '6ad8d36ab3980d687416bc4cd426ac0511e9c1359af770ef5e43a2da3d14f6e8', '[\"*\"]', '2026-11-01 22:50:50', NULL, '2026-11-01 22:46:44', '2026-11-01 22:50:50'),
+(54, 'App\\Models\\User', 1, 'auth_token', '4e7cc5719052bc42da60865598460ab97f2a9cc0c4fd5c83969ac01eb626f126', '[\"*\"]', '2026-11-02 01:07:37', NULL, '2026-11-02 01:06:32', '2026-11-02 01:07:37'),
+(56, 'App\\Models\\User', 1, 'auth_token', 'e0131ebaee54f39240485452e3572c312859ee9d25254a465ebdfb17e36d0ae0', '[\"*\"]', '2026-11-02 01:08:42', NULL, '2026-11-02 01:08:34', '2026-11-02 01:08:42');
 
 -- --------------------------------------------------------
 
@@ -603,7 +738,7 @@ INSERT INTO `products` (`id`, `category_id`, `brand_id`, `name`, `slug`, `price_
 (6, 2, 3, 'Cơm gà rang sả ớt', 'com-ga-rang-sa-ot', 30000, 48000, 0, 'ga-rang-sa-ot.jpg', 70, 'Gà ta rang sả ớt thơm cay nhẹ, da giòn, thịt ngọt, ăn kèm canh rau.', 'Gà rang sả ớt miền Trung', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (7, 2, 2, 'Cơm gà chiên nước mắm', 'com-ga-chien-nuoc-mam', 31000, 50000, 0, 'ga-chien-nuoc-mam.jpg', 75, 'Cánh gà chiên giòn tẩm nước mắm tỏi ớt, ăn cùng cơm và đồ chua.', 'Gà chiên nước mắm tỏi', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (8, 3, 2, 'Cơm cá kho tộ', 'com-ca-kho-to', 52000, 47000, 1, 'ca-kho-to.jpg', 60, 'Cá basa kho tộ nước màu dừa, tiêu xanh, ăn kèm canh chua và cơm nóng.', 'Cá kho tộ đậm đà', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(9, 3, 3, 'Cơm cá kho riềng', 'com-ca-kho-rieng', 30000, 50000, 0, 'ca-kho-rieng.jpg', 55, 'Cá trích kho riềng sả, vị cay nồng đặc trưng miền Trung, ăn rất đưa cơm.', 'Cá kho riềng', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
+(9, 3, 3, 'Cơm cá kho riềng', 'com-ca-kho-rieng', 30000, 50000, 0, 'ca-kho-rieng.jpg', 54, 'Cá trích kho riềng sả, vị cay nồng đặc trưng miền Trung, ăn rất đưa cơm.', 'Cá kho riềng', 1, NULL, 1, NULL, '2026-10-05 01:00:00', '2026-11-01 20:13:34'),
 (10, 3, 1, 'Cơm cá thu sốt cà', 'com-ca-thu-sot-ca', 34000, 55000, 0, 'ca-thu-sot-ca.jpg', 50, 'Cá thu chiên vàng rim sốt cà chua, thơm chua ngọt, kèm rau muống luộc.', 'Cá thu sốt cà chua', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (11, 4, 1, 'Cơm trứng chiên hành', 'com-trung-chien-hanh', 15000, 30000, 0, 'trung-chien.jpg', 120, 'Trứng gà chiên hành lá vàng ươm, ăn kèm canh rau và nước mắm tỏi.', 'Món nhanh gọn, tiết kiệm', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (12, 4, 2, 'Cơm đậu hũ sốt cà', 'com-dau-hu-sot-ca', 16000, 32000, 0, 'dau-hu-sot-ca.jpg', 100, 'Đậu hũ chiên giòn sốt cà chua hành lá, ăn cùng cơm trắng.', 'Đậu hũ sốt cà chua', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
@@ -613,10 +748,36 @@ INSERT INTO `products` (`id`, `category_id`, `brand_id`, `name`, `slug`, `price_
 (16, 6, 1, 'Combo gia đình 3 người', 'combo-gia-dinh-3-nguoi', 100000, 159000, 0, 'combo-3.jpg', 40, 'Cơm trắng, thịt kho trứng, cá kho tộ, rau muống xào tỏi, canh chua cho 3 người.', 'Combo 3 món + canh', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (17, 6, 1, 'Combo gia đình 4 người', 'combo-gia-dinh-4-nguoi', 130000, 209000, 0, 'combo-4.jpg', 40, 'Cơm trắng, sườn nướng, gà kho gừng, đậu hũ sốt cà, canh rau củ cho 4 người.', 'Combo 4 món + canh', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
 (18, 7, 2, 'Canh chua cá lóc', 'canh-chua-ca-loc', 25000, 40000, 0, 'canh-chua.jpg', 50, 'Canh chua cá lóc thơm, dọc mùng, cà chua, bạc hà, nấu theo kiểu miền Tây.', 'Canh chua miền Nam', 1, NULL, 1, NULL, '2026-10-05 01:00:00', NULL),
-(19, 7, 1, 'Rau muống xào tỏi', 'rau-muong-xao-toi', 12000, 10000, 1, 'rau-muong-xao-toi.jpg', 100, 'Rau muống xanh giòn xào tỏi lửa lớn, thơm nồng.', 'Rau xanh ăn kèm', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-12 04:37:44'),
-(20, 8, 1, 'Nước sâm mát', 'nuoc-sam-mat', 15000, 6000, 1, 'nuoc-sam.jpg', 150, 'Nước sâm nấu từ rễ tranh, lá dứa, la hán quả, giải nhiệt.', 'Nước giải khát', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-12 04:18:46'),
-(22, 9, 1, 'Cơm chiên dương châu', 'com-chien-duong-chau', 40000, 24000, 1, 'com-chien-duong-chau.jpg', 90, 'Cơm chiên tôm, xúc xích, trứng, đậu Hà Lan và cà rốt, hạt cơm tơi vàng.', 'Cơm chiên dương châu', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-12 04:17:55'),
-(23, 9, 2, 'Cơm chiên cá mặn', 'com-chien-ca-man', 42000, 25000, 1, 'com-chien-ca-man.jpg', 70, 'Cơm chiên cùng cá mặn thơm, trứng và hành lá, ăn kèm dưa leo.', 'Cơm chiên cá mặn', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-12 04:36:58');
+(19, 7, 1, 'Rau muống xào tỏi', 'rau-muong-xao-toi', 12000, 10000, 1, 'rau-muong-xao-toi.jpg', 98, 'Rau muống xanh giòn xào tỏi lửa lớn, thơm nồng.', 'Rau xanh ăn kèm', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-18 22:55:59'),
+(20, 8, 1, 'Nước sâm mát', 'nuoc-sam-mat', 15000, 6000, 1, 'nuoc-sam.jpg', 148, 'Nước sâm nấu từ rễ tranh, lá dứa, la hán quả, giải nhiệt.', 'Nước giải khát', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-10-31 00:21:41'),
+(22, 9, 1, 'Cơm chiên dương châu', 'com-chien-duong-chau', 40000, 24000, 1, 'com-chien-duong-chau.jpg', 84, 'Cơm chiên tôm, xúc xích, trứng, đậu Hà Lan và cà rốt, hạt cơm tơi vàng.', 'Cơm chiên dương châu', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-11-01 23:27:06'),
+(23, 9, 2, 'Cơm chiên cá mặn', 'com-chien-ca-man', 42000, 25000, 1, 'com-chien-ca-man.jpg', 65, 'Cơm chiên cùng cá mặn thơm, trứng và hành lá, ăn kèm dưa leo.', 'Cơm chiên cá mặn', 1, 1, 1, NULL, '2026-10-05 01:00:00', '2026-11-02 01:01:46');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `product_reviews`
+--
+
+CREATE TABLE `product_reviews` (
+  `id` bigint UNSIGNED NOT NULL,
+  `user_id` bigint UNSIGNED NOT NULL,
+  `product_id` bigint UNSIGNED NOT NULL,
+  `rating` tinyint UNSIGNED NOT NULL,
+  `comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_visible` tinyint(1) NOT NULL DEFAULT '1',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `product_reviews`
+--
+
+INSERT INTO `product_reviews` (`id`, `user_id`, `product_id`, `rating`, `comment`, `is_visible`, `created_at`, `updated_at`) VALUES
+(1, 8, 22, 4, 'ngon nha', 1, '2026-10-31 00:35:36', '2026-10-31 00:35:36'),
+(2, 9, 23, 4, 'quá chua cay và mặn ngọt', 0, '2026-11-01 20:26:09', '2026-11-01 20:31:45'),
+(3, 8, 23, 5, 'fsdgvsagvsdf', 1, '2026-11-02 01:08:17', '2026-11-02 01:08:17');
 
 -- --------------------------------------------------------
 
@@ -677,12 +838,12 @@ CREATE TABLE `users` (
   `remember_token` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `phone` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `username` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `address` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `username` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `status` tinyint(1) NOT NULL DEFAULT '1',
-  `role` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'customer',
+  `role` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'customer',
   `deleted_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -697,7 +858,10 @@ INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `re
 (4, 'Lê Thu Hà', 'ha.le@gmail.com', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00', NULL, NULL, NULL, NULL, 1, 'customer', NULL),
 (5, 'Phạm Minh Tuấn', 'tuan.pham@gmail.com', '2026-10-05 01:00:00', '$2y$10$Bta2XF3Syzxc0SKf3ehQVOIKKfRhEdUsXAOYrNXOD1NrA6mX5VwGW', NULL, '2026-10-05 01:00:00', '2026-10-05 01:00:00', NULL, NULL, NULL, NULL, 1, 'customer', NULL),
 (6, 'Test User', 'test@example.com', '2026-10-12 02:28:51', '$2y$12$B/rinGlK5mRRpCf8Gf4gZe6zUCq5p016KFzeJ6XbIJeQ.SPO4lM72', 'rVNakQOiAL', '2026-10-12 02:28:52', '2026-10-12 02:28:52', NULL, NULL, NULL, NULL, 1, 'customer', NULL),
-(7, 'Nguyễn Văn A', 'nguyenvana@gmail.com', NULL, '$2y$12$nn7n3AHMnEroNlz6EHKLquJRSVT1PoKF4.RK/LdZ0xBfW/fBoMSmC', NULL, '2026-10-12 03:20:37', '2026-10-12 03:20:37', '0123425676', 'vana', NULL, NULL, 1, 'customer', NULL);
+(7, 'Nguyễn Văn A', 'nguyenvana@gmail.com', NULL, '$2y$12$nn7n3AHMnEroNlz6EHKLquJRSVT1PoKF4.RK/LdZ0xBfW/fBoMSmC', NULL, '2026-10-12 03:20:37', '2026-10-12 03:20:37', '0123425676', 'vana', NULL, NULL, 1, 'customer', NULL),
+(8, 'Nguyễn Văn B', 'nguyenvanb@gmail.com', NULL, '$2y$12$YsMBiGgnm2/kn5C7.LurzuA1nZSp0P/lUJCdM.w3QNV7ekA8uYc8e', NULL, '2026-10-18 22:55:06', '2026-10-18 22:55:06', '0987878787', 'VanB', NULL, NULL, 1, 'customer', NULL),
+(9, 'Nguyễn Văn C', 'nguyenvanc@gmail.com', NULL, '$2y$12$gdhwc9DslOjZJ5mH8TLpdeEkBcxxeFMetJfEaSg/Dgfk787hxTlyu', NULL, '2026-11-01 20:12:21', '2026-11-01 20:12:21', '0634234324', 'Văn C', NULL, NULL, 1, 'customer', NULL),
+(10, 'Minh Đạt', 'tranminhdat2006tv@gmail.com', NULL, '$2y$12$2NlGkp.xwl7GLNGnl54MFOlqieUsABI.prF.DBXnRllKu734hYEhS', NULL, '2026-11-02 00:02:59', '2026-11-02 00:02:59', '0912345678', 'Minh Đạt', NULL, NULL, 1, 'customer', NULL);
 
 --
 -- Indexes for dumped tables
@@ -731,6 +895,21 @@ ALTER TABLE `cache_locks`
   ADD KEY `cache_locks_expiration_index` (`expiration`);
 
 --
+-- Indexes for table `carts`
+--
+ALTER TABLE `carts`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `carts_user_id_unique` (`user_id`);
+
+--
+-- Indexes for table `cart_items`
+--
+ALTER TABLE `cart_items`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `cart_items_cart_id_product_id_unique` (`cart_id`,`product_id`),
+  ADD KEY `cart_items_product_id_foreign` (`product_id`);
+
+--
 -- Indexes for table `categories`
 --
 ALTER TABLE `categories`
@@ -743,12 +922,29 @@ ALTER TABLE `contacts`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `coupons`
+--
+ALTER TABLE `coupons`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `coupons_code_unique` (`code`),
+  ADD KEY `coupons_user_id_expires_at_index` (`user_id`,`expires_at`),
+  ADD KEY `coupons_order_id_foreign` (`order_id`);
+
+--
 -- Indexes for table `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`),
   ADD KEY `failed_jobs_connection_queue_failed_at_index` (`connection`,`queue`,`failed_at`);
+
+--
+-- Indexes for table `favorites`
+--
+ALTER TABLE `favorites`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `favorites_user_id_product_id_unique` (`user_id`,`product_id`),
+  ADD KEY `favorites_product_id_foreign` (`product_id`);
 
 --
 -- Indexes for table `jobs`
@@ -785,7 +981,8 @@ ALTER TABLE `orderdetail`
 -- Indexes for table `orders`
 --
 ALTER TABLE `orders`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `orders_coupon_id_foreign` (`coupon_id`);
 
 --
 -- Indexes for table `password_reset_tokens`
@@ -813,6 +1010,15 @@ ALTER TABLE `posts`
 --
 ALTER TABLE `products`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `product_reviews`
+--
+ALTER TABLE `product_reviews`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `product_reviews_user_id_product_id_unique` (`user_id`,`product_id`),
+  ADD KEY `product_reviews_product_id_created_at_index` (`product_id`,`created_at`),
+  ADD KEY `product_reviews_is_visible_index` (`is_visible`);
 
 --
 -- Indexes for table `sessions`
@@ -852,25 +1058,49 @@ ALTER TABLE `banners`
 -- AUTO_INCREMENT for table `brands`
 --
 ALTER TABLE `brands`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `carts`
+--
+ALTER TABLE `carts`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `cart_items`
+--
+ALTER TABLE `cart_items`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=71;
 
 --
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `contacts`
 --
 ALTER TABLE `contacts`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `coupons`
+--
+ALTER TABLE `coupons`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `favorites`
+--
+ALTER TABLE `favorites`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `jobs`
@@ -888,25 +1118,25 @@ ALTER TABLE `menus`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `orderdetail`
 --
 ALTER TABLE `orderdetail`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=101;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=111;
 
 --
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
 
 --
 -- AUTO_INCREMENT for table `personal_access_tokens`
 --
 ALTER TABLE `personal_access_tokens`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
 
 --
 -- AUTO_INCREMENT for table `posts`
@@ -918,7 +1148,13 @@ ALTER TABLE `posts`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
+
+--
+-- AUTO_INCREMENT for table `product_reviews`
+--
+ALTER TABLE `product_reviews`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `topics`
@@ -930,7 +1166,51 @@ ALTER TABLE `topics`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `carts`
+--
+ALTER TABLE `carts`
+  ADD CONSTRAINT `carts_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `cart_items`
+--
+ALTER TABLE `cart_items`
+  ADD CONSTRAINT `cart_items_cart_id_foreign` FOREIGN KEY (`cart_id`) REFERENCES `carts` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `cart_items_product_id_foreign` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `coupons`
+--
+ALTER TABLE `coupons`
+  ADD CONSTRAINT `coupons_order_id_foreign` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `coupons_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `favorites`
+--
+ALTER TABLE `favorites`
+  ADD CONSTRAINT `favorites_product_id_foreign` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `favorites_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `orders`
+--
+ALTER TABLE `orders`
+  ADD CONSTRAINT `orders_coupon_id_foreign` FOREIGN KEY (`coupon_id`) REFERENCES `coupons` (`id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `product_reviews`
+--
+ALTER TABLE `product_reviews`
+  ADD CONSTRAINT `product_reviews_product_id_foreign` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `product_reviews_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
